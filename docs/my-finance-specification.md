@@ -47,7 +47,7 @@ Menggunakan 2 atribut klasifikasi untuk pencatatan yang presisi:
 2. **Kategori Jenis (`KategoriJenisIncome`)**:
    * **`PERSONAL`**: Pemasukan murni urusan pribadi (gaji utama kampus, bonus pribadi).
    * **`FREELANCE`**: Pemasukan dari pekerjaan sampingan (proyek web dev, jasa pasang wifi).
-   * **`ORGANIZATION`**: Pemasukan dari kelolaan organisasi/komunitas (iuran Cloudinary UKM-LISES, dll.).
+   * **`BUSINESS`**: Pemasukan dari unit bisnis/usaha mandiri (langganan cloud deployment klien, sewa server pribadi, dll.).
 
 ### B. Transaksi Pengeluaran (`EXPENSE`)
 Murni menggunakan **1 Kategori Sumber** tanpa Kategori Jenis (seluruh pengeluaran bersifat personal/konsumtif):
@@ -133,7 +133,7 @@ Menyimpan riwayat mutasi pergerakan uang.
    * User memilih Tab `INCOME` atau `EXPENSE`.
    * **Pilih Tipe Rekening:** User memilih Tipe Rekening (`BANK` atau `E_WALLET`).
    * **Pilih Akun Rekening:** Dropdown akun otomatis memfilter dan menampilkan daftar akun yang sesuai (misal memilih `E_WALLET` -> dropdown menampilkan *Gopay, OVO, DANA, ShopeePay*).
-   * User memilih Kategori Sumber (`PERSONAL`, `FREELANCE`, `ORGANIZATION`), Kategori Transaksi, Nominal, dan Deskripsi, lalu menyimpan transaksi.
+   * User memilih Kategori Jenis (`PERSONAL`, `FREELANCE`, `BUSINESS`), Kategori Sumber, Nominal, dan Deskripsi, lalu menyimpan transaksi.
 
 2. **HTTP POST Request ke Java EE 6 REST API:**
    * Backend memvalidasi Token Auth JWT dan hak akses pemilik rekening.
@@ -142,4 +142,4 @@ Menyimpan riwayat mutasi pergerakan uang.
 
 3. **Dashboard Analytics Update:**
    * Tabel histori mutasi pada rekening spesifik langsung ter-update secara *real-time*.
-   * Laporan Grafik Cashflow Global dapat difilter berdasarkan Tipe Rekening (`BANK` vs `E_WALLET`) maupun Kategori Sumber (`PERSONAL`, `FREELANCE`, `ORGANIZATION`).
+   * Laporan Grafik Cashflow Global dapat difilter berdasarkan Tipe Rekening (`BANK` vs `E_WALLET`) maupun Kategori Jenis (`PERSONAL`, `FREELANCE`, `BUSINESS`).

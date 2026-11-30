@@ -158,11 +158,11 @@ export class MainComponent implements AfterViewInit {
     {
       id: 'tx-05',
       type: 'INCOME',
-      source: 'Organization Fee',
+      source: 'Cloud Hosting',
       dest: 'BCA',
       amount: 450000,
-      category: 'ORGANIZATION_FEE',
-      description: 'Urunan lisensi cloud komunitas LISES',
+      category: 'BUSINESS',
+      description: 'Langganan server cloud deploy web klien',
       date: '24 Agu 2026'
     }
   ]);
