@@ -83,7 +83,7 @@ export class OverviewComponent implements AfterViewInit {
 
     const isDark = this.isDarkMode();
     const labelColor = isDark ? '#94a3b8' : '#64748b';
-    const gridColor = isDark ? '#334155' : '#e2e8f0';
+    const gridColor = isDark ? 'rgba(51, 65, 85, 0.4)' : 'rgba(226, 232, 240, 0.8)';
 
     this.chart = new Chart(ctx, {
       type: 'bar',
@@ -93,14 +93,18 @@ export class OverviewComponent implements AfterViewInit {
           {
             label: 'Pemasukan (Income)',
             data: [4200000, 5800000, 4900000, 6200000],
-            backgroundColor: 'rgba(16, 185, 129, 0.85)', // Emerald Green
-            borderRadius: 6,
+            backgroundColor: isDark ? 'rgba(16, 185, 129, 0.85)' : 'rgba(5, 150, 105, 0.9)',
+            borderRadius: 8,
+            barPercentage: 0.6,
+            categoryPercentage: 0.6
           },
           {
             label: 'Pengeluaran (Expense)',
             data: [2800000, 3100000, 2400000, 3500000],
-            backgroundColor: 'rgba(244, 63, 94, 0.85)', // Crimson Rose
-            borderRadius: 6,
+            backgroundColor: isDark ? 'rgba(244, 63, 94, 0.85)' : 'rgba(225, 29, 72, 0.9)',
+            borderRadius: 8,
+            barPercentage: 0.6,
+            categoryPercentage: 0.6
           }
         ]
       },
@@ -109,8 +113,36 @@ export class OverviewComponent implements AfterViewInit {
         maintainAspectRatio: false,
         plugins: {
           legend: {
+            position: 'top',
+            align: 'end',
             labels: {
-              color: labelColor
+              color: labelColor,
+              boxWidth: 10,
+              boxHeight: 10,
+              usePointStyle: true,
+              pointStyle: 'circle',
+              font: {
+                family: 'Plus Jakarta Sans',
+                size: 11,
+                weight: 'bold'
+              }
+            }
+          },
+          tooltip: {
+            backgroundColor: isDark ? '#0f172a' : '#ffffff',
+            titleColor: isDark ? '#f8fafc' : '#0f172a',
+            bodyColor: isDark ? '#cbd5e1' : '#334155',
+            borderColor: isDark ? '#334155' : '#e2e8f0',
+            borderWidth: 1,
+            padding: 10,
+            cornerRadius: 10,
+            titleFont: { family: 'Plus Jakarta Sans', size: 12, weight: 'bold' },
+            bodyFont: { family: 'Plus Jakarta Sans', size: 11 },
+            callbacks: {
+              label: (item) => {
+                const val = item.raw as number;
+                return ` ${item.dataset.label?.split(' ')[0]}: Rp ${val.toLocaleString('id-ID')}`;
+              }
             }
           }
         },
@@ -120,15 +152,22 @@ export class OverviewComponent implements AfterViewInit {
               display: false
             },
             ticks: {
-              color: labelColor
+              color: labelColor,
+              font: { family: 'Plus Jakarta Sans', size: 11, weight: 'bold' }
             }
           },
           y: {
+            border: { display: false },
             grid: {
               color: gridColor
             },
             ticks: {
-              color: labelColor
+              color: labelColor,
+              font: { family: 'Plus Jakarta Sans', size: 10 },
+              callback: (value) => {
+                const val = Number(value);
+                return `${(val / 1000000).toFixed(0)} jt`;
+              }
             }
           }
         }

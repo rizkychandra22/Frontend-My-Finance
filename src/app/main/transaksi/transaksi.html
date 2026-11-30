@@ -1,57 +1,252 @@
-<div class="space-y-5">
-  <div>
-    <h2 [ngClass]="isDarkMode() ? 'text-slate-100' : 'text-slate-900'" class="text-xl font-bold tracking-tight font-serif">Riwayat Transaksi Log</h2>
-    <p class="text-xs opacity-60 mt-0.5">Daftar histori mutasi pergerakan arus kas masuk, pengeluaran harian, dan mutasi internal.</p>
+<div class="space-y-6">
+  
+  <!-- Header Info & Controls -->
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Aktivitas Keuangan</span>
+      </div>
+      <h2 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-bold tracking-tight">
+        Riwayat Transaksi
+      </h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Catat seluruh pergerakan dana masuk, keluar, dan mutasi rekening.</p>
+    </div>
+
+    <!-- Controls Row: Search Input, View Switcher Tab, Filter Select -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+      <!-- Search Input -->
+      <div class="relative flex-1 sm:w-56">
+        <input 
+          type="text" 
+          [ngModel]="searchQuery()" 
+          (ngModelChange)="searchQuery.set($event)"
+          placeholder="Cari transaksi..."
+          [ngClass]="isDarkMode() ? 'bg-slate-900/80 border-slate-800 text-slate-200 placeholder-slate-500 focus:border-blue-500' : 'bg-white border-slate-200 text-slate-800 placeholder-slate-400 focus:border-blue-500'"
+          class="w-full pl-9 pr-4 py-2 border rounded-xl text-xs transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+        />
+        <svg class="w-4 h-4 absolute left-3 top-2.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- 2 Tab View Switcher (Kartu / Tabel) - Posisi di sebelah kiri -->
+        <div [ngClass]="isDarkMode() ? 'bg-slate-900/80 border-slate-800' : 'bg-slate-100 border-slate-200'" class="p-1 rounded-xl border flex items-center gap-1 flex-shrink-0">
+          <button 
+            (click)="setViewMode('cards')"
+            [ngClass]="viewMode() === 'cards' ? (isDarkMode() ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-900 shadow-sm') : 'text-slate-400 hover:text-slate-600'"
+            class="p-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all flex items-center gap-1.5"
+            title="Tampilan Kartu"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span class="hidden sm:inline">Kartu</span>
+          </button>
+          <button 
+            (click)="setViewMode('table')"
+            [ngClass]="viewMode() === 'table' ? (isDarkMode() ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-900 shadow-sm') : 'text-slate-400 hover:text-slate-600'"
+            class="p-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all flex items-center gap-1.5"
+            title="Tampilan Tabel"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+            </svg>
+            <span class="hidden sm:inline">Tabel</span>
+          </button>
+        </div>
+
+        <!-- Filter Select Dropdown - Posisi di sebelah kanan -->
+        <div class="relative flex-1 sm:flex-initial">
+          <select 
+            [ngModel]="activeFilter()"
+            (ngModelChange)="activeFilter.set($event)"
+            [ngClass]="isDarkMode() ? 'bg-slate-900/80 border-slate-800 text-slate-200 focus:border-blue-500' : 'bg-white border-slate-200 text-slate-800 focus:border-blue-500'"
+            class="w-full sm:w-auto appearance-none pl-3 pr-8 py-2 border rounded-xl text-xs font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 cursor-pointer shadow-sm truncate"
+          >
+            <option value="ALL">Semua Tipe Transaksi</option>
+            <option value="INCOME">Transaksi Pemasukan</option>
+            <option value="EXPENSE">Transaksi Pengeluaran</option>
+            <option value="MUTASI">Mutasi Dana</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div [ngClass]="isDarkMode() ? 'bg-slate-900/30 border-slate-900/40' : 'bg-white border-slate-250 shadow-sm'" class="border border-t-4 border-t-blue-500 rounded-xl p-4">
+  <!-- VIEW 1: Native Card List (Default) -->
+  <div 
+    *ngIf="viewMode() === 'cards'"
+    [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40'" 
+    class="border rounded-2xl p-4 sm:p-5 overflow-hidden animate-tab-in"
+  >
+    <div class="space-y-2.5">
+      <div 
+        *ngFor="let tx of filteredTransactions()"
+        [ngClass]="isDarkMode() ? 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700' : 'bg-slate-50 border-slate-200/80 hover:border-slate-300'"
+        class="p-3 border rounded-xl flex items-center justify-between transition-all"
+      >
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Type Icon -->
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+               [ngClass]="{
+                 'bg-emerald-500/10 text-emerald-500': tx.type === 'INCOME',
+                 'bg-rose-500/10 text-rose-500': tx.type === 'EXPENSE',
+                 'bg-amber-500/10 text-amber-500': tx.type === 'MUTASI'
+               }">
+            <svg *ngIf="tx.type === 'INCOME'" class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+            <svg *ngIf="tx.type === 'EXPENSE'" class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+            <svg *ngIf="tx.type === 'MUTASI'" class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <h4 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xs font-bold truncate">
+              {{ tx.description }}
+            </h4>
+            <div class="flex items-center gap-1.5 mt-0.5 text-[10px] text-slate-400">
+              <span>{{ tx.date }}</span>
+              <span>&bull;</span>
+              <span class="font-medium">
+                {{ tx.type === 'INCOME' ? ('Ke ' + tx.dest) : (tx.type === 'EXPENSE' ? ('Dari ' + tx.source) : (tx.source + ' → ' + tx.dest)) }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-right flex-shrink-0 ml-2">
+          <span class="text-xs font-bold block"
+                [ngClass]="{
+                  'text-emerald-500 dark:text-emerald-400': tx.type === 'INCOME',
+                  'text-rose-500 dark:text-rose-400': tx.type === 'EXPENSE',
+                  'text-amber-500 dark:text-amber-400': tx.type === 'MUTASI'
+                }">
+            {{ tx.type === 'EXPENSE' ? '-' : (tx.type === 'INCOME' ? '+' : '') }}{{ tx.amount | currency:'IDR':'Rp ':'1.0-0' }}
+          </span>
+          <span class="text-[9px] uppercase font-bold text-slate-400 bg-slate-200/50 dark:bg-slate-800 px-1.5 py-0.25 rounded inline-block mt-0.5">
+            {{ tx.category }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="filteredTransactions().length === 0" class="py-10 text-center">
+        <p class="text-xs font-semibold" [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-700'">Tidak ada transaksi</p>
+        <p class="text-[11px] text-slate-400 mt-1">Coba sesuaikan kata kunci pencarian atau tipe filter.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: Data Table -->
+  <div 
+    *ngIf="viewMode() === 'table'"
+    [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40'" 
+    class="border rounded-2xl p-4 sm:p-5 overflow-hidden animate-tab-in"
+  >
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs whitespace-nowrap">
         <thead>
-          <tr [ngClass]="isDarkMode() ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-600'" class="border-b font-bold uppercase tracking-wider">
-            <th class="pb-2.5 pr-6">Tanggal / Waktu</th>
-            <th class="pb-2.5 pr-6">Deskripsi</th>
-            <th class="pb-2.5 pr-6">Tipe</th>
-            <th class="pb-2.5 pr-6">Kategori</th>
-            <th class="pb-2.5 pr-6">Aliran Kas</th>
-            <th class="pb-2.5 text-right">Nominal</th>
+          <tr [ngClass]="isDarkMode() ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-500'" class="border-b font-bold uppercase tracking-wider">
+            <th class="pb-3.5 pr-6">Waktu</th>
+            <th class="pb-3.5 pr-6">Deskripsi</th>
+            <th class="pb-3.5 pr-6">Tipe</th>
+            <th class="pb-3.5 pr-6">Kategori</th>
+            <th class="pb-3.5 pr-6">Aliran Kas</th>
+            <th class="pb-3.5 text-right">Nominal</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-200/10 dark:divide-slate-850">
-          <tr *ngFor="let tx of transactions()" class="hover:bg-slate-105/30 dark:hover:bg-slate-900/20 transition-colors">
-            <td [ngClass]="isDarkMode() ? 'text-slate-350' : 'text-slate-700'" class="py-3 pr-6">{{ tx.date }}</td>
-            <td class="py-3 pr-6 font-semibold">{{ tx.description }}</td>
-            <td class="py-3 pr-6">
+        <tbody class="divide-y divide-slate-200/60 dark:divide-slate-800/60">
+          <tr *ngFor="let tx of filteredTransactions()" class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+            
+            <!-- Date -->
+            <td [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-500'" class="py-4 pr-6 font-medium">
+              {{ tx.date }}
+            </td>
+
+            <!-- Description -->
+            <td class="py-4 pr-6">
+              <span [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="font-bold block group-hover:text-blue-500 transition-colors">
+                {{ tx.description }}
+              </span>
+            </td>
+
+            <!-- Type Badge -->
+            <td class="py-4 pr-6">
               <span 
                 [ngClass]="{
-                  'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20': tx.type === 'INCOME',
-                  'bg-rose-500/10 text-rose-600 border border-rose-500/20': tx.type === 'EXPENSE',
-                  'bg-amber-500/10 text-amber-600 border border-amber-500/20': tx.type === 'MUTASI'
+                  'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20': tx.type === 'INCOME',
+                  'bg-rose-500/10 text-rose-500 dark:text-rose-400 border border-rose-500/20': tx.type === 'EXPENSE',
+                  'bg-amber-500/10 text-amber-500 dark:text-amber-400 border border-amber-500/20': tx.type === 'MUTASI'
                 }"
-                class="px-1.5 py-0.5 rounded text-[10px] font-bold"
+                class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider"
               >
                 {{ tx.type }}
               </span>
             </td>
-            <td class="py-3 pr-6"><span class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[10px] font-bold text-slate-700 dark:text-slate-300">{{ tx.category }}</span></td>
-            <td [ngClass]="isDarkMode() ? 'text-slate-350' : 'text-slate-700'" class="py-3 pr-6">
-              <span *ngIf="tx.type === 'INCOME'">&rarr; Ke {{ tx.dest }}</span>
-              <span *ngIf="tx.type === 'EXPENSE'">&larr; Dari {{ tx.source }}</span>
-              <span *ngIf="tx.type === 'MUTASI'">Dari {{ tx.source }} ke {{ tx.dest }}</span>
+
+            <!-- Category -->
+            <td class="py-4 pr-6">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border"
+                    [ngClass]="isDarkMode() ? 'bg-slate-800/80 border-slate-700 text-slate-300' : 'bg-slate-100 border-slate-200 text-slate-700'">
+                {{ tx.category }}
+              </span>
             </td>
+
+            <!-- Cash Flow Direction -->
+            <td [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="py-4 pr-6 font-medium">
+              <span *ngIf="tx.type === 'INCOME'" class="flex items-center gap-1 text-emerald-500">
+                <span>&rarr; Masuk ke</span> <strong class="font-bold underline decoration-emerald-500/30">{{ tx.dest }}</strong>
+              </span>
+              <span *ngIf="tx.type === 'EXPENSE'" class="flex items-center gap-1 text-rose-500">
+                <span>&larr; Keluar dari</span> <strong class="font-bold underline decoration-rose-500/30">{{ tx.source }}</strong>
+              </span>
+              <span *ngIf="tx.type === 'MUTASI'" class="flex items-center gap-1 text-amber-500">
+                <span>Dari <strong>{{ tx.source }}</strong> &rarr; <strong>{{ tx.dest }}</strong></span>
+              </span>
+            </td>
+
+            <!-- Amount -->
             <td 
               [ngClass]="{
-                'text-emerald-500': tx.type === 'INCOME',
-                'text-rose-500': tx.type === 'EXPENSE',
-                'text-amber-500': tx.type === 'MUTASI'
+                'text-emerald-500 dark:text-emerald-400': tx.type === 'INCOME',
+                'text-rose-500 dark:text-rose-400': tx.type === 'EXPENSE',
+                'text-amber-500 dark:text-amber-400': tx.type === 'MUTASI'
               }"
-              class="py-3 text-right font-bold text-xs"
+              class="py-4 text-right font-extrabold text-sm"
             >
-              {{ tx.type === 'EXPENSE' ? '-' : '' }}{{ tx.amount | currency:'IDR':'Rp ':'1.0-0' }}
+              {{ tx.type === 'EXPENSE' ? '-' : (tx.type === 'INCOME' ? '+' : '') }}{{ tx.amount | currency:'IDR':'Rp ':'1.0-0' }}
             </td>
           </tr>
+
+          <!-- Empty State -->
+          <tr *ngIf="filteredTransactions().length === 0">
+            <td colspan="6" class="py-12 text-center">
+              <div class="flex flex-col items-center justify-center space-y-2">
+                <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <p class="text-xs font-semibold" [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-700'">Tidak ada transaksi yang cocok</p>
+                <p class="text-[11px] text-slate-400">Coba ubah kata kunci pencarian atau ganti filter tipe.</p>
+              </div>
+            </td>
+          </tr>
+
         </tbody>
       </table>
     </div>
   </div>
+
 </div>

@@ -14,6 +14,7 @@ export class LoginComponent {
   protected readonly isDarkMode = signal(localStorage.getItem('theme') === 'dark');
   protected readonly identifier = signal('');
   protected readonly password = signal('');
+  protected readonly showPassword = signal(false);
   protected readonly errorMessage = signal('');
   protected readonly isLoading = signal(false);
 
@@ -27,6 +28,10 @@ export class LoginComponent {
     });
   }
 
+  protected toggleShowPassword(): void {
+    this.showPassword.update(val => !val);
+  }
+
   protected onLogin(event: Event): void {
     event.preventDefault();
     
@@ -34,18 +39,17 @@ export class LoginComponent {
     const pass = this.password().trim();
 
     if (!id || !pass) {
-      this.errorMessage.set('Semua field wajib diisi!');
+      this.errorMessage.set('Silakan masukkan email/nomor telepon dan kata sandi!');
       return;
     }
 
     this.isLoading.set(true);
     this.errorMessage.set('');
 
-    // Simulasi otentikasi lokal (khusus UI)
+    // Simulasi otentikasi lokal
     setTimeout(() => {
       this.isLoading.set(false);
       
-      // Simulasi kredensial (sesuai notes.md)
       if ((id === 'test@example.com' || id === '081234567890') && pass === 'password') {
         localStorage.setItem('isLoggedIn', 'true');
         localStorage.setItem('username', 'Rizky Chandra');
@@ -53,8 +57,8 @@ export class LoginComponent {
         localStorage.setItem('phone', '081234567890');
         this.loginSuccess.emit();
       } else {
-        this.errorMessage.set('Email/Nomor Telepon atau Password salah! (Uji coba: test@example.com & password)');
+        this.errorMessage.set('Email/nomor telepon atau kata sandi tidak sesuai!');
       }
-    }, 800);
+    }, 600);
   }
 }

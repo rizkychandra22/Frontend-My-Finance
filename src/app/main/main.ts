@@ -1,4 +1,4 @@
-import { Component, signal, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
+import { AfterViewInit, Component, signal, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -44,15 +44,22 @@ interface Transaction {
   ],
   templateUrl: './main.html'
 })
-export class MainComponent {
+export class MainComponent implements AfterViewInit {
   @Output() readonly logoutSuccess = new EventEmitter<void>();
 
-  @ViewChild('settingsDialog') private settingsDialog!: ElementRef<HTMLDialogElement>;
+  @ViewChild('biodataDialog') private biodataDialog!: ElementRef<HTMLDialogElement>;
+  @ViewChild('preferencesDialog') private preferencesDialog!: ElementRef<HTMLDialogElement>;
+  @ViewChild('mainContent') private mainContent?: ElementRef<HTMLElement>;
 
   // User details signals
   protected readonly username = signal(localStorage.getItem('username') || 'Rizky Chandra');
   protected readonly email = signal(localStorage.getItem('email') || 'test@example.com');
   protected readonly phone = signal(localStorage.getItem('phone') || '081234567890');
+
+  // Preferences signals (Setting rekening aktif, target menabung, dll)
+  protected readonly prefSavingsTarget = signal(localStorage.getItem('pref_savings_target') !== 'false');
+  protected readonly prefActiveAccountsOnly = signal(localStorage.getItem('pref_active_accounts') !== 'false');
+  protected readonly prefCashflowAlerts = signal(localStorage.getItem('pref_cashflow_alerts') !== 'false');
 
   // Navigation signals
   protected readonly isDarkMode = signal(localStorage.getItem('theme') === 'dark');
@@ -72,7 +79,7 @@ export class MainComponent {
       type: 'BANK',
       role: 'SAVINGS_VAULT',
       balance: 18500000,
-      description: 'Dedicated Rekening Khusus Tabungan & Uang Dingin'
+      description: 'Dedicated Rekening Khusus Tabungan (Vault)'
     },
     {
       id: '2',
@@ -136,7 +143,7 @@ export class MainComponent {
       dest: 'Seabank',
       amount: 1000000,
       category: 'MUTASI',
-      description: 'Alokasi bulanan tabungan uang dingin',
+      description: 'Alokasi bulanan tabungan vault',
       date: '26 Agu 2026'
     },
     {
@@ -162,6 +169,14 @@ export class MainComponent {
 
   constructor(private router: Router) {}
 
+  ngAfterViewInit(): void {
+    requestAnimationFrame(() => {
+      if (this.mainContent) {
+        this.mainContent.nativeElement.scrollTop = 0;
+      }
+    });
+  }
+
   protected toggleTheme(): void {
     this.isDarkMode.update(val => {
       const newVal = !val;
@@ -177,20 +192,24 @@ export class MainComponent {
   protected setActiveTab(tab: string): void {
     this.activeTab.set(tab);
     localStorage.setItem('activeTab', tab);
+    if (this.mainContent) {
+      this.mainContent.nativeElement.scrollTop = 0;
+    }
   }
 
-  protected openSettingsModal(): void {
+  // Biodata Modal Methods (Dipicu oleh tombol "Ubah Biodata" di halaman Profil)
+  protected openBiodataModal(): void {
     this.editName = this.username();
     this.editEmail = this.email();
     this.editPhone = this.phone();
-    this.settingsDialog.nativeElement.showModal();
+    this.biodataDialog.nativeElement.showModal();
   }
 
-  protected closeSettingsModal(): void {
-    this.settingsDialog.nativeElement.close();
+  protected closeBiodataModal(): void {
+    this.biodataDialog.nativeElement.close();
   }
 
-  protected saveSettings(event: Event): void {
+  protected saveBiodata(event: Event): void {
     event.preventDefault();
     localStorage.setItem('username', this.editName.trim());
     localStorage.setItem('email', this.editEmail.trim());
@@ -198,7 +217,38 @@ export class MainComponent {
     this.username.set(this.editName.trim());
     this.email.set(this.editEmail.trim());
     this.phone.set(this.editPhone.trim());
-    this.closeSettingsModal();
+    this.closeBiodataModal();
+  }
+
+  // Preferences Modal Methods (Dipicu oleh Icon Gear di Header untuk setting rekening aktif & target menabung)
+  protected openPreferencesModal(): void {
+    this.preferencesDialog.nativeElement.showModal();
+  }
+
+  protected closePreferencesModal(): void {
+    this.preferencesDialog.nativeElement.close();
+  }
+
+  protected togglePref(key: 'savings' | 'accounts' | 'alerts'): void {
+    if (key === 'savings') {
+      this.prefSavingsTarget.update(v => {
+        const next = !v;
+        localStorage.setItem('pref_savings_target', String(next));
+        return next;
+      });
+    } else if (key === 'accounts') {
+      this.prefActiveAccountsOnly.update(v => {
+        const next = !v;
+        localStorage.setItem('pref_active_accounts', String(next));
+        return next;
+      });
+    } else if (key === 'alerts') {
+      this.prefCashflowAlerts.update(v => {
+        const next = !v;
+        localStorage.setItem('pref_cashflow_alerts', String(next));
+        return next;
+      });
+    }
   }
 
   protected onLogout(): void {
