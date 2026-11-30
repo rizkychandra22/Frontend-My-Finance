@@ -72,12 +72,75 @@
     </button>
   </div>
 
-  <!-- Transactions Table / List Container -->
+  <!-- Transactions Container -->
   <div 
     [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40'" 
-    class="border rounded-2xl p-5 overflow-hidden"
+    class="border rounded-2xl p-4 sm:p-5 overflow-hidden"
   >
-    <div class="overflow-x-auto">
+    <!-- MOBILE VIEW: Native Card List (No horizontal scrolling!) -->
+    <div class="block sm:hidden space-y-2.5">
+      <div 
+        *ngFor="let tx of filteredTransactions()"
+        [ngClass]="isDarkMode() ? 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700' : 'bg-slate-50 border-slate-200/80 hover:border-slate-300'"
+        class="p-3 border rounded-xl flex items-center justify-between transition-all"
+      >
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Type Icon -->
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+               [ngClass]="{
+                 'bg-emerald-500/10 text-emerald-500': tx.type === 'INCOME',
+                 'bg-rose-500/10 text-rose-500': tx.type === 'EXPENSE',
+                 'bg-amber-500/10 text-amber-500': tx.type === 'MUTASI'
+               }">
+            <svg *ngIf="tx.type === 'INCOME'" class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+            <svg *ngIf="tx.type === 'EXPENSE'" class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+            <svg *ngIf="tx.type === 'MUTASI'" class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <h4 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xs font-bold truncate">
+              {{ tx.description }}
+            </h4>
+            <div class="flex items-center gap-1.5 mt-0.5 text-[10px] text-slate-400">
+              <span>{{ tx.date }}</span>
+              <span>&bull;</span>
+              <span class="font-medium">
+                {{ tx.type === 'INCOME' ? ('Ke ' + tx.dest) : (tx.type === 'EXPENSE' ? ('Dari ' + tx.source) : (tx.source + ' → ' + tx.dest)) }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-right flex-shrink-0 ml-2">
+          <span class="text-xs font-bold block"
+                [ngClass]="{
+                  'text-emerald-500 dark:text-emerald-400': tx.type === 'INCOME',
+                  'text-rose-500 dark:text-rose-400': tx.type === 'EXPENSE',
+                  'text-amber-500 dark:text-amber-400': tx.type === 'MUTASI'
+                }">
+            {{ tx.type === 'EXPENSE' ? '-' : (tx.type === 'INCOME' ? '+' : '') }}{{ tx.amount | currency:'IDR':'Rp ':'1.0-0' }}
+          </span>
+          <span class="text-[9px] uppercase font-bold text-slate-400 bg-slate-200/50 dark:bg-slate-800 px-1.5 py-0.25 rounded inline-block mt-0.5">
+            {{ tx.category }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Mobile Empty State -->
+      <div *ngIf="filteredTransactions().length === 0" class="py-10 text-center">
+        <p class="text-xs font-semibold" [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-700'">Tidak ada transaksi</p>
+        <p class="text-[11px] text-slate-400 mt-1">Coba sesuaikan kata kunci pencarian atau filter.</p>
+      </div>
+    </div>
+
+    <!-- DESKTOP VIEW: Data Table (Screen >= sm) -->
+    <div class="hidden sm:block overflow-x-auto">
       <table class="w-full text-left text-xs whitespace-nowrap">
         <thead>
           <tr [ngClass]="isDarkMode() ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-500'" class="border-b font-bold uppercase tracking-wider">
