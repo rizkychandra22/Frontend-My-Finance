@@ -25,6 +25,11 @@ export class TransaksiComponent {
 
   protected readonly activeFilter = signal<'ALL' | 'INCOME' | 'EXPENSE' | 'MUTASI'>('ALL');
   protected readonly searchQuery = signal('');
+  protected readonly viewMode = signal<'cards' | 'table'>('cards');
+
+  protected setViewMode(mode: 'cards' | 'table'): void {
+    this.viewMode.set(mode);
+  }
 
   protected readonly filteredTransactions = computed(() => {
     const list = this.transactions();
