@@ -13,7 +13,7 @@
   <!-- Top Widgets (Compact p-4, rounded-xl, border-t-4) -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
     <!-- Total Wealth Widget -->
-    <div [ngClass]="isDarkMode() ? 'bg-slate-900/40 border-slate-900/40' : 'bg-white border-slate-250'" class="md:col-span-1 border border-t-4 border-t-blue-500 rounded-xl p-4 shadow-sm relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <div [ngClass]="isDarkMode() ? 'bg-slate-900/40 border-slate-900/40 hover:border-slate-800' : 'bg-white border-slate-250 hover:border-slate-300'" class="md:col-span-1 border border-t-4 border-t-blue-500 rounded-xl p-4 shadow-sm relative overflow-hidden transition-colors duration-200">
       <div class="absolute -right-10 -bottom-10 w-24 h-24 bg-blue-500/5 rounded-full blur-3xl"></div>
       <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block mb-1">Total Kekayaan Anda</span>
       <h3 [ngClass]="isDarkMode() ? 'text-slate-100' : 'text-slate-900'" class="text-2xl font-bold tracking-tight">{{ totalWealth | currency:'IDR':'Rp ':'1.0-0' }}</h3>
@@ -26,7 +26,7 @@
     </div>
 
     <!-- Savings Target Progress -->
-    <div [ngClass]="isDarkMode() ? 'bg-slate-900/40 border-slate-900/40' : 'bg-white border-slate-250'" class="md:col-span-2 border border-t-4 border-t-blue-500 rounded-xl p-4 shadow-sm flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <div [ngClass]="isDarkMode() ? 'bg-slate-900/40 border-slate-900/40 hover:border-slate-800' : 'bg-white border-slate-250 hover:border-slate-300'" class="md:col-span-2 border border-t-4 border-t-blue-500 rounded-xl p-4 shadow-sm flex flex-col justify-between transition-colors duration-200">
       <div>
         <div class="flex justify-between items-center mb-1">
           <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Savings Vault Target</span>
@@ -58,7 +58,7 @@
       <!-- Income Card -->
       <div 
         [ngClass]="isDarkMode() ? 'bg-slate-900/30 border-slate-900/40 hover:border-slate-800' : 'bg-white border-slate-250 hover:border-slate-300'"
-        class="border border-t-4 border-t-emerald-500 rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md group flex flex-col justify-between relative overflow-hidden shadow-sm min-h-[140px]"
+        class="border border-t-4 border-t-emerald-500 rounded-xl p-4 transition-all duration-200 group flex flex-col justify-between relative overflow-hidden shadow-sm min-h-[140px]"
       >
         <div class="space-y-2">
           <!-- Top Row: Title Left, Badge + Icon Right -->
@@ -93,7 +93,7 @@
       <!-- Expense Card -->
       <div 
         [ngClass]="isDarkMode() ? 'bg-slate-900/30 border-slate-900/40 hover:border-slate-800' : 'bg-white border-slate-250 hover:border-slate-300'"
-        class="border border-t-4 border-t-rose-500 rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md group flex flex-col justify-between relative overflow-hidden shadow-sm min-h-[140px]"
+        class="border border-t-4 border-t-rose-500 rounded-xl p-4 transition-all duration-200 group flex flex-col justify-between relative overflow-hidden shadow-sm min-h-[140px]"
       >
         <div class="space-y-2">
           <!-- Top Row: Title Left, Badge + Icon Right -->
@@ -128,7 +128,7 @@
       <!-- Mutation Card -->
       <div 
         [ngClass]="isDarkMode() ? 'bg-slate-900/30 border-slate-900/40 hover:border-slate-800' : 'bg-white border-slate-250 hover:border-slate-300'"
-        class="border border-t-4 border-t-amber-500 rounded-xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md group flex flex-col justify-between relative overflow-hidden shadow-sm min-h-[140px]"
+        class="border border-t-4 border-t-amber-500 rounded-xl p-4 transition-all duration-200 group flex flex-col justify-between relative overflow-hidden shadow-sm min-h-[140px]"
       >
         <div class="space-y-2">
           <!-- Top Row: Title Left, Badge + Icon Right -->
@@ -165,7 +165,7 @@
   <!-- Charts & Transactions Section (Compact sm size) -->
   <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
     <!-- Graph Card -->
-    <div [ngClass]="isDarkMode() ? 'bg-slate-900/30 border-slate-900/40' : 'bg-white border-slate-250'" class="lg:col-span-3 border border-t-4 border-t-blue-500 rounded-xl p-4 shadow-sm flex flex-col justify-between min-h-[320px] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <div [ngClass]="isDarkMode() ? 'bg-slate-900/30 border-slate-900/40 hover:border-slate-800' : 'bg-white border-slate-250 hover:border-slate-300'" class="lg:col-span-3 border border-t-4 border-t-blue-500 rounded-xl p-4 shadow-sm flex flex-col justify-between min-h-[320px] transition-colors duration-200">
       <div>
         <h3 [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="text-xs font-bold uppercase tracking-wider">Grafik Arus Kas Bulanan</h3>
         <p class="text-xs text-slate-600 mt-0.5">Perbandingan agregat pemasukan vs pengeluaran bulanan</p>
@@ -176,7 +176,7 @@
     </div>
 
     <!-- Transaction List Card -->
-    <div [ngClass]="isDarkMode() ? 'bg-slate-900/30 border-slate-900/40' : 'bg-white border-slate-250'" class="lg:col-span-2 border border-t-4 border-t-blue-500 rounded-xl p-4 shadow-sm flex flex-col justify-between min-h-[320px] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <div [ngClass]="isDarkMode() ? 'bg-slate-900/30 border-slate-900/40 hover:border-slate-800' : 'bg-white border-slate-250 hover:border-slate-300'" class="lg:col-span-2 border border-t-4 border-t-blue-500 rounded-xl p-4 shadow-sm flex flex-col justify-between min-h-[320px] transition-colors duration-200">
       <div>
         <div class="flex items-center justify-between mb-3">
           <h3 [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="text-xs font-bold uppercase tracking-wider">Transaksi Terakhir</h3>
