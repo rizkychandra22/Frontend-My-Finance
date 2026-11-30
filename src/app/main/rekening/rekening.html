@@ -51,18 +51,14 @@
   <!-- VIEW 1: Modern Visual Account Cards (Grid) -->
   <div *ngIf="viewMode() === 'grid'" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 animate-tab-in">
     <div 
-      *ngFor="let acc of accounts()"
+      *ngFor="let acc of accounts(); let i = index"
       [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20 hover:border-slate-700' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40 hover:border-slate-300'"
       class="border rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:-translate-y-0.5 group relative overflow-hidden flex flex-col justify-between"
     >
       <!-- Top Subtle Gradient Glow Accent according to role -->
       <div 
         class="absolute -top-12 -right-12 w-32 h-32 rounded-full blur-3xl pointer-events-none opacity-40 group-hover:opacity-75 transition-opacity"
-        [ngClass]="{
-          'bg-cyan-500': acc.role === 'SAVINGS_VAULT',
-          'bg-blue-600': acc.role === 'DAILY_OPERATIONAL',
-          'bg-purple-600': acc.role === 'BILL_SUBSCRIPTION'
-        }"
+        [ngClass]="getAccountGlowClass(i)"
       ></div>
 
       <!-- Top Row: Bank Name, Chip & Role Badge -->
@@ -70,12 +66,8 @@
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-3">
             <div 
-              class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm shadow-md"
-              [ngClass]="{
-                'bg-gradient-to-tr from-cyan-600 to-blue-500 text-white': acc.role === 'SAVINGS_VAULT',
-                'bg-gradient-to-tr from-blue-600 to-indigo-600 text-white': acc.role === 'DAILY_OPERATIONAL',
-                'bg-gradient-to-tr from-purple-600 to-pink-500 text-white': acc.role === 'BILL_SUBSCRIPTION'
-              }"
+              class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm"
+              [ngClass]="getAccountAvatarClass(i)"
             >
               {{ acc.name.substring(0, 2).toUpperCase() }}
             </div>
@@ -89,13 +81,9 @@
           <div>
             <span 
               class="text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border"
-              [ngClass]="{
-                'bg-cyan-500/10 text-cyan-500 dark:text-cyan-400 border-cyan-500/20': acc.role === 'SAVINGS_VAULT',
-                'bg-blue-500/10 text-blue-500 dark:text-blue-400 border-blue-500/20': acc.role === 'DAILY_OPERATIONAL',
-                'bg-purple-500/10 text-purple-500 dark:text-purple-400 border-purple-500/20': acc.role === 'BILL_SUBSCRIPTION'
-              }"
+              [ngClass]="getAccountBadgeClass(i)"
             >
-              {{ acc.role === 'SAVINGS_VAULT' ? 'Savings Vault' : (acc.role === 'DAILY_OPERATIONAL' ? 'Daily Pocket' : 'Subscription') }}
+              {{ acc.role === 'SAVINGS_VAULT' ? 'Savings Vault' : (acc.type === 'E_WALLET' ? 'E-Wallet Pocket' : (acc.role === 'DAILY_OPERATIONAL' ? 'Daily Pocket' : 'Subscription')) }}
             </span>
           </div>
         </div>
@@ -140,9 +128,10 @@
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-200/60 dark:divide-slate-800/60">
-          <tr *ngFor="let acc of accounts()" class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+          <tr *ngFor="let acc of accounts(); let i = index" class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
             <td [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="py-3.5 pr-6 font-bold flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-blue-500/10 text-blue-500 font-bold flex items-center justify-center text-[11px]">
+              <span class="w-7 h-7 rounded-lg text-white font-bold flex items-center justify-center text-[10px] shadow-sm"
+                    [ngClass]="getAccountAvatarClass(i)">
                 {{ acc.name.substring(0, 2).toUpperCase() }}
               </span>
               {{ acc.name }}
@@ -156,13 +145,9 @@
             <td class="py-3.5 pr-6">
               <span 
                 class="px-2 py-0.5 rounded-full text-[10px] font-bold border"
-                [ngClass]="{
-                  'bg-cyan-500/10 text-cyan-400 border-cyan-500/20': acc.role === 'SAVINGS_VAULT',
-                  'bg-blue-500/10 text-blue-400 border-blue-500/20': acc.role === 'DAILY_OPERATIONAL',
-                  'bg-purple-500/10 text-purple-400 border-purple-500/20': acc.role === 'BILL_SUBSCRIPTION'
-                }"
+                [ngClass]="getAccountBadgeClass(i)"
               >
-                {{ acc.role }}
+                {{ acc.role === 'SAVINGS_VAULT' ? 'Savings Vault' : (acc.type === 'E_WALLET' ? 'E-Wallet Pocket' : (acc.role === 'DAILY_OPERATIONAL' ? 'Daily Pocket' : 'Subscription')) }}
               </span>
             </td>
             <td [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="py-3.5 pr-6 font-medium">{{ acc.description }}</td>

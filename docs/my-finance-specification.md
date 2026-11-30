@@ -82,6 +82,22 @@ Sistem mengelompokkan rekening ke dalam fungsi spesifik untuk mengontrol alur da
 * **Daily Pocket (BCA / Mandiri):** Rekening operasional harian, tarik tunai, transaksi QRIS, dan kebutuhan konsumtif.
 * **Subscription Pocket (Bank Jago):** Rekening khusus pembayaran otomatis tagihan rutin (*Auto-Debit* Gemini AI Pro, internet, lisensi software).
 
+* **Standar Desain & Konsistensi Warna Kartu Rekening (Trio Palette):**
+  * **Pembatasan 3 Warna Aksen Harmonis:** Tampilan kartu rekening dibatasi secara ketat hanya menggunakan 3 varian warna aksen bertaraf premium untuk mencegah efek visual "pelangi" (*visual clutter*) dan menjaga kesan *fintech* yang bersih serta profesional:
+    1. **Warna 1 (Cyan / Teal Accent):** Nuansa segar dan modern.
+    2. **Warna 2 (Royal Blue / Indigo Accent):** Nuansa stabilitas perbankan utama.
+    3. **Warna 3 (Purple / Violet Accent):** Nuansa digital dinamis dan eksklusif.
+  * **Sistem Rotasi Siklis (1-2-3-1-2-3):** Warna diaplikasikan secara bergantian dan berulang (*rhythmic looping*) pada daftar rekening:
+    * *Rekening 1 (misal BCA):* Warna 1 (Cyan)
+    * *Rekening 2 (misal Mandiri):* Warna 2 (Blue)
+    * *Rekening 3 (misal Seabank):* Warna 3 (Purple)
+    * *Rekening 4 (misal Superbank):* Kembali ke Warna 1 (Cyan)
+    * *Rekening 5 (misal Bank Jago):* Kembali ke Warna 2 (Blue)
+    * *Rekening 6 (misal Gopay):* Kembali ke Warna 3 (Purple)
+  * **Roadmap Identitas Bank (Avatar Inisial $\rightarrow$ Logo Resmi):**
+    * *Fase Sekarang:* Kotak avatar menampilkan 2 huruf inisial bank (`BC`, `SE`, `BA`) dengan latar belakang gradien halus.
+    * *Fase Lanjutan:* Kotak avatar akan disematkan logo resmi perbankan/e-wallet, sementara aksen *ambient glow* dan border kartu tetap konsisten menggunakan rotasi 3 warna di atas.
+
 ### 2. Modul Menu Transaksi Dual-Mode (*Clean Separation of Concerns*)
 Halaman Transaksi dirancang menggunakan arsitektur **Dual-Mode** dengan *Toggle Switcher* di pojok kanan atas untuk memisahkan urusan arus kas harian dari urusan tabungan jangka panjang secara total:
 
