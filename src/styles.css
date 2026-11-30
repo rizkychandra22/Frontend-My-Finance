@@ -1,8 +1,34 @@
-/* You can add global styles to this file, and also import other style files */
-
+/* Global stylesheet for My-Finance */
 @import 'tailwindcss';
 
-/* Sembunyikan scrollbar bawaan di perangkat mobile agar terlihat seperti native app */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Subtle modern scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Hide scrollbars on mobile */
 @media (max-width: 767px) {
   ::-webkit-scrollbar {
     display: none !important;
@@ -13,16 +39,31 @@
   }
 }
 
-/* Cegah efek rubber-banding / elastic bounce scroll pada peramban mobile */
+/* Prevent elastic bounce on mobile */
 html, body {
   height: 100%;
   overflow: hidden;
   overscroll-behavior-y: none !important;
 }
 
-/* Batasi overscroll bounce agar hanya terjadi di kontainer scroll internal */
 main, .overflow-y-auto {
   overscroll-behavior-y: contain !important;
+}
+
+/* Tab Transition Animations */
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-in {
+  animation: tabFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Modal Dialog Center Styling & Backdrop Blur (Shadcn Style) */
@@ -32,75 +73,23 @@ dialog {
   left: 50% !important;
   transform: translate(-50%, -50%) !important;
   margin: 0 !important;
-  border-radius: 12px;
+  border-radius: 16px;
   outline: none;
 }
 
 dialog::backdrop {
-  background-color: rgba(15, 23, 42, 0.4) !important; /* slate-900 overlay */
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
+  background-color: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
 }
 
-/* Readable secondary text and semantic colors in both appearance modes. */
+/* High Contrast & Clean Theme Colors */
 .mf-theme-light .text-slate-400,
-.mf-theme-light .text-slate-400\/60,
-.mf-theme-light .text-slate-400\/80,
-.mf-theme-light .text-slate-500,
-.mf-theme-light .text-slate-350 {
+.mf-theme-light .text-slate-500 {
   color: #475569 !important;
 }
 
 .mf-theme-dark .text-slate-400,
-.mf-theme-dark .text-slate-400\/60,
-.mf-theme-dark .text-slate-400\/80,
-.mf-theme-dark .text-slate-500,
-.mf-theme-dark .text-slate-600,
-.mf-theme-dark .text-slate-350 {
-  color: #cbd5e1 !important;
-}
-
-.mf-theme-light .text-blue-400,
-.mf-theme-light .text-blue-500,
-.mf-theme-light .text-blue-600 {
-  color: #1d4ed8 !important;
-}
-
-.mf-theme-dark .text-blue-400,
-.mf-theme-dark .text-blue-500,
-.mf-theme-dark .text-blue-600 {
-  color: #93c5fd !important;
-}
-
-.mf-theme-light .text-emerald-500,
-.mf-theme-light .text-emerald-600 {
-  color: #047857 !important;
-}
-
-.mf-theme-dark .text-emerald-500,
-.mf-theme-dark .text-emerald-600 {
-  color: #6ee7b7 !important;
-}
-
-.mf-theme-light .text-rose-500,
-.mf-theme-light .text-rose-600 {
-  color: #be123c !important;
-}
-
-.mf-theme-dark .text-rose-500,
-.mf-theme-dark .text-rose-600 {
-  color: #fda4af !important;
-}
-
-.mf-theme-light .text-amber-500,
-.mf-theme-light .text-amber-600,
-.mf-theme-light .text-amber-700 {
-  color: #b45309 !important;
-}
-
-.mf-theme-dark .text-amber-400,
-.mf-theme-dark .text-amber-500,
-.mf-theme-dark .text-amber-600,
-.mf-theme-dark .text-amber-700 {
-  color: #fcd34d !important;
+.mf-theme-dark .text-slate-500 {
+  color: #94a3b8 !important;
 }
