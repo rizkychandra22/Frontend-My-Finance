@@ -8,6 +8,7 @@ interface Account {
   role: 'SAVINGS_VAULT' | 'DAILY_OPERATIONAL' | 'BILL_SUBSCRIPTION';
   balance: number;
   description: string;
+  status?: 'ACTIVE' | 'INACTIVE';
 }
 
 @Component({
@@ -36,6 +37,13 @@ export class RekeningComponent {
 
   protected setViewMode(mode: 'grid' | 'table'): void {
     this.viewMode.set(mode);
+  }
+
+  // Label Peran Alokasi Murni 3-Bucket Strategy
+  protected getRoleBadgeLabel(role: Account['role']): string {
+    if (role === 'SAVINGS_VAULT') return 'Savings Vault';
+    if (role === 'DAILY_OPERATIONAL') return 'Daily Pocket';
+    return 'Subscription';
   }
 
   // Murni 3 Varian Warna Konsisten (Rotasi 1: Cyan, 2: Blue, 3: Purple)

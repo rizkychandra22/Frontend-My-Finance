@@ -17,6 +17,7 @@ interface Account {
   role: 'SAVINGS_VAULT' | 'DAILY_OPERATIONAL' | 'BILL_SUBSCRIPTION';
   balance: number;
   description: string;
+  status?: 'ACTIVE' | 'INACTIVE';
 }
 
 interface Transaction {
@@ -79,7 +80,8 @@ export class MainComponent implements AfterViewInit {
       type: 'BANK',
       role: 'SAVINGS_VAULT',
       balance: 18500000,
-      description: 'Dedicated Rekening Khusus Tabungan (Vault)'
+      description: 'Dedicated Rekening Khusus Tabungan (Vault)',
+      status: 'ACTIVE'
     },
     {
       id: '2',
@@ -87,7 +89,8 @@ export class MainComponent implements AfterViewInit {
       type: 'BANK',
       role: 'DAILY_OPERATIONAL',
       balance: 5420000,
-      description: 'Rekening Operasional Harian, QRIS, & Tarik Tunai'
+      description: 'Rekening Operasional Harian, QRIS, & Tarik Tunai',
+      status: 'ACTIVE'
     },
     {
       id: '3',
@@ -95,7 +98,8 @@ export class MainComponent implements AfterViewInit {
       type: 'BANK',
       role: 'BILL_SUBSCRIPTION',
       balance: 1280000,
-      description: 'Rekening khusus pembayaran otomatis tagihan rutin'
+      description: 'Rekening khusus pembayaran otomatis tagihan rutin',
+      status: 'ACTIVE'
     },
     {
       id: '4',
@@ -103,7 +107,8 @@ export class MainComponent implements AfterViewInit {
       type: 'E_WALLET',
       role: 'DAILY_OPERATIONAL',
       balance: 650000,
-      description: 'Dompet digital untuk operasional/jajan harian'
+      description: 'Dompet digital untuk operasional/jajan harian',
+      status: 'INACTIVE'
     }
   ]);
 

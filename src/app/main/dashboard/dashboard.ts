@@ -9,6 +9,7 @@ interface Account {
   role: 'SAVINGS_VAULT' | 'DAILY_OPERATIONAL' | 'BILL_SUBSCRIPTION';
   balance: number;
   description: string;
+  status?: 'ACTIVE' | 'INACTIVE';
 }
 
 interface Transaction {
@@ -46,6 +47,10 @@ export class OverviewComponent implements AfterViewInit {
   // Local getters
   protected get totalWealth(): number {
     return this.accounts().reduce((sum, acc) => sum + acc.balance, 0);
+  }
+
+  protected get activeAccountsCount(): number {
+    return this.accounts().filter(a => a.status !== 'INACTIVE').length;
   }
 
   protected get totalSavings(): number {

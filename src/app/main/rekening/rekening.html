@@ -83,7 +83,7 @@
               class="text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border"
               [ngClass]="getAccountBadgeClass(i)"
             >
-              {{ acc.role === 'SAVINGS_VAULT' ? 'Savings Vault' : (acc.type === 'E_WALLET' ? 'E-Wallet Pocket' : (acc.role === 'DAILY_OPERATIONAL' ? 'Daily Pocket' : 'Subscription')) }}
+              {{ getRoleBadgeLabel(acc.role) }}
             </span>
           </div>
         </div>
@@ -102,9 +102,11 @@
           </span>
         </div>
 
-        <div class="flex items-center gap-1.5 text-xs text-emerald-500 font-bold">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Aktif</span>
+        <div class="flex items-center gap-1.5 text-xs font-bold"
+             [ngClass]="acc.status === 'INACTIVE' ? 'text-rose-500' : 'text-emerald-500'">
+          <span class="w-2 h-2 rounded-full"
+                [ngClass]="acc.status === 'INACTIVE' ? 'bg-rose-500' : 'bg-emerald-500 animate-pulse'"></span>
+          <span>{{ acc.status === 'INACTIVE' ? 'Non-Aktif' : 'Aktif' }}</span>
         </div>
       </div>
     </div>
@@ -122,6 +124,7 @@
           <tr [ngClass]="isDarkMode() ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-500'" class="border-b font-bold uppercase tracking-wider">
             <th class="pb-3 pr-6">Rekening</th>
             <th class="pb-3 pr-6">Tipe</th>
+            <th class="pb-3 pr-6">Status</th>
             <th class="pb-3 pr-6">Peran Alokasi</th>
             <th class="pb-3 pr-6">Keterangan</th>
             <th class="pb-3 text-right">Saldo Saat Ini</th>
@@ -143,11 +146,19 @@
               </span>
             </td>
             <td class="py-3.5 pr-6">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold"
+                    [ngClass]="acc.status === 'INACTIVE' ? 'text-rose-500' : 'text-emerald-500'">
+                <span class="w-1.5 h-1.5 rounded-full"
+                      [ngClass]="acc.status === 'INACTIVE' ? 'bg-rose-500' : 'bg-emerald-500 animate-pulse'"></span>
+                <span>{{ acc.status === 'INACTIVE' ? 'Non-Aktif' : 'Aktif' }}</span>
+              </span>
+            </td>
+            <td class="py-3.5 pr-6">
               <span 
                 class="px-2 py-0.5 rounded-full text-[10px] font-bold border"
                 [ngClass]="getAccountBadgeClass(i)"
               >
-                {{ acc.role === 'SAVINGS_VAULT' ? 'Savings Vault' : (acc.type === 'E_WALLET' ? 'E-Wallet Pocket' : (acc.role === 'DAILY_OPERATIONAL' ? 'Daily Pocket' : 'Subscription')) }}
+                {{ getRoleBadgeLabel(acc.role) }}
               </span>
             </td>
             <td [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="py-3.5 pr-6 font-medium">{{ acc.description }}</td>

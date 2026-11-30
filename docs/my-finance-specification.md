@@ -98,6 +98,18 @@ Sistem mengelompokkan rekening ke dalam fungsi spesifik untuk mengontrol alur da
     * *Fase Sekarang:* Kotak avatar menampilkan 2 huruf inisial bank (`BC`, `SE`, `BA`) dengan latar belakang gradien halus.
     * *Fase Lanjutan:* Kotak avatar akan disematkan logo resmi perbankan/e-wallet, sementara aksen *ambient glow* dan border kartu tetap konsisten menggunakan rotasi 3 warna di atas.
 
+* **Status Operasional Rekening (`status`):**
+  * **`ACTIVE` (Aktif):**
+    * *Indikator Visual:* Titik hijau berdenyut (`bg-emerald-500 animate-pulse`) + label teks hijau (`text-emerald-500`).
+    * *Definisi:* Rekening reguler aktif yang siap digunakan untuk operasional harian, tabungan, maupun langganan rutin.
+  * **`INACTIVE` (Non-Aktif / Rekening Pasif / *Dormant Account*):**
+    * *Indikator Visual:* Titik merah statis (`bg-rose-500`) + label teks merah (`text-rose-500`).
+    * *Definisi Istilah Perbankan:*
+      1. **Rekening Dormant (*Dormant Account*):** Istilah resmi perbankan universal untuk rekening yang tidak memiliki aktivitas transaksi nasabah dalam periode tertentu (umumnya 3–6 bulan atau 1 tahun).
+      2. **Rekening Pasif:** Istilah baku Bahasa Indonesia dari otoritas perbankan (BI/OJK) untuk rekening tanpa mutasi.
+      3. **Non-Aktif / Ditutup (*Closed Account*):** Rekening atau akun e-wallet (seperti Gopay) yang dinonaktifkan pengguna atau sistem.
+    * *Pemisahan Warna Status vs Tema Kartu:* Indikator merah/hijau murni menandakan status fungsional rekening, sehingga kartu rekening itu sendiri tetap konsisten mengikuti sistem rotasi 3 warna aksen (*Trio Palette*) tanpa merusak harmoni visual.
+
 ### 2. Modul Menu Transaksi Dual-Mode (*Clean Separation of Concerns*)
 Halaman Transaksi dirancang menggunakan arsitektur **Dual-Mode** dengan *Toggle Switcher* di pojok kanan atas untuk memisahkan urusan arus kas harian dari urusan tabungan jangka panjang secara total:
 
