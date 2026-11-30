@@ -50,17 +50,27 @@ Menggunakan 2 atribut klasifikasi untuk pencatatan yang presisi:
    * **`BUSINESS`**: Pemasukan dari unit bisnis/usaha mandiri (langganan cloud deployment klien, sewa server pribadi, dll.).
 
 ### B. Transaksi Pengeluaran (`EXPENSE`)
-Murni menggunakan **1 Kategori Sumber** tanpa Kategori Jenis (seluruh pengeluaran bersifat personal/konsumtif):
+Mencatat seluruh arus uang keluar yang **memotong langsung saldo total pada Rekening Asal** (Bank atau E-Wallet) yang dipilih, diklasifikasikan ke dalam pos alokasi pengeluaran spesifik:
 
-1. **Kategori Sumber (`KategoriSumberExpense`)**:
-   * **`DAILY_EXPENSE`**: Makan, bensin, belanja kebutuhan harian/pokok.
-   * **`SUBSCRIPTION`**: Gemini AI Pro, internet, software & tagihan rutin.
-   * **`SHOPPING`**: Belanja barang (marketplace online / offline).
-   * **`ENTERTAINMENT`**: Hiburan, jajan, rokok, nongkrong, hobi/alat musik.
-   * **`HEALTH_CARE`**: Obat-obatan, vitamin, biaya dokter.
-   * **`SOCIAL_GIVING`**: Sedekah, infaq, kado, kondangan.
-   * **`MAINTENANCE`**: Perawatan/servis global (motor, laptop, HP, gitar, dll.).
-   * **`OPERATIONAL`**: Biaya operasional proyek/kebutuhan teknis (domain/hosting awal).
+1. **Rekening Asal (`sourceAccount`) [WAJIB]**:
+   * Rekening bank atau dompet digital yang saldonya langsung terpotong secara atomik (misal: *BCA, Bank Jago, Gopay, OVO*).
+
+2. **Kategori Pengeluaran (`KategoriExpense`)**:
+   * **`DAILY_EXPENSE`**: Kebutuhan harian pokok (makan siang, belanja dapur, bensin, parkir).
+   * **`SUBSCRIPTION`**: Langganan rutin personal (Gemini AI Pro, internet rumah, layanan streaming/software).
+   * **`OPERATIONAL`**: Biaya operasional teknis & bisnis (tagihan sewa cloud server utama, domain klien, perlengkapan server/jaringan).
+   * **`SHOPPING`**: Belanja barang personal (pakaian, gadget, kebutuhan sekunder di marketplace online/offline).
+   * **`ENTERTAINMENT`**: Hiburan santai (nongkrong, jajan kopi, rokok, rekreasi, hobi/alat musik).
+   * **`HEALTH_CARE`**: Biaya kesehatan (obat-obatan, vitamin, periksa dokter).
+   * **`SOCIAL_GIVING`**: Pengeluaran sosial (sedekah, infaq, zakat, amplop kondangan, hadiah).
+   * **`MAINTENANCE`**: Servis & perawatan aset fisik (servis motor, ganti oli, servis laptop/HP).
+
+### C. Transaksi Mutasi Antar Rekening (`MUTASI`)
+Mencatat pemindahan dana internal antar-rekening pengguna tanpa mengubah total kekayaan (*Net Wealth*):
+
+1. **Rekening Asal (`sourceAccount`) [WAJIB]**: Rekening/dompet yang saldonya berkurang (`-$inc`).
+2. **Rekening Tujuan (`destAccount`) [WAJIB]**: Rekening/dompet yang saldonya bertambah (`+$inc`).
+3. **Peran Strategis**: Mendukung ekosistem alokasi dana *3-Bucket* (misal: pemindahan dana dingin dari BCA ke Seabank Vault, atau top-up saldo e-wallet Gopay dari Mandiri).
 
 ---
 
@@ -72,17 +82,50 @@ Sistem mengelompokkan rekening ke dalam fungsi spesifik untuk mengontrol alur da
 * **Daily Pocket (BCA / Mandiri):** Rekening operasional harian, tarik tunai, transaksi QRIS, dan kebutuhan konsumtif.
 * **Subscription Pocket (Bank Jago):** Rekening khusus pembayaran otomatis tagihan rutin (*Auto-Debit* Gemini AI Pro, internet, lisensi software).
 
-### 2. Modul Pencatatan Transaksi Smart Engine
-* **Form Input 3-Tab (INCOME, EXPENSE, MUTASI):** Antarmuka responsif dengan `p-inputNumber` bertanda `Rp` dan format titik ribuan otomatis.
-* **Struktur Form Dinamis:**
-  * **Tab INCOME:** Menampilkan dropdown *Kategori Sumber*, *Kategori Jenis*, *Tipe Rekening* (`BANK`/`E_WALLET`), dan *Akun Rekening Spesifik*.
-  * **Tab EXPENSE:** Menampilkan dropdown *Kategori Sumber*, *Tipe Rekening* (`BANK`/`E_WALLET`), dan *Akun Rekening Spesifik* (tanpa Kategori Jenis).
-  * **Tab MUTASI:** Menampilkan pasangan *Rekening Asal* (Tipe & Akun) dan *Rekening Tujuan* (Tipe & Akun).
-* **Atomic Balance Update:** Setiap input transaksi menjalankan operasi atomik `$inc` ke MongoDB sehingga saldo rekening diperbarui secara *real-time*.
+### 2. Modul Menu Transaksi Dual-Mode (*Clean Separation of Concerns*)
+Halaman Transaksi dirancang menggunakan arsitektur **Dual-Mode** dengan *Toggle Switcher* di pojok kanan atas untuk memisahkan urusan arus kas harian dari urusan tabungan jangka panjang secara total:
 
-### 3. Modul Tabungan (*Dedicated Savings Vault*)
-* Menampilkan *progress bar* dan target nominal tabungan berdasarkan total akumulasi saldo yang berada pada Rekening Khusus Tabungan (Seabank/Superbank).
-* Memungkinkan pemantauan progres dana dingin tanpa perlu pemisahan fisik yang membingungkan.
+* **Header Adaptif Dinamis:**
+  * **Mode 1 (Default):**
+    * *Badge Status:* `● ARUS KAS HARIAN`
+    * *Judul Utama:* **`Riwayat Transaksi Rekening`**
+    * *Deskripsi:* *Catat seluruh pergerakan dana operasional masuk, keluar, dan mutasi antar rekening harian.*
+  * **Mode 2:**
+    * *Badge Status:* `● TARGET MENABUNG VAULT`
+    * *Judul Utama:* **`Riwayat Transaksi Tabungan`**
+    * *Deskripsi:* *Kelola pemenuhan target menabung dan pantau seluruh riwayat setoran uang dingin ke rekening vault.*
+
+* **Rincian Mode 1: `Transaksi Rekening` (Keseharian):**
+  * **Fokus:** 100% mencatat pergerakan kas harian tanpa terganggu modul tabungan.
+  * **Toolbar Kontrol:**
+    * *Pencarian:* Input cari transaksi berdasarkan deskripsi, kategori, atau nama rekening.
+    * *View Switcher:* Tombol alih tampilan `Kartu` / `Tabel`.
+    * *Filter Select:* Dropdown ringkas (`Semua Tipe Transaksi`, `Transaksi Pemasukan`, `Transaksi Pengeluaran`, `Mutasi Dana`) sehingga tidak membebani UI dengan tab tabel yang berlebihan.
+    * *Tombol Aksi:* `+ Catat Transaksi` (Membuka dialog input pemasukan, pengeluaran, atau mutasi harian).
+  * **Daftar Transaksi:** Menampilkan kartu/tabel transaksi operasional harian.
+
+* **Rincian Mode 2: `Transaksi Tabungan` (*Goal-Oriented Savings*):**
+  * **Fokus:** Mengelola target menabung dan mencatat setoran uang dingin ke rekening tabungan vault (*Seabank*).
+  * **Aturan Bisnis Target Menabung:**
+    1. **Prinsip Target Terlebih Dahulu:** Sebelum menyetor tabungan, pengguna membuat target menabung (misal: "Dana Darurat 6 Bulan", "Beli MacBook M4", "Liburan").
+    2. **Multi-Target dengan 1 Target Aktif:**
+       * Pengguna dapat membuat lebih dari 1 target menabung.
+       * **Hanya 1 target yang berstatus `AKTIF` (Fokus Utama)** pada satu waktu.
+       * Target aktif inilah yang ditampilkan pada widget Target Tabungan di **Dashboard** utama dan menjadi sasaran setoran saat ini.
+       * Pengguna dapat berganti target aktif kapan saja (*Switch Active Target*).
+    3. **Alur Interaksi & Tampilan Tabel Setoran:**
+       * Di Mode 2, tampil daftar card target menabung (dengan penanda visual jelas pada card target yang sedang `AKTIF`).
+       * Terdapat tombol `+ Buat Target Baru` di bagian atas.
+       * **Klik Card Target Aktif:** Membuka tampilan detail khusus target tersebut yang menyajikan:
+         * *Visual Progres:* Persentase tercapai, nominal terkumpul, nominal target, dan sisa nominal.
+         * *Tombol Aksi:* `+ Setor Tabungan`.
+         * *Tabel Riwayat Setoran:* Menampilkan daftar histori setoran tabungan (Tanggal, Rekening Asal Pemotong, Nominal Setoran, Catatan).
+    4. **Form Input Setor Tabungan:**
+       * *Dipotong Dari:* Rekening asal operasional (BCA / Mandiri / Gopay).
+       * *Masuk Ke:* Rekening Tabungan Vault (Seabank).
+       * *Nominal Setoran:* Rp ...
+       * *Catatan:* Keterangan alokasi setoran.
+       * *Efek Eksekusi:* Saldo rekening asal berkurang, saldo rekening Seabank bertambah, progress bar target bertambah, dan dashboard langsung ter-update secara *real-time*.
 
 ### 4. Modul Analitik & Dashboard (*Drill-Down Analytics*)
 Visualisasi berbasis **Chart.js** dengan 3 tingkatan analisis:
@@ -127,13 +170,34 @@ Menyimpan riwayat mutasi pergerakan uang.
 }
 ```
 
+### C. Koleksi `target_tabungan`
+Menyimpan master target menabung (bisa lebih dari 1 target, dengan hanya 1 target berstatus `isAktif` sebagai fokus utama di Dashboard):
+
+```json
+{
+  "_id": ObjectId("65f1a2b3c4d5e6f7a8b9c003"),
+  "userId": "65f1a2b3c4d5e6f7a8b9c000",
+  "namaTarget": "Dana Darurat 6 Bulan",
+  "targetNominal": 30000000.0,
+  "terkumpulSaatIni": 18500000.0,
+  "rekeningVaultId": ObjectId("65f1a2b3c4d5e6f7a8b9c004"),
+  "isAktif": true,
+  "tenggatWaktu": "2026-12-31T23:59:59Z",
+  "keterangan": "Uang dingin untuk kestabilan finansial"
+}
+```
+
 ## 6. Alur Kerja Logika Sistem (*Workflow Example*)
 
 1. **User Input di Form Angular:**
-   * User memilih Tab `INCOME` atau `EXPENSE`.
-   * **Pilih Tipe Rekening:** User memilih Tipe Rekening (`BANK` atau `E_WALLET`).
-   * **Pilih Akun Rekening:** Dropdown akun otomatis memfilter dan menampilkan daftar akun yang sesuai (misal memilih `E_WALLET` -> dropdown menampilkan *Gopay, OVO, DANA, ShopeePay*).
-   * User memilih Kategori Jenis (`PERSONAL`, `FREELANCE`, `BUSINESS`), Kategori Sumber, Nominal, dan Deskripsi, lalu menyimpan transaksi.
+   * User memilih Tab `INCOME`, `EXPENSE`, atau `MUTASI`.
+   * **Pilih Rekening Transaksi:**
+     * Pada `INCOME`: Memilih Rekening Tujuan penerima dana (`tipeRekeningTujuan` & `rekeningTujuanId`).
+     * Pada `EXPENSE`: Memilih Rekening Asal yang saldonya dipotong (`tipeRekeningAsal` & `rekeningAsalId`).
+     * Pada `MUTASI`: Memilih pasangan Rekening Asal (sumber) dan Rekening Tujuan (penerima).
+   * **Klasifikasi & Nominal:**
+     * Pada `INCOME`: Menentukan Kategori Sumber, Kategori Jenis (`PERSONAL`, `FREELANCE`, `BUSINESS`), Nominal, dan Deskripsi.
+     * Pada `EXPENSE`: Menentukan Kategori Pengeluaran (`KategoriExpense`), Nominal, dan Deskripsi.
 
 2. **HTTP POST Request ke Java EE 6 REST API:**
    * Backend memvalidasi Token Auth JWT dan hak akses pemilik rekening.
