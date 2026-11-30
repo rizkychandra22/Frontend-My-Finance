@@ -113,16 +113,16 @@
         </div>
         <div *ngIf="!isSidebarCollapsed()" class="flex flex-col min-w-0 transition-all duration-300">
           <span [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="text-xs font-bold truncate">{{ username() }}</span>
-          <span class="text-[10px] text-slate-400 truncate">Personal Pro</span>
+          <span class="text-[10px] text-slate-400 truncate">Akun Pribadi</span>
         </div>
       </div>
       <div *ngIf="!isSidebarCollapsed()" class="flex items-center gap-1 flex-shrink-0">
-        <!-- Setting Button -->
+        <!-- Setting Button (Membuka Pengaturan Fitur) -->
         <button 
-          (click)="openSettingsModal()"
+          (click)="openPreferencesModal()"
           [ngClass]="isDarkMode() ? 'hover:bg-slate-800 text-slate-400 hover:text-white' : 'hover:bg-slate-200 text-slate-500 hover:text-slate-900'"
           class="p-1.5 rounded-lg transition-colors cursor-pointer"
-          title="Pengaturan Profil"
+          title="Pengaturan & Preferensi Fitur"
         >
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -236,11 +236,12 @@
       </div>
 
       <div class="flex items-center gap-1">
+        <!-- Setting Button (Membuka Pengaturan Fitur) -->
         <button 
-          (click)="openSettingsModal()" 
+          (click)="openPreferencesModal()" 
           [ngClass]="isDarkMode() ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-900'"
           class="p-2 rounded-xl transition-all cursor-pointer"
-          title="Pengaturan Profil"
+          title="Pengaturan & Preferensi Fitur"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -310,7 +311,7 @@
           [email]="email()"
           [phone]="phone()"
           [isDarkMode]="isDarkMode()"
-          (openSettings)="openSettingsModal()"
+          (openSettings)="openBiodataModal()"
           (logout)="onLogout()"
         ></app-profile>
       </div>
@@ -390,28 +391,27 @@
     </button>
   </nav>
 
-  <!-- ================= POPUP MODAL PENGATURAN PROFIL ================= -->
+  <!-- ================= POPUP MODAL 1: UBAH BIODATA (Dipicu Button Ubah Biodata di Profil) ================= -->
   <dialog 
-    #settingsDialog
+    #biodataDialog
     [ngClass]="isDarkMode() ? 'bg-slate-900 border-slate-800 text-slate-100 shadow-2xl shadow-black/80' : 'bg-white border-slate-200 text-slate-800 shadow-2xl shadow-slate-300'"
-    class="rounded-2xl p-6 border max-w-sm w-11/12 focus:outline-none backdrop:backdrop-blur-md"
+    class="rounded-2xl p-5 sm:p-6 border max-w-sm w-11/12 focus:outline-none backdrop:backdrop-blur-md"
   >
     <div class="space-y-4">
       <div class="flex items-center justify-between border-b pb-3" [ngClass]="isDarkMode() ? 'border-slate-800' : 'border-slate-100'">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-xl bg-blue-600/10 text-blue-500 flex items-center justify-center">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
             </svg>
           </div>
           <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider">Pengaturan Profil</h3>
-            <p class="text-[10px] text-slate-400">Ubah identitas pengguna akun</p>
+            <h3 class="text-xs font-bold uppercase tracking-wider">Ubah Biodata & Kontak</h3>
+            <p class="text-[10px] text-slate-400">Perbarui identitas profil pengguna</p>
           </div>
         </div>
         <button 
-          (click)="closeSettingsModal()" 
+          (click)="closeBiodataModal()" 
           [ngClass]="isDarkMode() ? 'hover:bg-slate-800 text-slate-400 hover:text-white' : 'hover:bg-slate-100 text-slate-500 hover:text-slate-900'"
           class="p-1.5 rounded-lg transition-colors cursor-pointer"
         >
@@ -421,7 +421,7 @@
         </button>
       </div>
 
-      <form (submit)="saveSettings($event)" class="space-y-3.5 pt-1">
+      <form (submit)="saveBiodata($event)" class="space-y-3.5 pt-1">
         <!-- Input Nama -->
         <div>
           <label class="block text-xs font-semibold mb-1" [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-700'">Nama Lengkap</label>
@@ -431,7 +431,7 @@
             name="editName"
             required
             [ngClass]="isDarkMode() ? 'bg-slate-950/70 border-slate-800 text-slate-200 focus:border-blue-500' : 'bg-slate-50 border-slate-200 text-slate-800 focus:border-blue-500'"
-            class="w-full border rounded-xl py-2 px-3 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-xs"
+            class="w-full border rounded-xl py-2 px-3 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-xs font-medium"
           />
         </div>
 
@@ -444,7 +444,7 @@
             name="editEmail"
             required
             [ngClass]="isDarkMode() ? 'bg-slate-950/70 border-slate-800 text-slate-200 focus:border-blue-500' : 'bg-slate-50 border-slate-200 text-slate-800 focus:border-blue-500'"
-            class="w-full border rounded-xl py-2 px-3 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-xs"
+            class="w-full border rounded-xl py-2 px-3 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-xs font-mono"
           />
         </div>
 
@@ -457,7 +457,7 @@
             name="editPhone"
             required
             [ngClass]="isDarkMode() ? 'bg-slate-950/70 border-slate-800 text-slate-200 focus:border-blue-500' : 'bg-slate-50 border-slate-200 text-slate-800 focus:border-blue-500'"
-            class="w-full border rounded-xl py-2 px-3 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-xs"
+            class="w-full border rounded-xl py-2 px-3 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-xs font-mono"
           />
         </div>
 
@@ -465,7 +465,7 @@
         <div class="flex gap-2.5 pt-3 border-t" [ngClass]="isDarkMode() ? 'border-slate-800' : 'border-slate-100'">
           <button
             type="button"
-            (click)="closeSettingsModal()"
+            (click)="closeBiodataModal()"
             [ngClass]="isDarkMode() ? 'bg-slate-800/80 hover:bg-slate-800 border-slate-700 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 border-slate-200 text-slate-700'"
             class="flex-1 py-2.5 border rounded-xl text-xs font-semibold transition-all cursor-pointer"
           >
@@ -479,6 +479,110 @@
           </button>
         </div>
       </form>
+    </div>
+  </dialog>
+
+  <!-- ================= POPUP MODAL 2: PENGATURAN & PREFERENSI FITUR (Dipicu Icon Gear di Header) ================= -->
+  <dialog 
+    #preferencesDialog
+    [ngClass]="isDarkMode() ? 'bg-slate-900 border-slate-800 text-slate-100 shadow-2xl shadow-black/80' : 'bg-white border-slate-200 text-slate-800 shadow-2xl shadow-slate-300'"
+    class="rounded-2xl p-5 sm:p-6 border max-w-sm w-11/12 focus:outline-none backdrop:backdrop-blur-md"
+  >
+    <div class="space-y-4">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b pb-3" [ngClass]="isDarkMode() ? 'border-slate-800' : 'border-slate-100'">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-600/10 text-indigo-500 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider">Pengaturan & Preferensi</h3>
+            <p class="text-[10px] text-slate-400">Konfigurasi fitur & target finansial</p>
+          </div>
+        </div>
+        <button 
+          (click)="closePreferencesModal()" 
+          [ngClass]="isDarkMode() ? 'hover:bg-slate-800 text-slate-400 hover:text-white' : 'hover:bg-slate-100 text-slate-500 hover:text-slate-900'"
+          class="p-1.5 rounded-lg transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Feature Toggles List -->
+      <div class="space-y-2.5 pt-1 text-xs">
+        
+        <!-- Setting 1: Target Menabung -->
+        <div 
+          (click)="togglePref('savings')"
+          [ngClass]="isDarkMode() ? 'bg-slate-950/60 border-slate-800 hover:border-slate-700' : 'bg-slate-50 border-slate-200 hover:border-slate-300'"
+          class="p-3 border rounded-xl flex items-center justify-between cursor-pointer transition-all"
+        >
+          <div class="pr-2">
+            <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="font-bold text-xs">Target Menabung (Vault)</p>
+            <p class="text-[10px] text-slate-400 mt-0.5">Aktifkan pelacakan alokasi tabungan di Dashboard</p>
+          </div>
+          <div 
+            class="w-10 h-5 rounded-full p-0.5 transition-colors flex items-center flex-shrink-0"
+            [ngClass]="prefSavingsTarget() ? 'bg-blue-600 justify-end' : 'bg-slate-400/40 justify-start'"
+          >
+            <div class="w-4 h-4 rounded-full bg-white shadow-sm"></div>
+          </div>
+        </div>
+
+        <!-- Setting 2: Filter Rekening Aktif -->
+        <div 
+          (click)="togglePref('accounts')"
+          [ngClass]="isDarkMode() ? 'bg-slate-950/60 border-slate-800 hover:border-slate-700' : 'bg-slate-50 border-slate-200 hover:border-slate-300'"
+          class="p-3 border rounded-xl flex items-center justify-between cursor-pointer transition-all"
+        >
+          <div class="pr-2">
+            <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="font-bold text-xs">Filter Rekening Aktif</p>
+            <p class="text-[10px] text-slate-400 mt-0.5">Tampilkan hanya rekening yang aktif bertransaksi</p>
+          </div>
+          <div 
+            class="w-10 h-5 rounded-full p-0.5 transition-colors flex items-center flex-shrink-0"
+            [ngClass]="prefActiveAccountsOnly() ? 'bg-emerald-600 justify-end' : 'bg-slate-400/40 justify-start'"
+          >
+            <div class="w-4 h-4 rounded-full bg-white shadow-sm"></div>
+          </div>
+        </div>
+
+        <!-- Setting 3: Peringatan Batas Pengeluaran -->
+        <div 
+          (click)="togglePref('alerts')"
+          [ngClass]="isDarkMode() ? 'bg-slate-950/60 border-slate-800 hover:border-slate-700' : 'bg-slate-50 border-slate-200 hover:border-slate-300'"
+          class="p-3 border rounded-xl flex items-center justify-between cursor-pointer transition-all"
+        >
+          <div class="pr-2">
+            <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="font-bold text-xs">Notifikasi Arus Kas</p>
+            <p class="text-[10px] text-slate-400 mt-0.5">Peringatan jika pengeluaran harian melonjak</p>
+          </div>
+          <div 
+            class="w-10 h-5 rounded-full p-0.5 transition-colors flex items-center flex-shrink-0"
+            [ngClass]="prefCashflowAlerts() ? 'bg-amber-600 justify-end' : 'bg-slate-400/40 justify-start'"
+          >
+            <div class="w-4 h-4 rounded-full bg-white shadow-sm"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Close Button -->
+      <div class="pt-3 border-t" [ngClass]="isDarkMode() ? 'border-slate-800' : 'border-slate-100'">
+        <button
+          type="button"
+          (click)="closePreferencesModal()"
+          class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition-all cursor-pointer shadow-md shadow-blue-500/20 active:scale-[0.98]"
+        >
+          Selesai
+        </button>
+      </div>
     </div>
   </dialog>
 

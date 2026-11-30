@@ -47,13 +47,19 @@ interface Transaction {
 export class MainComponent implements AfterViewInit {
   @Output() readonly logoutSuccess = new EventEmitter<void>();
 
-  @ViewChild('settingsDialog') private settingsDialog!: ElementRef<HTMLDialogElement>;
+  @ViewChild('biodataDialog') private biodataDialog!: ElementRef<HTMLDialogElement>;
+  @ViewChild('preferencesDialog') private preferencesDialog!: ElementRef<HTMLDialogElement>;
   @ViewChild('mainContent') private mainContent?: ElementRef<HTMLElement>;
 
   // User details signals
   protected readonly username = signal(localStorage.getItem('username') || 'Rizky Chandra');
   protected readonly email = signal(localStorage.getItem('email') || 'test@example.com');
   protected readonly phone = signal(localStorage.getItem('phone') || '081234567890');
+
+  // Preferences signals (Setting rekening aktif, target menabung, dll)
+  protected readonly prefSavingsTarget = signal(localStorage.getItem('pref_savings_target') !== 'false');
+  protected readonly prefActiveAccountsOnly = signal(localStorage.getItem('pref_active_accounts') !== 'false');
+  protected readonly prefCashflowAlerts = signal(localStorage.getItem('pref_cashflow_alerts') !== 'false');
 
   // Navigation signals
   protected readonly isDarkMode = signal(localStorage.getItem('theme') === 'dark');
@@ -191,18 +197,19 @@ export class MainComponent implements AfterViewInit {
     }
   }
 
-  protected openSettingsModal(): void {
+  // Biodata Modal Methods (Dipicu oleh tombol "Ubah Biodata" di halaman Profil)
+  protected openBiodataModal(): void {
     this.editName = this.username();
     this.editEmail = this.email();
     this.editPhone = this.phone();
-    this.settingsDialog.nativeElement.showModal();
+    this.biodataDialog.nativeElement.showModal();
   }
 
-  protected closeSettingsModal(): void {
-    this.settingsDialog.nativeElement.close();
+  protected closeBiodataModal(): void {
+    this.biodataDialog.nativeElement.close();
   }
 
-  protected saveSettings(event: Event): void {
+  protected saveBiodata(event: Event): void {
     event.preventDefault();
     localStorage.setItem('username', this.editName.trim());
     localStorage.setItem('email', this.editEmail.trim());
@@ -210,7 +217,38 @@ export class MainComponent implements AfterViewInit {
     this.username.set(this.editName.trim());
     this.email.set(this.editEmail.trim());
     this.phone.set(this.editPhone.trim());
-    this.closeSettingsModal();
+    this.closeBiodataModal();
+  }
+
+  // Preferences Modal Methods (Dipicu oleh Icon Gear di Header untuk setting rekening aktif & target menabung)
+  protected openPreferencesModal(): void {
+    this.preferencesDialog.nativeElement.showModal();
+  }
+
+  protected closePreferencesModal(): void {
+    this.preferencesDialog.nativeElement.close();
+  }
+
+  protected togglePref(key: 'savings' | 'accounts' | 'alerts'): void {
+    if (key === 'savings') {
+      this.prefSavingsTarget.update(v => {
+        const next = !v;
+        localStorage.setItem('pref_savings_target', String(next));
+        return next;
+      });
+    } else if (key === 'accounts') {
+      this.prefActiveAccountsOnly.update(v => {
+        const next = !v;
+        localStorage.setItem('pref_active_accounts', String(next));
+        return next;
+      });
+    } else if (key === 'alerts') {
+      this.prefCashflowAlerts.update(v => {
+        const next = !v;
+        localStorage.setItem('pref_cashflow_alerts', String(next));
+        return next;
+      });
+    }
   }
 
   protected onLogout(): void {
