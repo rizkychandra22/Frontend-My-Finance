@@ -1,20 +1,20 @@
 <div class="space-y-6">
   
   <!-- Header Info & Controls -->
-  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
     <div>
       <div class="flex items-center gap-2 mb-1">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Rekening Terhubung</span>
       </div>
-      <h2 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-2xl font-bold tracking-tight">
+      <h2 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-bold tracking-tight">
         Data Rekening & Dompet
       </h2>
       <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pemisahan peran rekening fisik untuk menjaga arus kas tanpa distorsi.</p>
     </div>
 
     <!-- Right Controls: View Switcher & Action -->
-    <div class="flex items-center gap-2.5">
+    <div class="flex items-center justify-between sm:justify-end gap-2.5">
       <!-- Grid / Table Switcher -->
       <div [ngClass]="isDarkMode() ? 'bg-slate-900/80 border-slate-800' : 'bg-slate-100 border-slate-200'" class="p-1 rounded-xl border flex items-center gap-1">
         <button 
@@ -43,7 +43,7 @@
 
       <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'" class="px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-2">
         <span class="text-slate-400">Total:</span>
-        <span class="text-blue-500 font-bold">{{ totalBalance | currency:'IDR':'Rp ':'1.0-0' }}</span>
+        <span class="text-blue-500 font-bold whitespace-nowrap">{{ totalBalance | currency:'IDR':'Rp ':'1.0-0' }}</span>
       </div>
     </div>
   </div>
@@ -109,7 +109,7 @@
       <div class="pt-4 border-t border-slate-200/60 dark:border-slate-800/60 flex items-end justify-between">
         <div>
           <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Saldo Tersedia</span>
-          <span [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-2xl font-extrabold tracking-tight">
+          <span [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight">
             {{ acc.balance | currency:'IDR':'Rp ':'1.0-0' }}
           </span>
         </div>

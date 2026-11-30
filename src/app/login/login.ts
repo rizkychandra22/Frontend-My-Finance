@@ -32,12 +32,6 @@ export class LoginComponent {
     this.showPassword.update(val => !val);
   }
 
-  protected fillDemoAccount(): void {
-    this.identifier.set('test@example.com');
-    this.password.set('password');
-    this.errorMessage.set('');
-  }
-
   protected onLogin(event: Event): void {
     event.preventDefault();
     
@@ -63,7 +57,7 @@ export class LoginComponent {
         localStorage.setItem('phone', '081234567890');
         this.loginSuccess.emit();
       } else {
-        this.errorMessage.set('Kredensial tidak valid. Gunakan akun uji coba di bawah.');
+        this.errorMessage.set('Email/nomor telepon atau kata sandi tidak sesuai!');
       }
     }, 600);
   }

@@ -7,7 +7,7 @@
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Jurnal Kas Terverifikasi</span>
       </div>
-      <h2 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-2xl font-bold tracking-tight">
+      <h2 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-bold tracking-tight">
         Log Riwayat Transaksi
       </h2>
       <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Seluruh jejak pergerakan dana masuk, keluar, dan transfer internal.</p>
@@ -30,13 +30,13 @@
   </div>
 
   <!-- Filter Pill Buttons -->
-  <div class="flex items-center gap-2 overflow-x-auto pb-1">
+  <div class="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
     <button 
       (click)="setFilter('ALL')"
       [ngClass]="activeFilter() === 'ALL' 
         ? (isDarkMode() ? 'bg-blue-600 text-white font-bold shadow-md shadow-blue-500/20' : 'bg-blue-600 text-white font-bold shadow-md shadow-blue-500/20') 
         : (isDarkMode() ? 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white' : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900')"
-      class="px-3.5 py-1.5 rounded-xl text-xs border border-transparent font-medium transition-all cursor-pointer whitespace-nowrap"
+      class="px-3.5 py-1.5 rounded-xl text-xs border border-transparent font-medium transition-all cursor-pointer whitespace-nowrap flex-shrink-0 active:scale-95"
     >
       Semua ({{ transactions().length }})
     </button>
@@ -45,7 +45,7 @@
       [ngClass]="activeFilter() === 'INCOME' 
         ? 'bg-emerald-600 text-white font-bold shadow-md shadow-emerald-500/20' 
         : (isDarkMode() ? 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white' : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900')"
-      class="px-3.5 py-1.5 rounded-xl text-xs border border-transparent font-medium transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5"
+      class="px-3.5 py-1.5 rounded-xl text-xs border border-transparent font-medium transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 flex-shrink-0 active:scale-95"
     >
       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
       Pemasukan
@@ -55,7 +55,7 @@
       [ngClass]="activeFilter() === 'EXPENSE' 
         ? 'bg-rose-600 text-white font-bold shadow-md shadow-rose-500/20' 
         : (isDarkMode() ? 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white' : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900')"
-      class="px-3.5 py-1.5 rounded-xl text-xs border border-transparent font-medium transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5"
+      class="px-3.5 py-1.5 rounded-xl text-xs border border-transparent font-medium transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 flex-shrink-0 active:scale-95"
     >
       <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
       Pengeluaran
@@ -65,7 +65,7 @@
       [ngClass]="activeFilter() === 'MUTASI' 
         ? 'bg-amber-600 text-white font-bold shadow-md shadow-amber-500/20' 
         : (isDarkMode() ? 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white' : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900')"
-      class="px-3.5 py-1.5 rounded-xl text-xs border border-transparent font-medium transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5"
+      class="px-3.5 py-1.5 rounded-xl text-xs border border-transparent font-medium transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 flex-shrink-0 active:scale-95"
     >
       <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
       Mutasi Internal

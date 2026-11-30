@@ -1,13 +1,13 @@
 <div class="space-y-6">
   
   <!-- Header Info -->
-  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
     <div>
       <div class="flex items-center gap-2 mb-1">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Analisis Drill-Down</span>
       </div>
-      <h2 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-2xl font-bold tracking-tight">
+      <h2 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-bold tracking-tight">
         Analisis Portofolio & Alokasi Kas
       </h2>
       <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Metrik rasio tabungan, alokasi per-kelompok akun, dan klasifikasi konsumtif.</p>
@@ -15,65 +15,71 @@
 
     <!-- Health Badge -->
     <div [ngClass]="isDarkMode() ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-emerald-50 border-emerald-200 text-emerald-700'"
-         class="px-3.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-2 self-start sm:self-auto shadow-sm">
+         class="px-3.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-2 self-start sm:self-auto shadow-sm whitespace-nowrap">
       <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
       <span>Kesehatan Finansial: 92/100 (Optimal)</span>
     </div>
   </div>
 
-  <!-- Top 3 Macro Metrics -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+  <!-- Top 3 Macro Metrics (2 cols on mobile, 3 cols on sm+) -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
     
     <!-- Metric 1: Savings Ratio -->
     <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40'"
-         class="border rounded-2xl p-5 transition-all">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rasio Tabungan (Savings Rate)</span>
-        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+         class="border rounded-2xl p-3.5 sm:p-5 transition-all">
+      <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+        <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">Rasio Tabungan</span>
+        <span class="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0"></span>
       </div>
-      <div class="flex items-baseline gap-2">
-        <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-2xl font-extrabold tracking-tight">43.5%</h3>
-        <span class="text-xs font-bold text-emerald-500">&uarr; +5.2% MoM</span>
+      <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+        <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight">43.5%</h3>
+        <span class="text-[10px] sm:text-xs font-bold text-emerald-500">&uarr; +5.2% MoM</span>
       </div>
-      <p class="text-[11px] text-slate-400 mt-2 font-medium">Persentase pendapatan bersih yang diamankan ke Vault.</p>
+      <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 font-medium line-clamp-1 sm:line-clamp-none">
+        Alokasi ke Vault.
+      </p>
     </div>
 
     <!-- Metric 2: Monthly Burn Rate -->
     <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40'"
-         class="border rounded-2xl p-5 transition-all">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Burn Rate Harian</span>
-        <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+         class="border rounded-2xl p-3.5 sm:p-5 transition-all">
+      <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+        <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">Burn Rate Harian</span>
+        <span class="w-2 h-2 rounded-full bg-rose-500 flex-shrink-0"></span>
       </div>
-      <div class="flex items-baseline gap-2">
-        <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-2xl font-extrabold tracking-tight">Rp 116.600</h3>
-        <span class="text-xs text-slate-400 font-medium">/ hari</span>
+      <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+        <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight whitespace-nowrap">Rp 116.600</h3>
+        <span class="text-[10px] sm:text-xs text-slate-400 font-medium">/ hari</span>
       </div>
-      <p class="text-[11px] text-slate-400 mt-2 font-medium">Rata-rata belanja operasional harian terkendali.</p>
+      <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 font-medium line-clamp-1 sm:line-clamp-none">
+        Belanja harian stabil.
+      </p>
     </div>
 
-    <!-- Metric 3: Runway Cadangan -->
+    <!-- Metric 3: Runway Cadangan (Spans 2 cols on mobile) -->
     <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40'"
-         class="border rounded-2xl p-5 transition-all">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Dana Darurat (Runway)</span>
+         class="col-span-2 sm:col-span-1 border rounded-2xl p-3.5 sm:p-5 transition-all">
+      <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+        <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">Dana Darurat (Runway)</span>
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
       </div>
       <div class="flex items-baseline gap-2">
-        <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-2xl font-extrabold tracking-tight">5.3 Bulan</h3>
+        <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight">5.3 Bulan</h3>
         <span class="text-xs font-bold text-blue-500">Aman</span>
       </div>
-      <p class="text-[11px] text-slate-400 mt-2 font-medium">Ketahanan finansial jika tidak ada pendapatan baru.</p>
+      <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 font-medium">
+        Ketahanan finansial jika tidak ada pendapatan baru.
+      </p>
     </div>
 
   </div>
 
   <!-- Charts 2-Column Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
     
     <!-- Chart 1: Distribution Bank vs E-Wallet -->
     <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40'"
-         class="border rounded-2xl p-6 flex flex-col justify-between min-h-[360px]">
+         class="border rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[320px] sm:min-h-[360px]">
       <div>
         <div class="flex items-center justify-between mb-1">
           <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-sm font-bold tracking-tight">Distribusi Likuiditas Aset</h3>
@@ -82,26 +88,26 @@
         <p class="text-xs text-slate-500 dark:text-slate-400">Proporsi perbandingan dana di BANK konvensional vs E-WALLET operasional.</p>
       </div>
 
-      <div class="relative w-full h-[220px] mt-4 flex items-center justify-center">
+      <div class="relative w-full h-[190px] sm:h-[220px] mt-4 flex items-center justify-center">
         <canvas #distributionChart></canvas>
       </div>
 
       <div class="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-around text-xs font-semibold">
         <div class="text-center">
           <span class="text-slate-400 text-[10px] uppercase block">Bank (97.5%)</span>
-          <span class="text-blue-500 font-bold">Rp 25.200.000</span>
+          <span class="text-blue-500 font-bold text-xs sm:text-sm">Rp 25.200.000</span>
         </div>
         <div class="w-px h-6 bg-slate-200 dark:bg-slate-800"></div>
         <div class="text-center">
           <span class="text-slate-400 text-[10px] uppercase block">E-Wallet (2.5%)</span>
-          <span class="text-emerald-500 font-bold">Rp 650.000</span>
+          <span class="text-emerald-500 font-bold text-xs sm:text-sm">Rp 650.000</span>
         </div>
       </div>
     </div>
 
     <!-- Chart 2: Category Breakdown -->
     <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40'"
-         class="border rounded-2xl p-6 flex flex-col justify-between min-h-[360px]">
+         class="border rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[320px] sm:min-h-[360px]">
       <div>
         <div class="flex items-center justify-between mb-1">
           <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-sm font-bold tracking-tight">Breakdown Kategori Pengeluaran</h3>
@@ -110,7 +116,7 @@
         <p class="text-xs text-slate-500 dark:text-slate-400">Rincian alokasi biaya konsumtif terbesar bulan ini.</p>
       </div>
 
-      <div class="relative w-full h-[220px] mt-4">
+      <div class="relative w-full h-[190px] sm:h-[220px] mt-4">
         <canvas #categoryChart></canvas>
       </div>
 
