@@ -41,3 +41,66 @@ dialog::backdrop {
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
 }
+
+/* Readable secondary text and semantic colors in both appearance modes. */
+.mf-theme-light .text-slate-400,
+.mf-theme-light .text-slate-400\/60,
+.mf-theme-light .text-slate-400\/80,
+.mf-theme-light .text-slate-500,
+.mf-theme-light .text-slate-350 {
+  color: #475569 !important;
+}
+
+.mf-theme-dark .text-slate-400,
+.mf-theme-dark .text-slate-400\/60,
+.mf-theme-dark .text-slate-400\/80,
+.mf-theme-dark .text-slate-500,
+.mf-theme-dark .text-slate-600,
+.mf-theme-dark .text-slate-350 {
+  color: #cbd5e1 !important;
+}
+
+.mf-theme-light .text-blue-400,
+.mf-theme-light .text-blue-500,
+.mf-theme-light .text-blue-600 {
+  color: #1d4ed8 !important;
+}
+
+.mf-theme-dark .text-blue-400,
+.mf-theme-dark .text-blue-500,
+.mf-theme-dark .text-blue-600 {
+  color: #93c5fd !important;
+}
+
+.mf-theme-light .text-emerald-500,
+.mf-theme-light .text-emerald-600 {
+  color: #047857 !important;
+}
+
+.mf-theme-dark .text-emerald-500,
+.mf-theme-dark .text-emerald-600 {
+  color: #6ee7b7 !important;
+}
+
+.mf-theme-light .text-rose-500,
+.mf-theme-light .text-rose-600 {
+  color: #be123c !important;
+}
+
+.mf-theme-dark .text-rose-500,
+.mf-theme-dark .text-rose-600 {
+  color: #fda4af !important;
+}
+
+.mf-theme-light .text-amber-500,
+.mf-theme-light .text-amber-600,
+.mf-theme-light .text-amber-700 {
+  color: #b45309 !important;
+}
+
+.mf-theme-dark .text-amber-400,
+.mf-theme-dark .text-amber-500,
+.mf-theme-dark .text-amber-600,
+.mf-theme-dark .text-amber-700 {
+  color: #fcd34d !important;
+}

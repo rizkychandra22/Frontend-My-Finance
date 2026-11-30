@@ -1,4 +1,4 @@
-import { Component, signal, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
+import { AfterViewInit, Component, signal, ViewChild, ElementRef, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -44,10 +44,11 @@ interface Transaction {
   ],
   templateUrl: './main.html'
 })
-export class MainComponent {
+export class MainComponent implements AfterViewInit {
   @Output() readonly logoutSuccess = new EventEmitter<void>();
 
   @ViewChild('settingsDialog') private settingsDialog!: ElementRef<HTMLDialogElement>;
+  @ViewChild('mainContent') private mainContent?: ElementRef<HTMLElement>;
 
   // User details signals
   protected readonly username = signal(localStorage.getItem('username') || 'Rizky Chandra');
@@ -162,6 +163,14 @@ export class MainComponent {
 
   constructor(private router: Router) {}
 
+  ngAfterViewInit(): void {
+    requestAnimationFrame(() => {
+      if (this.mainContent) {
+        this.mainContent.nativeElement.scrollTop = 0;
+      }
+    });
+  }
+
   protected toggleTheme(): void {
     this.isDarkMode.update(val => {
       const newVal = !val;
@@ -177,6 +186,9 @@ export class MainComponent {
   protected setActiveTab(tab: string): void {
     this.activeTab.set(tab);
     localStorage.setItem('activeTab', tab);
+    if (this.mainContent) {
+      this.mainContent.nativeElement.scrollTop = 0;
+    }
   }
 
   protected openSettingsModal(): void {
