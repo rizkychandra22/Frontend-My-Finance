@@ -73,7 +73,7 @@ export class MainComponent implements AfterViewInit {
       type: 'BANK',
       role: 'SAVINGS_VAULT',
       balance: 18500000,
-      description: 'Dedicated Rekening Khusus Tabungan & Uang Dingin'
+      description: 'Dedicated Rekening Khusus Tabungan (Vault)'
     },
     {
       id: '2',
@@ -137,7 +137,7 @@ export class MainComponent implements AfterViewInit {
       dest: 'Seabank',
       amount: 1000000,
       category: 'MUTASI',
-      description: 'Alokasi bulanan tabungan uang dingin',
+      description: 'Alokasi bulanan tabungan vault',
       date: '26 Agu 2026'
     },
     {
