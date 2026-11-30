@@ -1,4 +1,4 @@
-<div [ngClass]="isDarkMode() ? 'bg-slate-950 text-slate-100' : 'bg-[#FAF8F5] text-slate-800'" [class.mf-theme-dark]="isDarkMode()" [class.mf-theme-light]="!isDarkMode()" class="h-screen overflow-hidden flex transition-colors duration-300 pb-[57px] md:pb-0">
+<div [ngClass]="isDarkMode() ? 'bg-slate-950 text-slate-100' : 'bg-[#FAF8F5] text-slate-800'" [class.mf-theme-dark]="isDarkMode()" [class.mf-theme-light]="!isDarkMode()" class="h-dvh overflow-hidden flex transition-colors duration-300 pb-[65px] md:pb-0">
 
   <!-- ================= DESKTOP SIDEBAR (Compact sm size) ================= -->
   <aside 
@@ -136,7 +136,7 @@
   </aside>
 
   <!-- ================= MAIN LAYOUT AREA ================= -->
-  <div class="flex-grow flex flex-col min-w-0 min-h-0 md:h-screen md:overflow-hidden">
+  <div class="flex-grow flex flex-col min-w-0 min-h-0 md:h-dvh md:overflow-hidden">
     
     <!-- DESKTOP TOP HEADER (Compact px-6 py-2.5 - sm size) -->
     <header 
@@ -256,7 +256,7 @@
     </header>
 
     <!-- CONTENT WRAPPER (Compact sm sizes: p-5, gap-5, space-y-6) -->
-    <main #mainContent class="flex-grow min-h-0 p-5 md:p-6 space-y-6 overflow-y-auto">
+    <main #mainContent class="flex-grow min-h-0 px-5 pt-5 pb-7 md:px-6 md:pt-6 md:pb-6 space-y-6 overflow-y-auto">
       
       <!-- Tab 1: Dashboard (Overview) -->
       <app-overview 
