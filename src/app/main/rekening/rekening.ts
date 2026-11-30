@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 interface Account {
   id: string;
   name: string;
-  type: 'BANK' | 'E_WALLET';
+  type: 'BANK' | 'E-WALLET';
   role: 'SAVINGS_VAULT' | 'DAILY_OPERATIONAL' | 'BILL_SUBSCRIPTION';
   balance: number;
   description: string;
@@ -32,7 +32,7 @@ export class RekeningComponent {
   }
 
   protected get ewalletCount(): number {
-    return this.accounts().filter(a => a.type === 'E_WALLET').length;
+    return this.accounts().filter(a => a.type === 'E-WALLET').length;
   }
 
   protected setViewMode(mode: 'grid' | 'table'): void {

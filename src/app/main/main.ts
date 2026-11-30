@@ -13,7 +13,7 @@ import { ProfileComponent } from './profile/profile';
 interface Account {
   id: string;
   name: string;
-  type: 'BANK' | 'E_WALLET';
+  type: 'BANK' | 'E-WALLET';
   role: 'SAVINGS_VAULT' | 'DAILY_OPERATIONAL' | 'BILL_SUBSCRIPTION';
   balance: number;
   description: string;
@@ -104,11 +104,20 @@ export class MainComponent implements AfterViewInit {
     {
       id: '4',
       name: 'Gopay',
-      type: 'E_WALLET',
+      type: 'E-WALLET',
       role: 'DAILY_OPERATIONAL',
-      balance: 650000,
+      balance: 350000,
       description: 'Dompet digital untuk operasional/jajan harian',
-      status: 'INACTIVE'
+      status: 'ACTIVE'
+    },
+    {
+      id: '5',
+      name: 'DANA',
+      type: 'E-WALLET',
+      role: 'DAILY_OPERATIONAL',
+      balance: 300000,
+      description: 'Dompet digital transaksi harian & QRIS',
+      status: 'ACTIVE'
     }
   ]);
 

@@ -5,7 +5,7 @@ import { Chart } from 'chart.js/auto';
 interface Account {
   id: string;
   name: string;
-  type: 'BANK' | 'E_WALLET';
+  type: 'BANK' | 'E-WALLET';
   role: 'SAVINGS_VAULT' | 'DAILY_OPERATIONAL' | 'BILL_SUBSCRIPTION';
   balance: number;
   description: string;
@@ -51,6 +51,47 @@ export class OverviewComponent implements AfterViewInit {
 
   protected get activeAccountsCount(): number {
     return this.accounts().filter(a => a.status !== 'INACTIVE').length;
+  }
+
+  // Getters Mandiri Bank & E-Wallet
+  protected get bankAccounts(): Account[] {
+    return this.accounts().filter(a => a.type === 'BANK');
+  }
+
+  protected get ewalletAccounts(): Account[] {
+    return this.accounts().filter(a => a.type === 'E-WALLET');
+  }
+
+  protected get totalBankBalance(): number {
+    return this.bankAccounts.reduce((sum, acc) => sum + acc.balance, 0);
+  }
+
+  protected get totalEWalletBalance(): number {
+    return this.ewalletAccounts.reduce((sum, acc) => sum + acc.balance, 0);
+  }
+
+  protected get bankCount(): number {
+    return this.bankAccounts.length;
+  }
+
+  protected get activeBankCount(): number {
+    return this.bankAccounts.filter(a => a.status !== 'INACTIVE').length;
+  }
+
+  protected get ewalletCount(): number {
+    return this.ewalletAccounts.length;
+  }
+
+  protected get activeEWalletCount(): number {
+    return this.ewalletAccounts.filter(a => a.status !== 'INACTIVE').length;
+  }
+
+  protected get bankNamesList(): string {
+    return this.bankAccounts.map(a => a.name).join(', ');
+  }
+
+  protected get ewalletNamesList(): string {
+    return this.ewalletAccounts.map(a => a.name).join(', ');
   }
 
   protected get totalSavings(): number {

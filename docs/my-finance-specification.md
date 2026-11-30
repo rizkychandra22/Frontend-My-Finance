@@ -156,8 +156,13 @@ Halaman Transaksi dirancang menggunakan arsitektur **Dual-Mode** dengan *Toggle 
        * *Efek Eksekusi:* Saldo rekening asal berkurang, saldo rekening Seabank bertambah, progress bar target bertambah, dan dashboard langsung ter-update secara *real-time*.
 
 ### 4. Modul Analitik & Dashboard (*Drill-Down Analytics*)
-Visualisasi berbasis **Chart.js** dengan 3 tingkatan analisis:
-* **Level 1 (Global Macro View):** Ringkasan Total Kekayaan (*Total Wealth*), serta Grafik Cashflow Bulanan (Pemasukan vs Pengeluaran).
+Visualisasi berbasis **Chart.js** dan Card Metrik dengan 3 tingkatan analisis:
+* **Level 1 (Global Macro View):**
+  * **Akumulasi Total Saldo:** Menampilkan total seluruh kekayaan likuid pengguna beserta status jumlah rekening aktif.
+  * **Target Tabungan Vault:** Widget progres capaian target tabungan utama aktif.
+  * **Breakdown Entitas Mandiri (Bank vs E-Wallet):** Dua kartu berdampingan (*side-by-side*) yang menyajikan total saldo dan jumlah akun terdaftar secara independen:
+    1. *Kartu Saldo Rekening Bank:* Menampilkan total saldo bank, jumlah rekening bank terdaftar (misal: 3 Rekening), serta daftar nama bank (`Seabank, BCA, Bank Jago`).
+    2. *Kartu Saldo Dompet Digital (E-Wallet):* Menampilkan total saldo e-wallet, jumlah dompet digital terdaftar (misal: 1 Dompet Digital), serta daftar nama e-wallet (`Gopay`).
 * **Level 2 (Group Cashflow View):** Perbandingan proporsi dan statistik alur dana kelompok **BANK** vs **E-WALLET**.
 * **Level 3 (Individual Account Deep Dive):** Detail breakdown persentase pengeluaran dan histori mutasi khusus pada 1 rekening tertentu.
 
