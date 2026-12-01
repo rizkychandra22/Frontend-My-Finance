@@ -31,7 +31,7 @@
               [ngClass]="[
                 activeTab() === 'dashboard' 
                   ? (isDarkMode() ? 'bg-blue-500/15 text-blue-400 font-semibold shadow-sm ring-1 ring-blue-500/30' : 'bg-blue-50 text-blue-600 font-semibold shadow-sm ring-1 ring-blue-200') 
-                  : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-slate-200 text-slate-400' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
+                  : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-white text-slate-200' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
                 isSidebarCollapsed() ? 'justify-center px-0' : 'px-3'
               ]"
               class="w-full text-left py-2.5 rounded-xl text-xs flex items-center gap-3 transition-all cursor-pointer group"
@@ -47,7 +47,7 @@
               [ngClass]="[
                 activeTab() === 'analitik' 
                   ? (isDarkMode() ? 'bg-blue-500/15 text-blue-400 font-semibold shadow-sm ring-1 ring-blue-500/30' : 'bg-blue-50 text-blue-600 font-semibold shadow-sm ring-1 ring-blue-200') 
-                  : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-slate-200 text-slate-400' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
+                  : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-white text-slate-200' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
                 isSidebarCollapsed() ? 'justify-center px-0' : 'px-3'
               ]"
               class="w-full text-left py-2.5 rounded-xl text-xs flex items-center gap-3 transition-all cursor-pointer group"
@@ -70,7 +70,7 @@
               [ngClass]="[
                 activeTab() === 'rekening' 
                   ? (isDarkMode() ? 'bg-blue-500/15 text-blue-400 font-semibold shadow-sm ring-1 ring-blue-500/30' : 'bg-blue-50 text-blue-600 font-semibold shadow-sm ring-1 ring-blue-200') 
-                  : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-slate-200 text-slate-400' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
+                  : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-white text-slate-200' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
                 isSidebarCollapsed() ? 'justify-center px-0' : 'px-3'
               ]"
               class="w-full text-left py-2.5 rounded-xl text-xs flex items-center gap-3 transition-all cursor-pointer group"
@@ -86,7 +86,7 @@
               [ngClass]="[
                 activeTab() === 'transaksi' 
                   ? (isDarkMode() ? 'bg-blue-500/15 text-blue-400 font-semibold shadow-sm ring-1 ring-blue-500/30' : 'bg-blue-50 text-blue-600 font-semibold shadow-sm ring-1 ring-blue-200') 
-                  : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-slate-200 text-slate-400' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
+                  : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-white text-slate-200' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
                 isSidebarCollapsed() ? 'justify-center px-0' : 'px-3'
               ]"
               class="w-full text-left py-2.5 rounded-xl text-xs flex items-center gap-3 transition-all cursor-pointer group"
@@ -112,7 +112,7 @@
           <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-slate-900 rounded-full"></span>
         </div>
         <div *ngIf="!isSidebarCollapsed()" class="flex flex-col min-w-0 transition-all duration-300">
-          <span [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="text-xs font-bold truncate">{{ username() }}</span>
+          <span [ngClass]="isDarkMode() ? 'text-slate-100' : 'text-slate-800'" class="text-xs font-bold truncate">{{ username() }}</span>
           <span [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-500'" class="text-[10px] truncate">Akun Pribadi</span>
         </div>
       </div>
@@ -182,14 +182,14 @@
           <input 
             type="text" 
             placeholder="Cari transaksi..."
-            [ngClass]="isDarkMode() ? 'bg-slate-900/80 border-slate-800 placeholder-slate-500 text-slate-200 focus:border-blue-500' : 'bg-slate-100/80 border-slate-200 placeholder-slate-400 text-slate-800 focus:border-blue-500'"
+            [ngClass]="isDarkMode() ? 'bg-slate-900/80 border-slate-800 placeholder-slate-500 text-slate-100 focus:border-blue-500' : 'bg-slate-100/80 border-slate-200 placeholder-slate-400 text-slate-800 focus:border-blue-500'"
             class="pl-8 pr-12 py-1.5 border rounded-xl text-xs w-44 focus:w-56 transition-[width] duration-200 focus:outline-none"
           />
-          <svg class="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-500'" class="w-3.5 h-3.5 absolute left-2.5 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <span class="absolute right-2 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono border text-slate-400"
-                [ngClass]="isDarkMode() ? 'bg-slate-800/80 border-slate-700' : 'bg-white border-slate-200'">⌘K</span>
+          <span class="absolute right-2 top-2 px-1.5 py-0.5 rounded text-[10px] font-mono border"
+                [ngClass]="isDarkMode() ? 'bg-slate-800/80 border-slate-700 text-slate-400' : 'bg-white border-slate-200 text-slate-500'">⌘K</span>
         </div>
 
         <!-- Notification bell -->
@@ -279,7 +279,7 @@
     <!-- Nav 1: Dashboard -->
     <button 
       (click)="setActiveTab('dashboard')"
-      [ngClass]="activeTab() === 'dashboard' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-400' : 'text-slate-700')"
+      [ngClass]="activeTab() === 'dashboard' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
       class="flex flex-col items-center gap-0.5 py-1.5 px-2 flex-1 cursor-pointer transition-all duration-150 relative"
     >
       <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -292,7 +292,7 @@
     <!-- Nav 2: Rekening -->
     <button 
       (click)="setActiveTab('rekening')"
-      [ngClass]="activeTab() === 'rekening' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-400' : 'text-slate-700')"
+      [ngClass]="activeTab() === 'rekening' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
       class="flex flex-col items-center gap-0.5 py-1.5 px-2 flex-1 cursor-pointer transition-all duration-150 relative"
     >
       <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -305,7 +305,7 @@
     <!-- Nav 3: Transaksi -->
     <button 
       (click)="setActiveTab('transaksi')"
-      [ngClass]="activeTab() === 'transaksi' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-400' : 'text-slate-700')"
+      [ngClass]="activeTab() === 'transaksi' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
       class="flex flex-col items-center gap-0.5 py-1.5 px-2 flex-1 cursor-pointer transition-all duration-150 relative"
     >
       <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -318,7 +318,7 @@
     <!-- Nav 4: Analitik -->
     <button 
       (click)="setActiveTab('analitik')"
-      [ngClass]="activeTab() === 'analitik' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-400' : 'text-slate-700')"
+      [ngClass]="activeTab() === 'analitik' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
       class="flex flex-col items-center gap-0.5 py-1.5 px-2 flex-1 cursor-pointer transition-all duration-150 relative"
     >
       <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -331,7 +331,7 @@
     <!-- Nav 5: Profil -->
     <button 
       (click)="setActiveTab('profile')"
-      [ngClass]="activeTab() === 'profile' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-400' : 'text-slate-700')"
+      [ngClass]="activeTab() === 'profile' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
       class="flex flex-col items-center gap-0.5 py-1.5 px-2 flex-1 cursor-pointer transition-all duration-150 relative"
     >
       <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -360,7 +360,7 @@
           </div>
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider">Pengaturan & Preferensi</h3>
-            <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-[10px]">Konfigurasi fitur & target finansial</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[10px]">Konfigurasi fitur & target finansial</p>
           </div>
         </div>
         <button 
@@ -384,8 +384,8 @@
           class="p-3 border rounded-xl flex items-center justify-between cursor-pointer transition-all"
         >
           <div class="pr-2">
-            <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="font-bold text-xs">Target Menabung (Vault)</p>
-            <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-[10px] mt-0.5">Aktifkan pelacakan alokasi tabungan di Dashboard</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-100' : 'text-slate-800'" class="font-bold text-xs">Target Menabung (Vault)</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] mt-0.5">Aktifkan pelacakan alokasi tabungan di Dashboard</p>
           </div>
           <div 
             class="w-10 h-5 rounded-full p-0.5 transition-colors flex items-center flex-shrink-0"
@@ -402,8 +402,8 @@
           class="p-3 border rounded-xl flex items-center justify-between cursor-pointer transition-all"
         >
           <div class="pr-2">
-            <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="font-bold text-xs">Filter Rekening Aktif</p>
-            <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-[10px] mt-0.5">Tampilkan hanya rekening yang aktif bertransaksi</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-100' : 'text-slate-800'" class="font-bold text-xs">Filter Rekening Aktif</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] mt-0.5">Tampilkan hanya rekening yang aktif bertransaksi</p>
           </div>
           <div 
             class="w-10 h-5 rounded-full p-0.5 transition-colors flex items-center flex-shrink-0"
@@ -420,8 +420,8 @@
           class="p-3 border rounded-xl flex items-center justify-between cursor-pointer transition-all"
         >
           <div class="pr-2">
-            <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="font-bold text-xs">Notifikasi Arus Kas</p>
-            <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-[10px] mt-0.5">Peringatan jika pengeluaran harian melonjak</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-100' : 'text-slate-800'" class="font-bold text-xs">Notifikasi Arus Kas</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] mt-0.5">Peringatan jika pengeluaran harian melonjak</p>
           </div>
           <div 
             class="w-10 h-5 rounded-full p-0.5 transition-colors flex items-center flex-shrink-0"
