@@ -26,8 +26,7 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
   private isViewReady = false;
   private hasAnimatedCharts = false;
   private lastRenderedDark?: boolean;
-  private raf1Id?: number;
-  private raf2Id?: number;
+  private fillTimerId?: ReturnType<typeof setTimeout>;
 
   constructor() {
     effect(() => {
@@ -42,25 +41,37 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.isViewReady = true;
-    // Run Chart.js outside Angular zone and after initial layout settles to prevent mobile frame drops.
     this.ngZone.runOutsideAngular(() => {
-      this.raf1Id = requestAnimationFrame(() => {
-        this.raf1Id = undefined;
-        this.raf2Id = requestAnimationFrame(() => {
-          this.raf2Id = undefined;
-          this.renderCharts(false);
-          this.hasAnimatedCharts = true;
-        });
-      });
+      // Mount empty baselines first so ResizeObserver and tab transition finish before animating.
+      this.renderCharts(false);
+      this.fillTimerId = setTimeout(() => {
+        this.fillTimerId = undefined;
+        if (this.distChart) {
+          this.distChart.options.animation = {
+            animateRotate: true,
+            animateScale: false,
+            duration: 950,
+            easing: 'easeInOutCubic'
+          };
+          this.distChart.data.datasets[0].data = [...this.distValues];
+          this.distChart.update();
+        }
+        if (this.catChart) {
+          this.catChart.options.animation = {
+            duration: 950,
+            easing: 'easeOutCubic'
+          };
+          this.catChart.data.datasets[0].data = [...this.expenseValues];
+          this.catChart.update();
+        }
+        this.hasAnimatedCharts = true;
+      }, 180);
     });
   }
 
   ngOnDestroy(): void {
-    if (this.raf1Id !== undefined) {
-      cancelAnimationFrame(this.raf1Id);
-    }
-    if (this.raf2Id !== undefined) {
-      cancelAnimationFrame(this.raf2Id);
+    if (this.fillTimerId !== undefined) {
+      clearTimeout(this.fillTimerId);
     }
     this.distChart?.destroy();
     this.catChart?.destroy();
@@ -81,7 +92,7 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
     };
   }
 
-  private renderCharts(disableIntroAnimation: boolean): void {
+  private renderCharts(showFinalChartsImmediately: boolean): void {
     const isDark = this.isDarkMode();
     this.lastRenderedDark = isDark;
     const labelColor = isDark ? '#94a3b8' : '#64748b';
@@ -93,12 +104,16 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
       const ctx = this.distCanvas.nativeElement.getContext('2d');
       if (ctx) {
         if (this.distChart) this.distChart.destroy();
+        const initialDistData = showFinalChartsImmediately
+          ? [...this.distValues]
+          : this.distValues.map(() => 0);
+
         this.distChart = new Chart(ctx, {
           type: 'doughnut',
           data: {
             labels: this.distLabels,
             datasets: [{
-              data: [...this.distValues],
+              data: initialDistData,
               backgroundColor: [
                 '#3b82f6', // Cobalt Blue
                 '#10b981'  // Emerald
@@ -113,14 +128,7 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
             maintainAspectRatio: false,
             devicePixelRatio: dpr,
             cutout: '72%',
-            animation: disableIntroAnimation
-              ? false
-              : {
-                  animateRotate: true,
-                  animateScale: false,
-                  duration: 950,
-                  easing: 'easeInOutCubic'
-                },
+            animation: false,
             animations: {
               colors: false
             },
@@ -153,13 +161,17 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
       const ctx = this.catCanvas.nativeElement.getContext('2d');
       if (ctx) {
         if (this.catChart) this.catChart.destroy();
+        const initialExpenseData = showFinalChartsImmediately
+          ? [...this.expenseValues]
+          : this.expenseValues.map(() => 0);
+
         this.catChart = new Chart(ctx, {
           type: 'bar',
           data: {
             labels: this.expenseLabels,
             datasets: [{
               label: 'Pengeluaran (Rp)',
-              data: [...this.expenseValues],
+              data: initialExpenseData,
               backgroundColor: isDark ? 'rgba(99, 102, 241, 0.85)' : 'rgba(79, 70, 229, 0.85)',
               borderRadius: 8,
               barPercentage: 0.65
@@ -170,12 +182,7 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
             responsive: true,
             maintainAspectRatio: false,
             devicePixelRatio: dpr,
-            animation: disableIntroAnimation
-              ? false
-              : {
-                  duration: 950,
-                  easing: 'easeOutCubic'
-                },
+            animation: false,
             animations: {
               colors: false
             },
@@ -185,6 +192,7 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
             },
             scales: {
               x: {
+                suggestedMax: Math.max(...this.expenseValues),
                 grid: { color: isDark ? 'rgba(51, 65, 85, 0.3)' : 'rgba(226, 232, 240, 0.8)' },
                 ticks: {
                   color: labelColor,

@@ -268,18 +268,20 @@
     <main class="flex-grow p-3.5 sm:p-5 md:p-6 lg:p-8 pb-28 md:pb-8 space-y-4 sm:space-y-6 overflow-y-auto min-h-0">
       
       <!-- Tab 1: Dashboard (Overview) -->
-      <div [class.hidden]="activeTab() !== 'dashboard'" class="animate-tab-in">
-        <app-overview 
-          [accounts]="accounts()"
-          [transactions]="transactions()"
-          [monthlyIncome]="monthlyIncome"
-          [monthlyExpense]="monthlyExpense"
-          [monthlyMutation]="monthlyMutation"
-          [savingsTarget]="savingsTarget"
-          [isDarkMode]="isDarkMode()"
-          (viewAllTransactions)="setActiveTab('transaksi')"
-        ></app-overview>
-      </div>
+      @if (activeTab() === 'dashboard') {
+        <div class="animate-tab-in">
+          <app-overview 
+            [accounts]="accounts()"
+            [transactions]="transactions()"
+            [monthlyIncome]="monthlyIncome"
+            [monthlyExpense]="monthlyExpense"
+            [monthlyMutation]="monthlyMutation"
+            [savingsTarget]="savingsTarget"
+            [isDarkMode]="isDarkMode()"
+            (viewAllTransactions)="setActiveTab('transaksi')"
+          ></app-overview>
+        </div>
+      }
 
       <!-- Tab 2: Data Rekening -->
       <div [class.hidden]="activeTab() !== 'rekening'" class="animate-tab-in">

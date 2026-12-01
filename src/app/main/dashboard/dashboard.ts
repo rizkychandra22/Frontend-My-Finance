@@ -1,4 +1,4 @@
-import { Component, signal, ViewChild, ElementRef, AfterViewInit, input, effect, Output, EventEmitter } from '@angular/core';
+import { Component, signal, inject, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, input, effect, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
 
@@ -29,7 +29,7 @@ interface Transaction {
   imports: [CommonModule],
   templateUrl: './dashboard.html'
 })
-export class OverviewComponent implements AfterViewInit {
+export class OverviewComponent implements AfterViewInit, OnDestroy {
   // Inputs as signals
   readonly accounts = input.required<Account[]>();
   readonly transactions = input.required<Transaction[]>();
@@ -41,8 +41,18 @@ export class OverviewComponent implements AfterViewInit {
 
   @Output() readonly viewAllTransactions = new EventEmitter<void>();
 
+  private readonly ngZone = inject(NgZone);
+  private readonly cashflowLabels = ['Mei', 'Jun', 'Jul', 'Agu'];
+  private readonly cashflowIncomeData = [4200000, 5800000, 4900000, 6200000];
+  private readonly cashflowExpenseData = [2800000, 3100000, 2400000, 3500000];
+
   @ViewChild('cashflowChart') private cashflowChartCanvas!: ElementRef<HTMLCanvasElement>;
-  private chart?: Chart;
+  private chart?: Chart<'bar'>;
+  protected readonly animatedSavingsPercentage = signal(0);
+  private hasAnimatedProgress = false;
+  private hasAnimatedChart = false;
+  private lastRenderedDark?: boolean;
+  private progressTimerId?: ReturnType<typeof setTimeout>;
 
   // Local getters
   protected get totalWealth(): number {
@@ -105,20 +115,56 @@ export class OverviewComponent implements AfterViewInit {
   }
 
   constructor() {
-    // Recreate the chart automatically when theme changes
+    // Recreate the chart automatically when theme changes and sync progress bar after initial animation
     effect(() => {
-      const _ = this.isDarkMode();
-      if (this.cashflowChartCanvas) {
-        this.initChart();
+      const isDark = this.isDarkMode();
+      if (this.cashflowChartCanvas && this.lastRenderedDark !== isDark) {
+        this.ngZone.runOutsideAngular(() => {
+          this.initChart(this.hasAnimatedChart);
+        });
+      }
+    });
+
+    effect(() => {
+      const target = this.savingsPercentage;
+      if (this.hasAnimatedProgress) {
+        this.animatedSavingsPercentage.set(target);
       }
     });
   }
 
   ngAfterViewInit(): void {
-    this.initChart();
+    this.ngZone.runOutsideAngular(() => {
+      this.initChart(false);
+    });
+    this.progressTimerId = setTimeout(() => {
+      this.progressTimerId = undefined;
+      this.hasAnimatedProgress = true;
+      this.animatedSavingsPercentage.set(this.savingsPercentage);
+
+      this.ngZone.runOutsideAngular(() => {
+        if (this.chart) {
+          this.chart.options.animation = {
+            duration: 950,
+            easing: 'easeOutCubic'
+          };
+          this.chart.data.datasets[0].data = [...this.cashflowIncomeData];
+          this.chart.data.datasets[1].data = [...this.cashflowExpenseData];
+          this.chart.update();
+          this.hasAnimatedChart = true;
+        }
+      });
+    }, 180);
   }
 
-  private initChart(): void {
+  ngOnDestroy(): void {
+    if (this.progressTimerId !== undefined) {
+      clearTimeout(this.progressTimerId);
+    }
+    this.chart?.destroy();
+  }
+
+  private initChart(showFinalBarsImmediately: boolean): void {
     if (!this.cashflowChartCanvas) return;
     const ctx = this.cashflowChartCanvas.nativeElement.getContext('2d');
     if (!ctx) return;
@@ -128,17 +174,19 @@ export class OverviewComponent implements AfterViewInit {
     }
 
     const isDark = this.isDarkMode();
+    this.lastRenderedDark = isDark;
     const labelColor = isDark ? '#94a3b8' : '#64748b';
     const gridColor = isDark ? 'rgba(51, 65, 85, 0.4)' : 'rgba(226, 232, 240, 0.8)';
+    const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
 
     this.chart = new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: ['Mei', 'Jun', 'Jul', 'Agu'],
+        labels: this.cashflowLabels,
         datasets: [
           {
             label: 'Pemasukan (Income)',
-            data: [4200000, 5800000, 4900000, 6200000],
+            data: showFinalBarsImmediately ? [...this.cashflowIncomeData] : this.cashflowIncomeData.map(() => 0),
             backgroundColor: isDark ? 'rgba(16, 185, 129, 0.85)' : 'rgba(5, 150, 105, 0.9)',
             borderRadius: 8,
             barPercentage: 0.6,
@@ -146,7 +194,7 @@ export class OverviewComponent implements AfterViewInit {
           },
           {
             label: 'Pengeluaran (Expense)',
-            data: [2800000, 3100000, 2400000, 3500000],
+            data: showFinalBarsImmediately ? [...this.cashflowExpenseData] : this.cashflowExpenseData.map(() => 0),
             backgroundColor: isDark ? 'rgba(244, 63, 94, 0.85)' : 'rgba(225, 29, 72, 0.9)',
             borderRadius: 8,
             barPercentage: 0.6,
@@ -157,6 +205,11 @@ export class OverviewComponent implements AfterViewInit {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        devicePixelRatio: dpr,
+        animation: false,
+        animations: {
+          colors: false
+        },
         plugins: {
           legend: {
             position: 'top',
@@ -203,6 +256,7 @@ export class OverviewComponent implements AfterViewInit {
             }
           },
           y: {
+            suggestedMax: Math.max(...this.cashflowIncomeData, ...this.cashflowExpenseData),
             border: { display: false },
             grid: {
               color: gridColor
