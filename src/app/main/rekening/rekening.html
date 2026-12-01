@@ -1,4 +1,4 @@
-<div class="space-y-6">
+<div class="space-y-6 animate-tab-in">
   
   <!-- Header Info & Controls -->
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
@@ -40,11 +40,6 @@
           <span class="hidden sm:inline">Tabel</span>
         </button>
       </div>
-
-      <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'" class="px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-2">
-        <span class="text-slate-400">Total:</span>
-        <span class="text-blue-500 font-bold whitespace-nowrap">{{ totalBalance | currency:'IDR':'Rp ':'1.0-0' }}</span>
-      </div>
     </div>
   </div>
 
@@ -53,7 +48,7 @@
     <div 
       *ngFor="let acc of accounts(); let i = index"
       [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20 hover:border-slate-700' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40 hover:border-slate-300'"
-      class="border rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:-translate-y-0.5 group relative overflow-hidden flex flex-col justify-between"
+      class="border rounded-2xl p-4 sm:p-6 transition-shadow duration-300 hover:-translate-y-0.5 group relative overflow-hidden flex flex-col justify-between"
     >
       <!-- Top Subtle Gradient Glow Accent according to role -->
       <div 

@@ -1,5 +1,8 @@
-import { Component, input, Output, EventEmitter } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+import { AuthService } from '../../core/services/auth.service';
+import { FinanceService } from '../../core/services/finance.service';
 
 @Component({
   selector: 'app-profile',
@@ -8,11 +11,22 @@ import { CommonModule } from '@angular/common';
   templateUrl: './profile.html'
 })
 export class ProfileComponent {
-  readonly username = input.required<string>();
-  readonly email = input.required<string>();
-  readonly phone = input.required<string>();
-  readonly isDarkMode = input.required<boolean>();
+  private readonly auth = inject(AuthService);
+  private readonly finance = inject(FinanceService);
+  private readonly router = inject(Router);
 
-  @Output() readonly logout = new EventEmitter<void>();
-  @Output() readonly openSettings = new EventEmitter<void>();
+  protected readonly username = this.auth.username;
+  protected readonly email = this.auth.email;
+  protected readonly phone = this.auth.phone;
+  protected readonly isDarkMode = this.finance.isDarkMode;
+
+  protected openEditBiodata(): void {
+    this.auth.requestOpenBiodataModal();
+  }
+
+  protected onLogout(): void {
+    this.auth.logout();
+    this.finance.resetActiveTab();
+    void this.router.navigate(['/login'], { skipLocationChange: true });
+  }
 }

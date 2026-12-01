@@ -1,6 +1,7 @@
-import { Component, input, inject, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
+import { Component, inject, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
+import { FinanceService } from '../../core/services/finance.service';
 
 @Component({
   selector: 'app-analitik',
@@ -9,9 +10,11 @@ import { Chart } from 'chart.js/auto';
   templateUrl: './analitik.html'
 })
 export class AnalitikComponent implements AfterViewInit, OnDestroy {
-  readonly isDarkMode = input.required<boolean>();
-
   private readonly ngZone = inject(NgZone);
+  private readonly finance = inject(FinanceService);
+
+  protected readonly isDarkMode = this.finance.isDarkMode;
+  protected readonly monthOptions = this.buildRecentMonthOptions();
 
   @ViewChild('distributionChart') private distCanvas!: ElementRef<HTMLCanvasElement>;
   @ViewChild('categoryChart') private catCanvas!: ElementRef<HTMLCanvasElement>;
@@ -75,6 +78,23 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
     }
     this.distChart?.destroy();
     this.catChart?.destroy();
+  }
+
+  private buildRecentMonthOptions(): { value: string; label: string }[] {
+    const monthNames = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const now = new Date();
+    const options: { value: string; label: string }[] = [];
+    for (let offset = 0; offset < 4; offset++) {
+      const d = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+      const year = d.getFullYear();
+      const monthIndex = d.getMonth();
+      const value = `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
+      options.push({ value, label: `${monthNames[monthIndex]} ${year}` });
+    }
+    return options;
   }
 
   private buildTooltipOptions(isDark: boolean) {

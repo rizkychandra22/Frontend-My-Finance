@@ -1,17 +1,7 @@
-import { Component, input, signal, computed } from '@angular/core';
+import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
-interface Transaction {
-  id: string;
-  type: 'INCOME' | 'EXPENSE' | 'MUTASI';
-  source: string;
-  dest?: string;
-  amount: number;
-  category: string;
-  description: string;
-  date: string;
-}
+import { FinanceService } from '../../core/services/finance.service';
 
 @Component({
   selector: 'app-transaksi',
@@ -20,8 +10,10 @@ interface Transaction {
   templateUrl: './transaksi.html'
 })
 export class TransaksiComponent {
-  readonly transactions = input.required<Transaction[]>();
-  readonly isDarkMode = input.required<boolean>();
+  private readonly finance = inject(FinanceService);
+
+  protected readonly transactions = this.finance.transactions;
+  protected readonly isDarkMode = this.finance.isDarkMode;
 
   protected readonly activeFilter = signal<'ALL' | 'INCOME' | 'EXPENSE' | 'MUTASI'>('ALL');
   protected readonly searchQuery = signal('');
@@ -38,7 +30,7 @@ export class TransaksiComponent {
 
     return list.filter(tx => {
       const matchType = filter === 'ALL' || tx.type === filter;
-      const matchQuery = !query || 
+      const matchQuery = !query ||
         tx.description.toLowerCase().includes(query) ||
         tx.category.toLowerCase().includes(query) ||
         tx.source.toLowerCase().includes(query) ||

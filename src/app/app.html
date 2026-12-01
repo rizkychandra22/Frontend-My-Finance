@@ -1,9 +1,1 @@
-<app-login 
-  *ngIf="currentPage() === 'login'" 
-  (loginSuccess)="handleLoginSuccess()"
-></app-login>
-
-<app-main 
-  *ngIf="currentPage() === 'dashboard'" 
-  (logoutSuccess)="handleLogoutSuccess()"
-></app-main>
+<router-outlet></router-outlet>

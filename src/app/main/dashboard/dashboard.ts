@@ -1,27 +1,9 @@
-import { Component, signal, inject, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, input, effect, Output, EventEmitter } from '@angular/core';
+import { Component, signal, inject, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { Chart } from 'chart.js/auto';
-
-interface Account {
-  id: string;
-  name: string;
-  type: 'BANK' | 'E-WALLET';
-  role: 'SAVINGS_VAULT' | 'DAILY_OPERATIONAL' | 'BILL_SUBSCRIPTION';
-  balance: number;
-  description: string;
-  status?: 'ACTIVE' | 'INACTIVE';
-}
-
-interface Transaction {
-  id: string;
-  type: 'INCOME' | 'EXPENSE' | 'MUTASI';
-  source: string;
-  dest?: string;
-  amount: number;
-  category: string;
-  description: string;
-  date: string;
-}
+import { Account } from '../../core/models/finance.models';
+import { FinanceService } from '../../core/services/finance.service';
 
 @Component({
   selector: 'app-overview',
@@ -30,18 +12,18 @@ interface Transaction {
   templateUrl: './dashboard.html'
 })
 export class OverviewComponent implements AfterViewInit, OnDestroy {
-  // Inputs as signals
-  readonly accounts = input.required<Account[]>();
-  readonly transactions = input.required<Transaction[]>();
-  readonly monthlyIncome = input.required<number>();
-  readonly monthlyExpense = input.required<number>();
-  readonly monthlyMutation = input.required<number>();
-  readonly savingsTarget = input.required<number>();
-  readonly isDarkMode = input.required<boolean>();
-
-  @Output() readonly viewAllTransactions = new EventEmitter<void>();
-
   private readonly ngZone = inject(NgZone);
+  private readonly finance = inject(FinanceService);
+  private readonly router = inject(Router);
+
+  protected readonly accounts = this.finance.accounts;
+  protected readonly transactions = this.finance.transactions;
+  protected readonly monthlyIncome = signal(this.finance.monthlyIncome);
+  protected readonly monthlyExpense = signal(this.finance.monthlyExpense);
+  protected readonly monthlyMutation = signal(this.finance.monthlyMutation);
+  protected readonly savingsTarget = signal(this.finance.savingsTarget);
+  protected readonly isDarkMode = this.finance.isDarkMode;
+
   private readonly cashflowLabels = ['Mei', 'Jun', 'Jul', 'Agu'];
   private readonly cashflowIncomeData = [4200000, 5800000, 4900000, 6200000];
   private readonly cashflowExpenseData = [2800000, 3100000, 2400000, 3500000];
@@ -162,6 +144,11 @@ export class OverviewComponent implements AfterViewInit, OnDestroy {
       clearTimeout(this.progressTimerId);
     }
     this.chart?.destroy();
+  }
+
+  protected goToTransactions(): void {
+    this.finance.setActiveTab('transaksi');
+    void this.router.navigate(['/transaksi'], { skipLocationChange: true });
   }
 
   private initChart(showFinalBarsImmediately: boolean): void {
