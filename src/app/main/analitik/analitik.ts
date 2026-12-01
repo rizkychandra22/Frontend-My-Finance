@@ -40,6 +40,10 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
     this.fillTimerId = setTimeout(() => {
       this.fillTimerId = undefined;
       if (this.catChart) {
+        this.catChart.options.animation = {
+          duration: 1400,
+          easing: 'easeOutCubic'
+        };
         this.catChart.data.datasets[0].data = [...this.expenseValues];
         this.catChart.update();
         this.hasAnimatedBars = true;
@@ -150,12 +154,7 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            animation: showFinalBarsImmediately
-              ? false
-              : {
-                  duration: 1200,
-                  easing: 'easeOutCubic'
-                },
+            animation: false,
             plugins: {
               legend: { display: false },
               tooltip: tooltipOptions
