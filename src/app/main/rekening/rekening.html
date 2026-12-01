@@ -5,12 +5,12 @@
     <div>
       <div class="flex items-center gap-2 mb-1">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-700'" class="text-[11px] font-bold uppercase tracking-wider">Rekening Terhubung</span>
+        <span [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-700'" class="text-[11px] font-bold uppercase tracking-wider">Rekening Terhubung</span>
       </div>
       <h2 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-bold tracking-tight">
         Data Rekening & Dompet
       </h2>
-      <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-700'" class="text-xs mt-0.5">Pemisahan rekening untuk menjaga arus kas yang teratur.</p>
+      <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-700'" class="text-xs mt-0.5">Pemisahan rekening untuk menjaga arus kas yang teratur.</p>
     </div>
 
     <!-- Right Controls: View Switcher & Action -->
@@ -19,7 +19,7 @@
       <div [ngClass]="isDarkMode() ? 'bg-slate-900/80 border-slate-800' : 'bg-slate-100 border-slate-200'" class="p-1 rounded-xl border flex items-center gap-1 flex-shrink-0">
         <button 
           (click)="setViewMode('grid')"
-          [ngClass]="viewMode() === 'grid' ? (isDarkMode() ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-900 shadow-sm') : (isDarkMode() ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900')"
+          [ngClass]="viewMode() === 'grid' ? (isDarkMode() ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-900 shadow-sm') : (isDarkMode() ? 'text-slate-300 hover:text-white' : 'text-slate-600 hover:text-slate-900')"
           class="p-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all flex items-center gap-1.5"
           title="Tampilan Kartu"
         >
@@ -30,7 +30,7 @@
         </button>
         <button 
           (click)="setViewMode('table')"
-          [ngClass]="viewMode() === 'table' ? (isDarkMode() ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-900 shadow-sm') : (isDarkMode() ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900')"
+          [ngClass]="viewMode() === 'table' ? (isDarkMode() ? 'bg-slate-800 text-white shadow-sm' : 'bg-white text-slate-900 shadow-sm') : (isDarkMode() ? 'text-slate-300 hover:text-white' : 'text-slate-600 hover:text-slate-900')"
           class="p-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all flex items-center gap-1.5"
           title="Tampilan Tabel"
         >
@@ -68,7 +68,7 @@
             </div>
             <div>
               <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-base font-bold tracking-tight">{{ acc.name }}</h3>
-              <span [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-[11px] font-semibold uppercase tracking-wider">{{ acc.type }}</span>
+              <span [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[11px] font-semibold uppercase tracking-wider">{{ acc.type }}</span>
             </div>
           </div>
 
@@ -83,7 +83,7 @@
           </div>
         </div>
 
-        <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-xs font-medium leading-relaxed mb-6">
+        <p [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-xs font-medium leading-relaxed mb-6">
           {{ acc.description }}
         </p>
       </div>
@@ -91,7 +91,7 @@
       <!-- Bottom Balance Section -->
       <div [ngClass]="isDarkMode() ? 'border-slate-800/60' : 'border-slate-200/60'" class="pt-4 border-t flex items-end justify-between">
         <div>
-          <span [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-[10px] font-bold uppercase tracking-wider block mb-1">Saldo Tersedia</span>
+          <span [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] font-bold uppercase tracking-wider block mb-1">Saldo Tersedia</span>
           <span [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight">
             {{ acc.balance | currency:'IDR':'Rp ':'1.0-0' }}
           </span>
@@ -116,7 +116,7 @@
     <div class="overflow-x-auto">
       <table class="w-full text-left text-xs whitespace-nowrap">
         <thead>
-          <tr [ngClass]="isDarkMode() ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-600'" class="border-b font-bold uppercase tracking-wider">
+          <tr [ngClass]="isDarkMode() ? 'border-slate-800 text-slate-300' : 'border-slate-200 text-slate-600'" class="border-b font-bold uppercase tracking-wider">
             <th class="pb-3 pr-6">Rekening</th>
             <th class="pb-3 pr-6">Tipe</th>
             <th class="pb-3 pr-6">Status</th>
@@ -136,7 +136,7 @@
             </td>
             <td class="py-3.5 pr-6">
               <span class="px-2 py-0.5 rounded-md text-[11px] font-bold"
-                    [ngClass]="isDarkMode() ? 'bg-slate-800 text-slate-300' : 'bg-slate-100 text-slate-700'">
+                    [ngClass]="isDarkMode() ? 'bg-slate-800 text-slate-200' : 'bg-slate-100 text-slate-700'">
                 {{ acc.type }}
               </span>
             </td>
@@ -156,7 +156,7 @@
                 {{ getRoleBadgeLabel(acc.role) }}
               </span>
             </td>
-            <td [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="py-3.5 pr-6 font-medium">{{ acc.description }}</td>
+            <td [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="py-3.5 pr-6 font-medium">{{ acc.description }}</td>
             <td class="py-3.5 text-right font-extrabold text-sm" [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'">
               {{ acc.balance | currency:'IDR':'Rp ':'1.0-0' }}
             </td>
