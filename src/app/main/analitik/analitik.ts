@@ -1,4 +1,4 @@
-import { Component, input, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
+import { Component, input, inject, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
 
@@ -11,49 +11,56 @@ import { Chart } from 'chart.js/auto';
 export class AnalitikComponent implements AfterViewInit, OnDestroy {
   readonly isDarkMode = input.required<boolean>();
 
+  private readonly ngZone = inject(NgZone);
+
   @ViewChild('distributionChart') private distCanvas!: ElementRef<HTMLCanvasElement>;
   @ViewChild('categoryChart') private catCanvas!: ElementRef<HTMLCanvasElement>;
 
+  private readonly distLabels = ['Rekening Bank', 'Dompet E-Wallet'];
+  private readonly distValues = [25200000, 650000];
   private readonly expenseLabels = ['Kebutuhan Harian', 'Langganan & AI', 'Belanja', 'Hiburan/Nongkrong', 'Kesehatan'];
   private readonly expenseValues = [1500000, 300000, 850000, 600000, 250000];
 
-  private distChart?: Chart;
-  private catChart?: Chart;
+  private distChart?: Chart<'doughnut'>;
+  private catChart?: Chart<'bar'>;
   private isViewReady = false;
-  private hasAnimatedBars = false;
+  private hasAnimatedCharts = false;
   private lastRenderedDark?: boolean;
-  private fillTimerId?: ReturnType<typeof setTimeout>;
+  private raf1Id?: number;
+  private raf2Id?: number;
 
   constructor() {
     effect(() => {
       const isDark = this.isDarkMode();
       if (this.isViewReady && this.lastRenderedDark !== isDark) {
-        this.renderCharts(this.hasAnimatedBars);
+        this.ngZone.runOutsideAngular(() => {
+          this.renderCharts(this.hasAnimatedCharts);
+        });
       }
     });
   }
 
   ngAfterViewInit(): void {
     this.isViewReady = true;
-    this.renderCharts(false);
-    // Delay slightly so tab transition and initial ResizeObserver settle before filling bars left-to-right.
-    this.fillTimerId = setTimeout(() => {
-      this.fillTimerId = undefined;
-      if (this.catChart) {
-        this.catChart.options.animation = {
-          duration: 1400,
-          easing: 'easeOutCubic'
-        };
-        this.catChart.data.datasets[0].data = [...this.expenseValues];
-        this.catChart.update();
-        this.hasAnimatedBars = true;
-      }
-    }, 120);
+    // Run Chart.js outside Angular zone and after initial layout settles to prevent mobile frame drops.
+    this.ngZone.runOutsideAngular(() => {
+      this.raf1Id = requestAnimationFrame(() => {
+        this.raf1Id = undefined;
+        this.raf2Id = requestAnimationFrame(() => {
+          this.raf2Id = undefined;
+          this.renderCharts(false);
+          this.hasAnimatedCharts = true;
+        });
+      });
+    });
   }
 
   ngOnDestroy(): void {
-    if (this.fillTimerId !== undefined) {
-      clearTimeout(this.fillTimerId);
+    if (this.raf1Id !== undefined) {
+      cancelAnimationFrame(this.raf1Id);
+    }
+    if (this.raf2Id !== undefined) {
+      cancelAnimationFrame(this.raf2Id);
     }
     this.distChart?.destroy();
     this.catChart?.destroy();
@@ -74,13 +81,14 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
     };
   }
 
-  private renderCharts(showFinalBarsImmediately: boolean): void {
+  private renderCharts(disableIntroAnimation: boolean): void {
     const isDark = this.isDarkMode();
     this.lastRenderedDark = isDark;
     const labelColor = isDark ? '#94a3b8' : '#64748b';
     const tooltipOptions = this.buildTooltipOptions(isDark);
+    const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
 
-    // 1. Distribution Chart (Bank vs E-Wallet) - static render (no slide-over sweep animation)
+    // 1. Distribution Chart (Bank vs E-Wallet) - stays in place, fills smoothly via circular rotate
     if (this.distCanvas) {
       const ctx = this.distCanvas.nativeElement.getContext('2d');
       if (ctx) {
@@ -88,14 +96,14 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
         this.distChart = new Chart(ctx, {
           type: 'doughnut',
           data: {
-            labels: ['Rekening Bank', 'Dompet E-Wallet'],
+            labels: this.distLabels,
             datasets: [{
-              data: [25200000, 650000],
+              data: [...this.distValues],
               backgroundColor: [
                 '#3b82f6', // Cobalt Blue
                 '#10b981'  // Emerald
               ],
-              borderWidth: isDark ? 2 : 2,
+              borderWidth: 2,
               borderColor: isDark ? '#0f172a' : '#ffffff',
               hoverOffset: 0
             }]
@@ -103,8 +111,19 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            devicePixelRatio: dpr,
             cutout: '72%',
-            animation: false,
+            animation: disableIntroAnimation
+              ? false
+              : {
+                  animateRotate: true,
+                  animateScale: false,
+                  duration: 950,
+                  easing: 'easeInOutCubic'
+                },
+            animations: {
+              colors: false
+            },
             transitions: {
               active: {
                 animation: {
@@ -134,17 +153,13 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
       const ctx = this.catCanvas.nativeElement.getContext('2d');
       if (ctx) {
         if (this.catChart) this.catChart.destroy();
-        const initialData = showFinalBarsImmediately
-          ? [...this.expenseValues]
-          : this.expenseValues.map(() => 0);
-
         this.catChart = new Chart(ctx, {
           type: 'bar',
           data: {
             labels: this.expenseLabels,
             datasets: [{
               label: 'Pengeluaran (Rp)',
-              data: initialData,
+              data: [...this.expenseValues],
               backgroundColor: isDark ? 'rgba(99, 102, 241, 0.85)' : 'rgba(79, 70, 229, 0.85)',
               borderRadius: 8,
               barPercentage: 0.65
@@ -154,14 +169,22 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            animation: false,
+            devicePixelRatio: dpr,
+            animation: disableIntroAnimation
+              ? false
+              : {
+                  duration: 950,
+                  easing: 'easeOutCubic'
+                },
+            animations: {
+              colors: false
+            },
             plugins: {
               legend: { display: false },
               tooltip: tooltipOptions
             },
             scales: {
               x: {
-                suggestedMax: Math.max(...this.expenseValues),
                 grid: { color: isDark ? 'rgba(51, 65, 85, 0.3)' : 'rgba(226, 232, 240, 0.8)' },
                 ticks: {
                   color: labelColor,
