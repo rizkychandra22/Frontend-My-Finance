@@ -1,4 +1,4 @@
-import { Component, input, ViewChild, ElementRef, AfterViewInit, effect } from '@angular/core';
+import { Component, input, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
 
@@ -8,33 +8,77 @@ import { Chart } from 'chart.js/auto';
   imports: [CommonModule],
   templateUrl: './analitik.html'
 })
-export class AnalitikComponent implements AfterViewInit {
+export class AnalitikComponent implements AfterViewInit, OnDestroy {
   readonly isDarkMode = input.required<boolean>();
+  readonly isActive = input<boolean>(true);
 
   @ViewChild('distributionChart') private distCanvas!: ElementRef<HTMLCanvasElement>;
   @ViewChild('categoryChart') private catCanvas!: ElementRef<HTMLCanvasElement>;
 
   private distChart?: Chart;
   private catChart?: Chart;
+  private isViewReady = false;
+  private renderRafId?: number;
 
   constructor() {
     effect(() => {
-      const _ = this.isDarkMode();
-      if (this.distCanvas && this.catCanvas) {
-        this.renderCharts();
+      const _dark = this.isDarkMode();
+      const active = this.isActive();
+      if (this.isViewReady && active) {
+        this.scheduleRenderCharts();
       }
     });
   }
 
   ngAfterViewInit(): void {
-    this.renderCharts();
+    this.isViewReady = true;
+    if (this.isActive()) {
+      this.scheduleRenderCharts();
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.renderRafId !== undefined) {
+      cancelAnimationFrame(this.renderRafId);
+    }
+    this.distChart?.destroy();
+    this.catChart?.destroy();
+  }
+
+  private scheduleRenderCharts(): void {
+    if (this.renderRafId !== undefined) {
+      cancelAnimationFrame(this.renderRafId);
+    }
+    // Wait a frame so unhiding the Analitik tab lays out the canvas width cleanly before Chart.js measures it.
+    this.renderRafId = requestAnimationFrame(() => {
+      this.renderRafId = undefined;
+      if (this.isActive()) {
+        this.renderCharts();
+      }
+    });
+  }
+
+  private buildTooltipOptions(isDark: boolean) {
+    return {
+      backgroundColor: isDark ? '#0f172a' : '#ffffff',
+      titleColor: isDark ? '#f8fafc' : '#0f172a',
+      bodyColor: isDark ? '#cbd5e1' : '#334155',
+      borderColor: isDark ? '#334155' : '#e2e8f0',
+      borderWidth: 1,
+      padding: 10,
+      cornerRadius: 10,
+      callbacks: {
+        label: (item: { raw: unknown }) => ` Rp ${(item.raw as number).toLocaleString('id-ID')}`
+      }
+    };
   }
 
   private renderCharts(): void {
     const isDark = this.isDarkMode();
     const labelColor = isDark ? '#94a3b8' : '#64748b';
+    const tooltipOptions = this.buildTooltipOptions(isDark);
 
-    // 1. Distribution Chart (Bank vs E-Wallet)
+    // 1. Distribution Chart (Bank vs E-Wallet) - static render (no slide-over sweep animation)
     if (this.distCanvas) {
       const ctx = this.distCanvas.nativeElement.getContext('2d');
       if (ctx) {
@@ -76,25 +120,14 @@ export class AnalitikComponent implements AfterViewInit {
                   padding: 16
                 }
               },
-              tooltip: {
-                backgroundColor: isDark ? '#0f172a' : '#ffffff',
-                titleColor: isDark ? '#f8fafc' : '#0f172a',
-                bodyColor: isDark ? '#cbd5e1' : '#334155',
-                borderColor: isDark ? '#334155' : '#e2e8f0',
-                borderWidth: 1,
-                padding: 10,
-                cornerRadius: 10,
-                callbacks: {
-                  label: (item) => ` Rp ${(item.raw as number).toLocaleString('id-ID')}`
-                }
-              }
+              tooltip: tooltipOptions
             }
           }
         });
       }
     }
 
-    // 2. Category Expense Breakdown
+    // 2. Category Expense Breakdown - smooth left-to-right filling animation
     if (this.catCanvas) {
       const ctx = this.catCanvas.nativeElement.getContext('2d');
       if (ctx) {
@@ -115,20 +148,13 @@ export class AnalitikComponent implements AfterViewInit {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
+            animation: {
+              duration: 1100,
+              easing: 'easeOutCubic'
+            },
             plugins: {
               legend: { display: false },
-              tooltip: {
-                backgroundColor: isDark ? '#0f172a' : '#ffffff',
-                titleColor: isDark ? '#f8fafc' : '#0f172a',
-                bodyColor: isDark ? '#cbd5e1' : '#334155',
-                borderColor: isDark ? '#334155' : '#e2e8f0',
-                borderWidth: 1,
-                padding: 10,
-                cornerRadius: 10,
-                callbacks: {
-                  label: (item) => ` Rp ${(item.raw as number).toLocaleString('id-ID')}`
-                }
-              }
+              tooltip: tooltipOptions
             },
             scales: {
               x: {
