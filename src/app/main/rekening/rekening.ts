@@ -17,10 +17,6 @@ export class RekeningComponent {
 
   protected readonly viewMode = signal<'grid' | 'table'>('grid');
 
-  protected get totalBalance(): number {
-    return this.accounts().reduce((sum, acc) => sum + acc.balance, 0);
-  }
-
   protected get bankCount(): number {
     return this.accounts().filter(a => a.type === 'BANK').length;
   }
