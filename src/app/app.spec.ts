@@ -1,24 +1,58 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { TestBed } from '@angular/core/testing';
+import { Location } from '@angular/common';
+import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
+import { routes } from './app.routes';
+import { FinanceService } from './core/services/finance.service';
 
 describe('App', () => {
-  beforeEach(async () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('should create the app', async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [provideRouter(routes)],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(App);
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  it('should redirect unauthenticated users to login without changing browser URL', async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter(routes)],
+    }).compileComponents();
+
+    const router = TestBed.inject(Router);
+    const location = TestBed.inject(Location);
+
+    await router.navigateByUrl('/');
+
+    expect(router.url).toBe('/login');
+    expect(location.path()).toBe('');
   });
 
-  it('should initialize currentPage based on authentication', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  it('should restore saved activeTab on reload while keeping address bar at root', async () => {
+    localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('activeTab', 'analitik');
+
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter(routes)],
+    }).compileComponents();
+
+    const router = TestBed.inject(Router);
+    const location = TestBed.inject(Location);
+    const finance = TestBed.inject(FinanceService);
+
+    await router.navigateByUrl('/');
+
+    expect(router.url).toBe('/analitik');
+    expect(finance.activeTab()).toBe('analitik');
+    expect(location.path()).toBe('');
   });
 });

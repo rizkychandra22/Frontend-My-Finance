@@ -265,61 +265,8 @@
     </header>
 
     <!-- CONTENT WRAPPER -->
-    <main class="flex-grow p-3.5 sm:p-5 md:p-6 lg:p-8 pb-28 md:pb-8 space-y-4 sm:space-y-6 overflow-y-auto min-h-0">
-      
-      <!-- Tab 1: Dashboard (Overview) -->
-      @if (activeTab() === 'dashboard') {
-        <div class="animate-tab-in">
-          <app-overview 
-            [accounts]="accounts()"
-            [transactions]="transactions()"
-            [monthlyIncome]="monthlyIncome"
-            [monthlyExpense]="monthlyExpense"
-            [monthlyMutation]="monthlyMutation"
-            [savingsTarget]="savingsTarget"
-            [isDarkMode]="isDarkMode()"
-            (viewAllTransactions)="setActiveTab('transaksi')"
-          ></app-overview>
-        </div>
-      }
-
-      <!-- Tab 2: Data Rekening -->
-      <div [class.hidden]="activeTab() !== 'rekening'" class="animate-tab-in">
-        <app-rekening
-          [accounts]="accounts()"
-          [isDarkMode]="isDarkMode()"
-        ></app-rekening>
-      </div>
-
-      <!-- Tab 3: Log Transaksi -->
-      <div [class.hidden]="activeTab() !== 'transaksi'" class="animate-tab-in">
-        <app-transaksi
-          [transactions]="transactions()"
-          [isDarkMode]="isDarkMode()"
-        ></app-transaksi>
-      </div>
-
-      <!-- Tab 4: Analitik Grafik -->
-      @if (activeTab() === 'analitik') {
-        <div class="animate-tab-in">
-          <app-analitik
-            [isDarkMode]="isDarkMode()"
-          ></app-analitik>
-        </div>
-      }
-
-      <!-- Tab 5: Profil Pengguna -->
-      <div [class.hidden]="activeTab() !== 'profile'" class="animate-tab-in">
-        <app-profile
-          [username]="username()"
-          [email]="email()"
-          [phone]="phone()"
-          [isDarkMode]="isDarkMode()"
-          (openSettings)="openBiodataModal()"
-          (logout)="onLogout()"
-        ></app-profile>
-      </div>
-
+    <main #mainContent class="flex-grow p-3.5 sm:p-5 md:p-6 lg:p-8 pb-28 md:pb-8 space-y-4 sm:space-y-6 overflow-y-auto min-h-0">
+      <router-outlet></router-outlet>
     </main>
 
   </div>

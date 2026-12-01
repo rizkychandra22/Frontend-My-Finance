@@ -1,6 +1,7 @@
-import { Component, input, inject, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
+import { Component, inject, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
+import { FinanceService } from '../../core/services/finance.service';
 
 @Component({
   selector: 'app-analitik',
@@ -9,9 +10,10 @@ import { Chart } from 'chart.js/auto';
   templateUrl: './analitik.html'
 })
 export class AnalitikComponent implements AfterViewInit, OnDestroy {
-  readonly isDarkMode = input.required<boolean>();
-
   private readonly ngZone = inject(NgZone);
+  private readonly finance = inject(FinanceService);
+
+  protected readonly isDarkMode = this.finance.isDarkMode;
 
   @ViewChild('distributionChart') private distCanvas!: ElementRef<HTMLCanvasElement>;
   @ViewChild('categoryChart') private catCanvas!: ElementRef<HTMLCanvasElement>;

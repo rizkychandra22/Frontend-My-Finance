@@ -1,15 +1,7 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-interface Account {
-  id: string;
-  name: string;
-  type: 'BANK' | 'E-WALLET';
-  role: 'SAVINGS_VAULT' | 'DAILY_OPERATIONAL' | 'BILL_SUBSCRIPTION';
-  balance: number;
-  description: string;
-  status?: 'ACTIVE' | 'INACTIVE';
-}
+import { Account } from '../../core/models/finance.models';
+import { FinanceService } from '../../core/services/finance.service';
 
 @Component({
   selector: 'app-rekening',
@@ -18,8 +10,10 @@ interface Account {
   templateUrl: './rekening.html'
 })
 export class RekeningComponent {
-  readonly accounts = input.required<Account[]>();
-  readonly isDarkMode = input.required<boolean>();
+  private readonly finance = inject(FinanceService);
+
+  protected readonly accounts = this.finance.accounts;
+  protected readonly isDarkMode = this.finance.isDarkMode;
 
   protected readonly viewMode = signal<'grid' | 'table'>('grid');
 
