@@ -298,12 +298,13 @@
       </div>
 
       <!-- Tab 4: Analitik Grafik -->
-      <div [class.hidden]="activeTab() !== 'analitik'" class="animate-tab-in">
-        <app-analitik
-          [isDarkMode]="isDarkMode()"
-          [isActive]="activeTab() === 'analitik'"
-        ></app-analitik>
-      </div>
+      @if (activeTab() === 'analitik') {
+        <div class="animate-tab-in">
+          <app-analitik
+            [isDarkMode]="isDarkMode()"
+          ></app-analitik>
+        </div>
+      }
 
       <!-- Tab 5: Profil Pengguna -->
       <div [class.hidden]="activeTab() !== 'profile'" class="animate-tab-in">
