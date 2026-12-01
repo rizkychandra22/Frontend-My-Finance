@@ -1,6 +1,5 @@
-import { AfterViewInit, Component, ElementRef, ViewChild, effect, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
@@ -11,7 +10,7 @@ import { APP_TABS, AppTab } from '../core/models/finance.models';
 @Component({
   selector: 'app-main',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterOutlet],
+  imports: [CommonModule, RouterOutlet],
   templateUrl: './main.html'
 })
 export class MainComponent implements AfterViewInit {
@@ -19,13 +18,10 @@ export class MainComponent implements AfterViewInit {
   private readonly auth = inject(AuthService);
   private readonly finance = inject(FinanceService);
 
-  @ViewChild('biodataDialog') private biodataDialog!: ElementRef<HTMLDialogElement>;
   @ViewChild('preferencesDialog') private preferencesDialog!: ElementRef<HTMLDialogElement>;
   @ViewChild('mainContent') private mainContent?: ElementRef<HTMLElement>;
 
   protected readonly username = this.auth.username;
-  protected readonly email = this.auth.email;
-  protected readonly phone = this.auth.phone;
 
   protected readonly prefSavingsTarget = this.finance.prefSavingsTarget;
   protected readonly prefActiveAccountsOnly = this.finance.prefActiveAccountsOnly;
@@ -34,12 +30,6 @@ export class MainComponent implements AfterViewInit {
   protected readonly isDarkMode = this.finance.isDarkMode;
   protected readonly activeTab = this.finance.activeTab;
   protected readonly isSidebarCollapsed = signal(false);
-
-  protected editName = '';
-  protected editEmail = '';
-  protected editPhone = '';
-  private isViewReady = false;
-  private lastBiodataTrigger = this.auth.biodataModalTrigger();
 
   constructor() {
     this.router.events
@@ -53,18 +43,9 @@ export class MainComponent implements AfterViewInit {
           this.finance.setActiveTab(segment as AppTab);
         }
       });
-
-    effect(() => {
-      const trigger = this.auth.biodataModalTrigger();
-      if (this.isViewReady && trigger !== this.lastBiodataTrigger) {
-        this.lastBiodataTrigger = trigger;
-        this.openBiodataModal();
-      }
-    });
   }
 
   ngAfterViewInit(): void {
-    this.isViewReady = true;
     requestAnimationFrame(() => {
       if (this.mainContent) {
         this.mainContent.nativeElement.scrollTop = 0;
@@ -86,23 +67,6 @@ export class MainComponent implements AfterViewInit {
     if (this.mainContent) {
       this.mainContent.nativeElement.scrollTop = 0;
     }
-  }
-
-  protected openBiodataModal(): void {
-    this.editName = this.username();
-    this.editEmail = this.email();
-    this.editPhone = this.phone();
-    this.biodataDialog.nativeElement.showModal();
-  }
-
-  protected closeBiodataModal(): void {
-    this.biodataDialog.nativeElement.close();
-  }
-
-  protected saveBiodata(event: Event): void {
-    event.preventDefault();
-    this.auth.updateProfile(this.editName, this.editEmail, this.editPhone);
-    this.closeBiodataModal();
   }
 
   protected openPreferencesModal(): void {

@@ -9,9 +9,6 @@ export class AuthService {
   readonly email = signal<string>(localStorage.getItem('email') || 'test@example.com');
   readonly phone = signal<string>(localStorage.getItem('phone') || '081234567890');
 
-  /** Counter signal to trigger opening the biodata modal from routed child pages. */
-  readonly biodataModalTrigger = signal(0);
-
   login(username: string, email: string, phone: string): void {
     localStorage.setItem('isLoggedIn', 'true');
     localStorage.setItem('username', username);
@@ -33,10 +30,6 @@ export class AuthService {
     this.username.set(cleanName);
     this.email.set(cleanEmail);
     this.phone.set(cleanPhone);
-  }
-
-  requestOpenBiodataModal(): void {
-    this.biodataModalTrigger.update(n => n + 1);
   }
 
   logout(): void {
