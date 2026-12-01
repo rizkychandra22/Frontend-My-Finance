@@ -36,9 +36,9 @@ describe('App', () => {
     expect(location.path()).toBe('');
   });
 
-  it('should restore saved activeTab on reload while keeping address bar at root', async () => {
+  it('should restore saved currentRoute on reload while keeping address bar at root', async () => {
     localStorage.setItem('isLoggedIn', 'true');
-    localStorage.setItem('activeTab', 'analitik');
+    localStorage.setItem('currentRoute', 'analitik');
 
     await TestBed.configureTestingModule({
       imports: [App],
@@ -52,7 +52,7 @@ describe('App', () => {
     await router.navigateByUrl('/');
 
     expect(router.url).toBe('/analitik');
-    expect(finance.activeTab()).toBe('analitik');
+    expect(finance.currentRoute()).toBe('analitik');
     expect(location.path()).toBe('');
   });
 });

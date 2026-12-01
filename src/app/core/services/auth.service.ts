@@ -37,6 +37,7 @@ export class AuthService {
     localStorage.removeItem('username');
     localStorage.removeItem('email');
     localStorage.removeItem('phone');
+    localStorage.removeItem('currentRoute');
     localStorage.removeItem('activeTab');
     this.isLoggedIn.set(false);
     this.username.set('Rizky Chandra');

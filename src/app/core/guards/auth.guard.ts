@@ -21,15 +21,15 @@ export const guestGuard: CanActivateFn = () => {
   if (!auth.isLoggedIn()) {
     return true;
   }
-  return new RedirectCommand(router.createUrlTree(['/' + finance.activeTab()]), {
+  return new RedirectCommand(router.createUrlTree(['/' + finance.currentRoute()]), {
     skipLocationChange: true
   });
 };
 
-export const restoreTabGuard: CanActivateFn = () => {
+export const restoreRouteGuard: CanActivateFn = () => {
   const finance = inject(FinanceService);
   const router = inject(Router);
-  return new RedirectCommand(router.createUrlTree(['/' + finance.activeTab()]), {
+  return new RedirectCommand(router.createUrlTree(['/' + finance.currentRoute()]), {
     skipLocationChange: true
   });
 };

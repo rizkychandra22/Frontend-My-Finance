@@ -46,7 +46,7 @@ export class ProfileComponent {
 
   protected onLogout(): void {
     this.auth.logout();
-    this.finance.resetActiveTab();
+    this.finance.resetRoute();
     void this.router.navigate(['/login'], { skipLocationChange: true });
   }
 }

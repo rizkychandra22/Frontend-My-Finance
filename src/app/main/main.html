@@ -26,10 +26,14 @@
         <div class="space-y-1">
           <p *ngIf="!isSidebarCollapsed()" [ngClass]="isDarkMode() ? 'text-slate-400/80' : 'text-slate-500'" class="text-[10px] font-bold uppercase tracking-wider px-2.5 mb-1.5">Ikhtisar</p>
           <div class="space-y-1">
-            <button 
-              (click)="setActiveTab('dashboard')"
+            <a
+              routerLink="/dashboard"
+              [skipLocationChange]="true"
+              routerLinkActive
+              #rlaSidebarDashboard="routerLinkActive"
+              (click)="scrollToTop()"
               [ngClass]="[
-                activeTab() === 'dashboard' 
+                rlaSidebarDashboard.isActive
                   ? (isDarkMode() ? 'bg-blue-500/15 text-blue-400 font-semibold shadow-sm ring-1 ring-blue-500/30' : 'bg-blue-50 text-blue-600 font-semibold shadow-sm ring-1 ring-blue-200') 
                   : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-white text-slate-200' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
                 isSidebarCollapsed() ? 'justify-center px-0' : 'px-3'
@@ -41,11 +45,15 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
               </svg>
               <span *ngIf="!isSidebarCollapsed()">Dashboard</span>
-            </button>
-            <button 
-              (click)="setActiveTab('analitik')"
+            </a>
+            <a
+              routerLink="/analitik"
+              [skipLocationChange]="true"
+              routerLinkActive
+              #rlaSidebarAnalitik="routerLinkActive"
+              (click)="scrollToTop()"
               [ngClass]="[
-                activeTab() === 'analitik' 
+                rlaSidebarAnalitik.isActive
                   ? (isDarkMode() ? 'bg-blue-500/15 text-blue-400 font-semibold shadow-sm ring-1 ring-blue-500/30' : 'bg-blue-50 text-blue-600 font-semibold shadow-sm ring-1 ring-blue-200') 
                   : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-white text-slate-200' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
                 isSidebarCollapsed() ? 'justify-center px-0' : 'px-3'
@@ -57,7 +65,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
               <span *ngIf="!isSidebarCollapsed()">Analitik Grafik</span>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -65,10 +73,14 @@
         <div class="space-y-1">
           <p *ngIf="!isSidebarCollapsed()" [ngClass]="isDarkMode() ? 'text-slate-400/80' : 'text-slate-500'" class="text-[10px] font-bold uppercase tracking-wider px-2.5 mb-1.5">Manajemen</p>
           <div class="space-y-1">
-            <button 
-              (click)="setActiveTab('rekening')"
+            <a
+              routerLink="/rekening"
+              [skipLocationChange]="true"
+              routerLinkActive
+              #rlaSidebarRekening="routerLinkActive"
+              (click)="scrollToTop()"
               [ngClass]="[
-                activeTab() === 'rekening' 
+                rlaSidebarRekening.isActive
                   ? (isDarkMode() ? 'bg-blue-500/15 text-blue-400 font-semibold shadow-sm ring-1 ring-blue-500/30' : 'bg-blue-50 text-blue-600 font-semibold shadow-sm ring-1 ring-blue-200') 
                   : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-white text-slate-200' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
                 isSidebarCollapsed() ? 'justify-center px-0' : 'px-3'
@@ -80,11 +92,15 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
               </svg>
               <span *ngIf="!isSidebarCollapsed()">Data Rekening</span>
-            </button>
-            <button 
-              (click)="setActiveTab('transaksi')"
+            </a>
+            <a
+              routerLink="/transaksi"
+              [skipLocationChange]="true"
+              routerLinkActive
+              #rlaSidebarTransaksi="routerLinkActive"
+              (click)="scrollToTop()"
               [ngClass]="[
-                activeTab() === 'transaksi' 
+                rlaSidebarTransaksi.isActive
                   ? (isDarkMode() ? 'bg-blue-500/15 text-blue-400 font-semibold shadow-sm ring-1 ring-blue-500/30' : 'bg-blue-50 text-blue-600 font-semibold shadow-sm ring-1 ring-blue-200') 
                   : (isDarkMode() ? 'hover:bg-slate-800/60 hover:text-white text-slate-200' : 'hover:bg-slate-100 hover:text-slate-900 text-slate-700'),
                 isSidebarCollapsed() ? 'justify-center px-0' : 'px-3'
@@ -96,7 +112,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
               </svg>
               <span *ngIf="!isSidebarCollapsed()">Log Transaksi</span>
-            </button>
+            </a>
           </div>
         </div>
       </nav>
@@ -169,8 +185,8 @@
         <div [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-500'" class="flex items-center gap-2 text-xs font-medium">
           <span [ngClass]="isDarkMode() ? 'hover:text-slate-300' : 'hover:text-slate-700'" class="transition-colors">Dashboard</span>
           <span>/</span>
-          <span [ngClass]="isDarkMode() ? 'text-white font-semibold' : 'text-slate-900 font-semibold'" class="capitalize">
-            {{ activeTab() === 'dashboard' ? 'Dashboard' : activeTab() }}
+          <span [ngClass]="isDarkMode() ? 'text-white font-semibold' : 'text-slate-900 font-semibold'">
+            {{ routeLabels[currentRoute()] }}
           </span>
         </div>
       </div>
@@ -230,7 +246,7 @@
         <div class="flex flex-col">
           <span [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xs font-bold leading-none">{{ username() }}</span>
           <span class="text-[10px] text-blue-500 font-semibold tracking-wide uppercase mt-1">
-            {{ activeTab() === 'dashboard' ? 'Dashboard' : (activeTab() === 'rekening' ? 'Rekening' : (activeTab() === 'transaksi' ? 'Transaksi' : (activeTab() === 'analitik' ? 'Analitik' : 'Profil'))) }}
+            {{ routeLabels[currentRoute()] }}
           </span>
         </div>
       </div>
@@ -277,69 +293,89 @@
     class="fixed bottom-2.5 sm:bottom-3.5 left-2.5 sm:left-4 right-2.5 sm:right-4 max-w-lg mx-auto z-50 md:hidden border rounded-2xl flex items-center justify-around py-1.5 px-1 backdrop-blur-xl transition-all duration-300"
   >
     <!-- Nav 1: Dashboard -->
-    <button 
-      (click)="setActiveTab('dashboard')"
-      [ngClass]="activeTab() === 'dashboard' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
+    <a
+      routerLink="/dashboard"
+      [skipLocationChange]="true"
+      routerLinkActive
+      #rlaBottomDashboard="routerLinkActive"
+      (click)="scrollToTop()"
+      [ngClass]="rlaBottomDashboard.isActive ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
       class="flex flex-col items-center gap-0.5 py-1.5 px-2 flex-1 cursor-pointer transition-all duration-150 relative"
     >
       <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
       </svg>
       <span class="text-[10px]">Dashboard</span>
-      <span *ngIf="activeTab() === 'dashboard'" class="w-1.5 h-1.5 rounded-full bg-blue-500 absolute -bottom-1"></span>
-    </button>
+      <span *ngIf="rlaBottomDashboard.isActive" class="w-1.5 h-1.5 rounded-full bg-blue-500 absolute -bottom-1"></span>
+    </a>
 
     <!-- Nav 2: Rekening -->
-    <button 
-      (click)="setActiveTab('rekening')"
-      [ngClass]="activeTab() === 'rekening' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
+    <a
+      routerLink="/rekening"
+      [skipLocationChange]="true"
+      routerLinkActive
+      #rlaBottomRekening="routerLinkActive"
+      (click)="scrollToTop()"
+      [ngClass]="rlaBottomRekening.isActive ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
       class="flex flex-col items-center gap-0.5 py-1.5 px-2 flex-1 cursor-pointer transition-all duration-150 relative"
     >
       <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
       </svg>
       <span class="text-[10px]">Rekening</span>
-      <span *ngIf="activeTab() === 'rekening'" class="w-1.5 h-1.5 rounded-full bg-blue-500 absolute -bottom-1"></span>
-    </button>
+      <span *ngIf="rlaBottomRekening.isActive" class="w-1.5 h-1.5 rounded-full bg-blue-500 absolute -bottom-1"></span>
+    </a>
 
     <!-- Nav 3: Transaksi -->
-    <button 
-      (click)="setActiveTab('transaksi')"
-      [ngClass]="activeTab() === 'transaksi' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
+    <a
+      routerLink="/transaksi"
+      [skipLocationChange]="true"
+      routerLinkActive
+      #rlaBottomTransaksi="routerLinkActive"
+      (click)="scrollToTop()"
+      [ngClass]="rlaBottomTransaksi.isActive ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
       class="flex flex-col items-center gap-0.5 py-1.5 px-2 flex-1 cursor-pointer transition-all duration-150 relative"
     >
       <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
       </svg>
       <span class="text-[10px]">Transaksi</span>
-      <span *ngIf="activeTab() === 'transaksi'" class="w-1.5 h-1.5 rounded-full bg-blue-500 absolute -bottom-1"></span>
-    </button>
+      <span *ngIf="rlaBottomTransaksi.isActive" class="w-1.5 h-1.5 rounded-full bg-blue-500 absolute -bottom-1"></span>
+    </a>
 
     <!-- Nav 4: Analitik -->
-    <button 
-      (click)="setActiveTab('analitik')"
-      [ngClass]="activeTab() === 'analitik' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
+    <a
+      routerLink="/analitik"
+      [skipLocationChange]="true"
+      routerLinkActive
+      #rlaBottomAnalitik="routerLinkActive"
+      (click)="scrollToTop()"
+      [ngClass]="rlaBottomAnalitik.isActive ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
       class="flex flex-col items-center gap-0.5 py-1.5 px-2 flex-1 cursor-pointer transition-all duration-150 relative"
     >
       <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
       </svg>
       <span class="text-[10px]">Analitik</span>
-      <span *ngIf="activeTab() === 'analitik'" class="w-1.5 h-1.5 rounded-full bg-blue-500 absolute -bottom-1"></span>
-    </button>
+      <span *ngIf="rlaBottomAnalitik.isActive" class="w-1.5 h-1.5 rounded-full bg-blue-500 absolute -bottom-1"></span>
+    </a>
 
     <!-- Nav 5: Profil -->
-    <button 
-      (click)="setActiveTab('profile')"
-      [ngClass]="activeTab() === 'profile' ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
+    <a
+      routerLink="/profile"
+      [skipLocationChange]="true"
+      routerLinkActive
+      #rlaBottomProfile="routerLinkActive"
+      (click)="scrollToTop()"
+      [ngClass]="rlaBottomProfile.isActive ? 'text-blue-500 font-bold' : (isDarkMode() ? 'text-slate-200' : 'text-slate-700')"
       class="flex flex-col items-center gap-0.5 py-1.5 px-2 flex-1 cursor-pointer transition-all duration-150 relative"
     >
       <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
       </svg>
       <span class="text-[10px]">Profil</span>
-      <span *ngIf="activeTab() === 'profile'" class="w-1.5 h-1.5 rounded-full bg-blue-500 absolute -bottom-1"></span>
-    </button>
+      <span *ngIf="rlaBottomProfile.isActive" class="w-1.5 h-1.5 rounded-full bg-blue-500 absolute -bottom-1"></span>
+    </a>
   </nav>
 
   <!-- ================= POPUP MODAL: PENGATURAN & PREFERENSI FITUR (Dipicu Icon Gear di Header) ================= -->

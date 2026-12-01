@@ -1,16 +1,16 @@
 import { AfterViewInit, Component, ElementRef, ViewChild, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { AuthService } from '../core/services/auth.service';
 import { FinanceService } from '../core/services/finance.service';
-import { APP_TABS, AppTab } from '../core/models/finance.models';
+import { APP_ROUTES, AppRoute, ROUTE_LABELS } from '../core/models/finance.models';
 
 @Component({
   selector: 'app-main',
   standalone: true,
-  imports: [CommonModule, RouterOutlet],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './main.html'
 })
 export class MainComponent implements AfterViewInit {
@@ -28,7 +28,8 @@ export class MainComponent implements AfterViewInit {
   protected readonly prefCashflowAlerts = this.finance.prefCashflowAlerts;
 
   protected readonly isDarkMode = this.finance.isDarkMode;
-  protected readonly activeTab = this.finance.activeTab;
+  protected readonly currentRoute = this.finance.currentRoute;
+  protected readonly routeLabels = ROUTE_LABELS;
   protected readonly isSidebarCollapsed = signal(false);
 
   constructor() {
@@ -39,18 +40,14 @@ export class MainComponent implements AfterViewInit {
       )
       .subscribe((event) => {
         const segment = event.urlAfterRedirects.replace(/^\//, '').split('/')[0];
-        if ((APP_TABS as readonly string[]).includes(segment)) {
-          this.finance.setActiveTab(segment as AppTab);
+        if ((APP_ROUTES as readonly string[]).includes(segment)) {
+          this.finance.setCurrentRoute(segment as AppRoute);
         }
       });
   }
 
   ngAfterViewInit(): void {
-    requestAnimationFrame(() => {
-      if (this.mainContent) {
-        this.mainContent.nativeElement.scrollTop = 0;
-      }
-    });
+    requestAnimationFrame(() => this.scrollToTop());
   }
 
   protected toggleTheme(): void {
@@ -61,9 +58,7 @@ export class MainComponent implements AfterViewInit {
     this.isSidebarCollapsed.update(val => !val);
   }
 
-  protected setActiveTab(tab: AppTab): void {
-    this.finance.setActiveTab(tab);
-    void this.router.navigate(['/' + tab], { skipLocationChange: true });
+  protected scrollToTop(): void {
     if (this.mainContent) {
       this.mainContent.nativeElement.scrollTop = 0;
     }
@@ -83,7 +78,7 @@ export class MainComponent implements AfterViewInit {
 
   protected onLogout(): void {
     this.auth.logout();
-    this.finance.resetActiveTab();
+    this.finance.resetRoute();
     void this.router.navigate(['/login'], { skipLocationChange: true });
   }
 }

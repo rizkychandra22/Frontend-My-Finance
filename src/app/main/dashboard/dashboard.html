@@ -295,7 +295,7 @@
             <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-sm font-bold tracking-tight">Aktivitas Terakhir</h3>
             <p [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[11px]">5 transaksi terbaru</p>
           </div>
-          <button (click)="goToTransactions()" class="text-xs text-blue-500 hover:text-blue-600 font-bold transition-colors cursor-pointer">
+          <button routerLink="/transaksi" [skipLocationChange]="true" class="text-xs text-blue-500 hover:text-blue-600 font-bold transition-colors cursor-pointer">
             Semua &rarr;
           </button>
         </div>

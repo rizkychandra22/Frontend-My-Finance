@@ -51,7 +51,7 @@ export class LoginComponent {
 
       if ((id === 'test@example.com' || id === '081234567890') && pass === 'password') {
         this.auth.login('Rizky Chandra', 'test@example.com', '081234567890');
-        void this.router.navigate(['/' + this.finance.activeTab()], { skipLocationChange: true });
+        void this.router.navigate(['/' + this.finance.currentRoute()], { skipLocationChange: true });
       } else {
         this.errorMessage.set('Email/nomor telepon atau kata sandi tidak sesuai!');
       }

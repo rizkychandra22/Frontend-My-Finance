@@ -27,9 +27,9 @@ export interface Transaction {
   date: string;
 }
 
-export type AppTab = 'dashboard' | 'rekening' | 'transaksi' | 'analitik' | 'profile';
+export type AppRoute = 'dashboard' | 'rekening' | 'transaksi' | 'analitik' | 'profile';
 
-export const APP_TABS: readonly AppTab[] = [
+export const APP_ROUTES: readonly AppRoute[] = [
   'dashboard',
   'rekening',
   'transaksi',
@@ -37,9 +37,17 @@ export const APP_TABS: readonly AppTab[] = [
   'profile'
 ];
 
-export function normalizeAppTab(tab: string | null | undefined): AppTab {
-  if (tab && (APP_TABS as readonly string[]).includes(tab)) {
-    return tab as AppTab;
+export const ROUTE_LABELS: Record<AppRoute, string> = {
+  dashboard: 'Dashboard',
+  rekening: 'Rekening',
+  transaksi: 'Transaksi',
+  analitik: 'Analitik',
+  profile: 'Profil'
+};
+
+export function normalizeAppRoute(route: string | null | undefined): AppRoute {
+  if (route && (APP_ROUTES as readonly string[]).includes(route)) {
+    return route as AppRoute;
   }
   return 'dashboard';
 }

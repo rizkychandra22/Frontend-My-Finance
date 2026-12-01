@@ -1,12 +1,14 @@
 import { Injectable, signal } from '@angular/core';
-import { Account, AppTab, Transaction, normalizeAppTab } from '../models/finance.models';
+import { Account, AppRoute, Transaction, normalizeAppRoute } from '../models/finance.models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FinanceService {
   readonly isDarkMode = signal<boolean>(localStorage.getItem('theme') === 'dark');
-  readonly activeTab = signal<AppTab>(normalizeAppTab(localStorage.getItem('activeTab')));
+  readonly currentRoute = signal<AppRoute>(
+    normalizeAppRoute(localStorage.getItem('currentRoute') || localStorage.getItem('activeTab'))
+  );
 
   readonly prefSavingsTarget = signal<boolean>(localStorage.getItem('pref_savings_target') !== 'false');
   readonly prefActiveAccountsOnly = signal<boolean>(localStorage.getItem('pref_active_accounts') !== 'false');
@@ -124,13 +126,14 @@ export class FinanceService {
     });
   }
 
-  setActiveTab(tab: AppTab): void {
-    this.activeTab.set(tab);
-    localStorage.setItem('activeTab', tab);
+  setCurrentRoute(route: AppRoute): void {
+    this.currentRoute.set(route);
+    localStorage.setItem('currentRoute', route);
   }
 
-  resetActiveTab(): void {
-    this.activeTab.set('dashboard');
+  resetRoute(): void {
+    this.currentRoute.set('dashboard');
+    localStorage.removeItem('currentRoute');
     localStorage.removeItem('activeTab');
   }
 

@@ -1,6 +1,6 @@
 import { Component, signal, inject, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { Chart } from 'chart.js/auto';
 import { Account } from '../../core/models/finance.models';
 import { FinanceService } from '../../core/services/finance.service';
@@ -8,13 +8,12 @@ import { FinanceService } from '../../core/services/finance.service';
 @Component({
   selector: 'app-overview',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './dashboard.html'
 })
 export class OverviewComponent implements AfterViewInit, OnDestroy {
   private readonly ngZone = inject(NgZone);
   private readonly finance = inject(FinanceService);
-  private readonly router = inject(Router);
 
   protected readonly accounts = this.finance.accounts;
   protected readonly transactions = this.finance.transactions;
@@ -144,11 +143,6 @@ export class OverviewComponent implements AfterViewInit, OnDestroy {
       clearTimeout(this.progressTimerId);
     }
     this.chart?.destroy();
-  }
-
-  protected goToTransactions(): void {
-    this.finance.setActiveTab('transaksi');
-    void this.router.navigate(['/transaksi'], { skipLocationChange: true });
   }
 
   private initChart(showFinalBarsImmediately: boolean): void {

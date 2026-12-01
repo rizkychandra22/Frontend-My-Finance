@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard, restoreTabGuard } from './core/guards/auth.guard';
+import { authGuard, guestGuard, restoreRouteGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -15,7 +15,7 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        canActivate: [restoreTabGuard],
+        canActivate: [restoreRouteGuard],
         loadComponent: () => import('./main/dashboard/dashboard').then(m => m.OverviewComponent)
       },
       {
@@ -42,7 +42,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    canActivate: [authGuard, restoreTabGuard],
+    canActivate: [authGuard, restoreRouteGuard],
     loadComponent: () => import('./main/dashboard/dashboard').then(m => m.OverviewComponent)
   }
 ];
