@@ -26,53 +26,65 @@
     
     <!-- Metric 1: Savings Ratio -->
     <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20 hover:border-slate-700' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40 hover:border-slate-300'"
-         class="border rounded-2xl p-3.5 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 group relative overflow-hidden">
-      <div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full blur-2xl pointer-events-none opacity-30 group-hover:opacity-60 transition-opacity bg-blue-600"></div>
-      <div class="flex items-center justify-between mb-1.5 sm:mb-2">
-        <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">Rasio Tabungan</span>
+         class="border rounded-2xl p-3.5 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 group relative overflow-hidden flex flex-col justify-between">
+      <div class="absolute -top-6 -right-6 w-20 h-20 rounded-full blur-2xl pointer-events-none opacity-30 group-hover:opacity-60 transition-opacity bg-blue-600"></div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">Rasio Tabungan</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+          <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight">43.5%</h3>
+          <span class="text-[10px] sm:text-xs font-bold text-emerald-500">&uarr; +5.2% MoM</span>
+        </div>
+      </div>
+      <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-2">
+        <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium line-clamp-1 sm:line-clamp-none">
+          Saving ratio.
+        </p>
         <span class="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0"></span>
       </div>
-      <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-        <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight">43.5%</h3>
-        <span class="text-[10px] sm:text-xs font-bold text-emerald-500">&uarr; +5.2% MoM</span>
-      </div>
-      <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 font-medium line-clamp-1 sm:line-clamp-none">
-        Saving ratio.
-      </p>
     </div>
 
     <!-- Metric 2: Monthly Burn Rate -->
     <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20 hover:border-slate-700' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40 hover:border-slate-300'"
-         class="border rounded-2xl p-3.5 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 group relative overflow-hidden">
-      <div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full blur-2xl pointer-events-none opacity-30 group-hover:opacity-60 transition-opacity bg-rose-600"></div>
-      <div class="flex items-center justify-between mb-1.5 sm:mb-2">
-        <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">Burn Rate Harian</span>
+         class="border rounded-2xl p-3.5 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 group relative overflow-hidden flex flex-col justify-between">
+      <div class="absolute -top-6 -right-6 w-20 h-20 rounded-full blur-2xl pointer-events-none opacity-30 group-hover:opacity-60 transition-opacity bg-rose-600"></div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">Burn Rate Harian</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+          <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight whitespace-nowrap">Rp 116.600</h3>
+          <span class="text-[10px] sm:text-xs text-slate-400 font-medium">/ hari</span>
+        </div>
+      </div>
+      <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-2">
+        <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium line-clamp-1 sm:line-clamp-none">
+          Belanja harian stabil.
+        </p>
         <span class="w-2 h-2 rounded-full bg-rose-500 flex-shrink-0"></span>
       </div>
-      <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-        <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight whitespace-nowrap">Rp 116.600</h3>
-        <span class="text-[10px] sm:text-xs text-slate-400 font-medium">/ hari</span>
-      </div>
-      <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 font-medium line-clamp-1 sm:line-clamp-none">
-        Belanja harian stabil.
-      </p>
     </div>
 
     <!-- Metric 3: Runway Cadangan (Spans 2 cols on mobile) -->
     <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20 hover:border-slate-700' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40 hover:border-slate-300'"
-         class="col-span-2 sm:col-span-1 border rounded-2xl p-3.5 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 group relative overflow-hidden">
-      <div class="absolute -bottom-6 -right-6 w-20 h-20 rounded-full blur-2xl pointer-events-none opacity-30 group-hover:opacity-60 transition-opacity bg-emerald-600"></div>
-      <div class="flex items-center justify-between mb-1.5 sm:mb-2">
-        <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">Dana Darurat (Runway)</span>
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+         class="col-span-2 sm:col-span-1 border rounded-2xl p-3.5 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 group relative overflow-hidden flex flex-col justify-between">
+      <div class="absolute -top-6 -right-6 w-20 h-20 rounded-full blur-2xl pointer-events-none opacity-30 group-hover:opacity-60 transition-opacity bg-emerald-600"></div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+          <span class="text-[11px] sm:text-xs font-semibold text-slate-500 dark:text-slate-400">Dana Darurat (Runway)</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight">5.3 Bulan</h3>
+          <span class="text-xs font-bold text-blue-500">Aman</span>
+        </div>
       </div>
-      <div class="flex items-baseline gap-2">
-        <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-extrabold tracking-tight">5.3 Bulan</h3>
-        <span class="text-xs font-bold text-blue-500">Aman</span>
+      <div class="mt-1.5 sm:mt-2 flex items-center justify-between gap-2">
+        <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium">
+          Ketahanan finansial jika tidak ada pendapatan baru.
+        </p>
+        <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
       </div>
-      <p class="text-[10px] sm:text-[11px] text-slate-400 mt-1.5 sm:mt-2 font-medium">
-        Ketahanan finansial jika tidak ada pendapatan baru.
-      </p>
     </div>
 
   </div>
