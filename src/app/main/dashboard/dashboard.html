@@ -159,7 +159,7 @@
           ></div>
         </div>
         <div class="text-[11px] mt-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-1 font-medium">
-          <span [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'">Tersimpan di Rekening Tabungan (Seabank)</span>
+          <span [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-500'">Tersimpan di Rekening Tabungan (Seabank)</span>
           <span [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-500'" class="whitespace-nowrap font-semibold">Sisa: {{ (savingsTarget() - totalSavings) | currency:'IDR':'Rp ':'1.0-0' }}</span>
         </div>
       </div>
