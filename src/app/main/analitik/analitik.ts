@@ -50,13 +50,22 @@ export class AnalitikComponent implements AfterViewInit {
                 '#10b981'  // Emerald
               ],
               borderWidth: isDark ? 2 : 2,
-              borderColor: isDark ? '#0f172a' : '#ffffff'
+              borderColor: isDark ? '#0f172a' : '#ffffff',
+              hoverOffset: 0
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             cutout: '72%',
+            animation: false,
+            transitions: {
+              active: {
+                animation: {
+                  duration: 0
+                }
+              }
+            },
             plugins: {
               legend: {
                 position: 'bottom',
