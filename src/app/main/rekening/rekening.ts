@@ -57,12 +57,19 @@ export class RekeningComponent {
 
   protected getAccountBadgeClass(index: number): string {
     const variant = index % 3;
+    const isDark = this.isDarkMode();
     if (variant === 0) {
-      return 'bg-cyan-500/10 text-cyan-500 dark:text-cyan-400 border-cyan-500/20';
+      return isDark
+        ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20'
+        : 'bg-cyan-500/10 text-cyan-500 border-cyan-500/20';
     }
     if (variant === 1) {
-      return 'bg-blue-500/10 text-blue-500 dark:text-blue-400 border-blue-500/20';
+      return isDark
+        ? 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+        : 'bg-blue-500/10 text-blue-500 border-blue-500/20';
     }
-    return 'bg-purple-500/10 text-purple-500 dark:text-purple-400 border-purple-500/20';
+    return isDark
+      ? 'bg-purple-500/10 text-purple-400 border-purple-500/20'
+      : 'bg-purple-500/10 text-purple-500 border-purple-500/20';
   }
 }

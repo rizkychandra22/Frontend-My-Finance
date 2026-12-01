@@ -16,7 +16,7 @@
         </div>
         <div *ngIf="!isSidebarCollapsed()" class="transition-all duration-300 min-w-0">
           <h1 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-sm font-bold tracking-tight leading-none">My-Finance</h1>
-          <p class="text-[10px] text-slate-400 font-semibold tracking-wider uppercase mt-1">Smart Wealth Engine</p>
+          <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-500'" class="text-[10px] font-semibold tracking-wider uppercase mt-1">Smart Wealth Engine</p>
         </div>
       </div>
 
@@ -24,7 +24,7 @@
       <nav class="space-y-4">
         <!-- Group 1: Ikhtisar -->
         <div class="space-y-1">
-          <p *ngIf="!isSidebarCollapsed()" class="text-[10px] font-bold uppercase tracking-wider text-slate-400/80 px-2.5 mb-1.5">Ikhtisar</p>
+          <p *ngIf="!isSidebarCollapsed()" [ngClass]="isDarkMode() ? 'text-slate-400/80' : 'text-slate-500'" class="text-[10px] font-bold uppercase tracking-wider px-2.5 mb-1.5">Ikhtisar</p>
           <div class="space-y-1">
             <button 
               (click)="setActiveTab('dashboard')"
@@ -63,7 +63,7 @@
 
         <!-- Group 2: Manajemen Dashboard -->
         <div class="space-y-1">
-          <p *ngIf="!isSidebarCollapsed()" class="text-[10px] font-bold uppercase tracking-wider text-slate-400/80 px-2.5 mb-1.5">Manajemen</p>
+          <p *ngIf="!isSidebarCollapsed()" [ngClass]="isDarkMode() ? 'text-slate-400/80' : 'text-slate-500'" class="text-[10px] font-bold uppercase tracking-wider px-2.5 mb-1.5">Manajemen</p>
           <div class="space-y-1">
             <button 
               (click)="setActiveTab('rekening')"
@@ -113,7 +113,7 @@
         </div>
         <div *ngIf="!isSidebarCollapsed()" class="flex flex-col min-w-0 transition-all duration-300">
           <span [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="text-xs font-bold truncate">{{ username() }}</span>
-          <span class="text-[10px] text-slate-400 truncate">Akun Pribadi</span>
+          <span [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-500'" class="text-[10px] truncate">Akun Pribadi</span>
         </div>
       </div>
       <div *ngIf="!isSidebarCollapsed()" class="flex items-center gap-1 flex-shrink-0">
@@ -166,8 +166,8 @@
           </svg>
         </button>
 
-        <div class="flex items-center gap-2 text-xs font-medium text-slate-400">
-          <span class="hover:text-slate-600 dark:hover:text-slate-300 transition-colors">Dashboard</span>
+        <div [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-500'" class="flex items-center gap-2 text-xs font-medium">
+          <span [ngClass]="isDarkMode() ? 'hover:text-slate-300' : 'hover:text-slate-700'" class="transition-colors">Dashboard</span>
           <span>/</span>
           <span [ngClass]="isDarkMode() ? 'text-white font-semibold' : 'text-slate-900 font-semibold'" class="capitalize">
             {{ activeTab() === 'dashboard' ? 'Dashboard' : activeTab() }}
@@ -360,7 +360,7 @@
           </div>
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider">Pengaturan & Preferensi</h3>
-            <p class="text-[10px] text-slate-400">Konfigurasi fitur & target finansial</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-[10px]">Konfigurasi fitur & target finansial</p>
           </div>
         </div>
         <button 
@@ -385,7 +385,7 @@
         >
           <div class="pr-2">
             <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="font-bold text-xs">Target Menabung (Vault)</p>
-            <p class="text-[10px] text-slate-400 mt-0.5">Aktifkan pelacakan alokasi tabungan di Dashboard</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-[10px] mt-0.5">Aktifkan pelacakan alokasi tabungan di Dashboard</p>
           </div>
           <div 
             class="w-10 h-5 rounded-full p-0.5 transition-colors flex items-center flex-shrink-0"
@@ -403,7 +403,7 @@
         >
           <div class="pr-2">
             <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="font-bold text-xs">Filter Rekening Aktif</p>
-            <p class="text-[10px] text-slate-400 mt-0.5">Tampilkan hanya rekening yang aktif bertransaksi</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-[10px] mt-0.5">Tampilkan hanya rekening yang aktif bertransaksi</p>
           </div>
           <div 
             class="w-10 h-5 rounded-full p-0.5 transition-colors flex items-center flex-shrink-0"
@@ -421,7 +421,7 @@
         >
           <div class="pr-2">
             <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-800'" class="font-bold text-xs">Notifikasi Arus Kas</p>
-            <p class="text-[10px] text-slate-400 mt-0.5">Peringatan jika pengeluaran harian melonjak</p>
+            <p [ngClass]="isDarkMode() ? 'text-slate-400' : 'text-slate-600'" class="text-[10px] mt-0.5">Peringatan jika pengeluaran harian melonjak</p>
           </div>
           <div 
             class="w-10 h-5 rounded-full p-0.5 transition-colors flex items-center flex-shrink-0"
