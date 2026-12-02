@@ -60,8 +60,6 @@ Mencatat seluruh arus uang keluar yang **memotong langsung saldo total pada Reke
    * **`OPERATIONAL`**: Biaya operasional teknis & bisnis (tagihan sewa cloud server utama, domain klien, perlengkapan server/jaringan).
    * **`SHOPPING`**: Belanja barang personal (pakaian, gadget, kebutuhan sekunder di marketplace online/offline).
    * **`ENTERTAINMENT`**: Hiburan santai (nongkrong, jajan kopi, rokok, rekreasi, hobi/alat musik).
-   * **`HEALTH_CARE`**: Biaya kesehatan (obat-obatan, vitamin, periksa dokter).
-   * **`SOCIAL_GIVING`**: Pengeluaran sosial (sedekah, infaq, zakat, amplop kondangan, hadiah).
    * **`MAINTENANCE`**: Servis & perawatan aset fisik (servis motor, ganti oli, servis laptop/HP).
 
 ### C. Transaksi Mutasi Antar Rekening (`MUTASI`)

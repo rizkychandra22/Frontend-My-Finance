@@ -1,4 +1,4 @@
-import { Component, inject, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
+import { Component, inject, signal, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
 import { FinanceService } from '../../core/services/finance.service';
@@ -15,14 +15,17 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
 
   protected readonly isDarkMode = this.finance.isDarkMode;
   protected readonly monthOptions = this.buildRecentMonthOptions();
+  protected readonly isIncomeCategoryMode = signal(false);
 
   @ViewChild('distributionChart') private distCanvas!: ElementRef<HTMLCanvasElement>;
   @ViewChild('categoryChart') private catCanvas!: ElementRef<HTMLCanvasElement>;
 
   private readonly distLabels = ['Rekening Bank', 'Dompet E-Wallet'];
   private readonly distValues = [25200000, 650000];
-  private readonly expenseLabels = ['Kebutuhan Harian', 'Langganan & AI', 'Belanja', 'Hiburan/Nongkrong', 'Kesehatan'];
-  private readonly expenseValues = [1500000, 300000, 850000, 600000, 250000];
+  private readonly expenseLabels = ['Daily Expense', 'Subscription', 'Operational', 'Shopping', 'Entertainment', 'Maintenance'];
+  private readonly expenseValues = [1500000, 300000, 500000, 850000, 600000, 250000];
+  private readonly incomeLabels = ['Personal', 'Freelance', 'Business', 'Resale', 'Reward'];
+  private readonly incomeValues = [4500000, 1500000, 850000, 400000, 250000];
 
   private distChart?: Chart<'doughnut'>;
   private catChart?: Chart<'bar'>;
@@ -60,16 +63,52 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
           this.distChart.update();
         }
         if (this.catChart) {
+          const activeCategoryValues = this.isIncomeCategoryMode() ? this.incomeValues : this.expenseValues;
           this.catChart.options.animation = {
             duration: 950,
             easing: 'easeOutCubic'
           };
-          this.catChart.data.datasets[0].data = [...this.expenseValues];
+          this.catChart.data.datasets[0].data = [...activeCategoryValues];
           this.catChart.update();
         }
         this.hasAnimatedCharts = true;
       }, 180);
     });
+  }
+
+  protected toggleCategoryChartMode(): void {
+    const nextIsIncome = !this.isIncomeCategoryMode();
+    this.isIncomeCategoryMode.set(nextIsIncome);
+
+    if (!this.catChart) return;
+    const isDark = this.isDarkMode();
+    const activeLabels = nextIsIncome ? this.incomeLabels : this.expenseLabels;
+    const activeValues = nextIsIncome ? this.incomeValues : this.expenseValues;
+
+    this.ngZone.runOutsideAngular(() => {
+      if (!this.catChart) return;
+      this.catChart.data.labels = [...activeLabels];
+      this.catChart.data.datasets[0].label = nextIsIncome ? 'Pemasukan (Rp)' : 'Pengeluaran (Rp)';
+      this.catChart.data.datasets[0].data = [...activeValues];
+      this.catChart.data.datasets[0].backgroundColor = this.getCategoryBarColor(nextIsIncome, isDark);
+
+      const xScale = this.catChart.options.scales?.['x'];
+      if (xScale) {
+        xScale.suggestedMax = Math.max(...activeValues);
+      }
+      this.catChart.options.animation = {
+        duration: 450,
+        easing: 'easeOutCubic'
+      };
+      this.catChart.update();
+    });
+  }
+
+  private getCategoryBarColor(isIncome: boolean, isDark: boolean): string {
+    if (isIncome) {
+      return isDark ? 'rgba(16, 185, 129, 0.85)' : 'rgba(5, 150, 105, 0.85)';
+    }
+    return isDark ? 'rgba(99, 102, 241, 0.85)' : 'rgba(79, 70, 229, 0.85)';
   }
 
   ngOnDestroy(): void {
@@ -176,23 +215,26 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
       }
     }
 
-    // 2. Category Expense Breakdown - smooth left-to-right filling animation
+    // 2. Category Breakdown (Expense / Income) - smooth left-to-right filling animation
     if (this.catCanvas) {
       const ctx = this.catCanvas.nativeElement.getContext('2d');
       if (ctx) {
         if (this.catChart) this.catChart.destroy();
-        const initialExpenseData = showFinalChartsImmediately
-          ? [...this.expenseValues]
-          : this.expenseValues.map(() => 0);
+        const isIncome = this.isIncomeCategoryMode();
+        const activeLabels = isIncome ? this.incomeLabels : this.expenseLabels;
+        const activeValues = isIncome ? this.incomeValues : this.expenseValues;
+        const initialCategoryData = showFinalChartsImmediately
+          ? [...activeValues]
+          : activeValues.map(() => 0);
 
         this.catChart = new Chart(ctx, {
           type: 'bar',
           data: {
-            labels: this.expenseLabels,
+            labels: [...activeLabels],
             datasets: [{
-              label: 'Pengeluaran (Rp)',
-              data: initialExpenseData,
-              backgroundColor: isDark ? 'rgba(99, 102, 241, 0.85)' : 'rgba(79, 70, 229, 0.85)',
+              label: isIncome ? 'Pemasukan (Rp)' : 'Pengeluaran (Rp)',
+              data: initialCategoryData,
+              backgroundColor: this.getCategoryBarColor(isIncome, isDark),
               borderRadius: 8,
               barPercentage: 0.65
             }]
@@ -212,12 +254,18 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
             },
             scales: {
               x: {
-                suggestedMax: Math.max(...this.expenseValues),
+                suggestedMax: Math.max(...activeValues),
                 grid: { color: isDark ? 'rgba(51, 65, 85, 0.3)' : 'rgba(226, 232, 240, 0.8)' },
                 ticks: {
                   color: labelColor,
                   font: { family: 'Plus Jakarta Sans', size: 10 },
-                  callback: (val) => `${(Number(val) / 1000).toFixed(0)} rb`
+                  callback: (val) => {
+                    const num = Number(val);
+                    if (num >= 1000000) {
+                      return `${Number((num / 1000000).toFixed(1))} jt`;
+                    }
+                    return `${(num / 1000).toFixed(0)} rb`;
+                  }
                 }
               },
               y: {
