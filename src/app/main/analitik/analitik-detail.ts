@@ -15,7 +15,6 @@ import {
   EXPENSE_CATEGORIES,
   INCOME_CATEGORIES,
   buildDoughnutChartOptions,
-  buildHorizontalBarOptions,
   buildRecentMonthOptions,
   getCashflowBarColor
 } from './analitik-chart.helpers';
@@ -57,11 +56,7 @@ export class AnalitikDetailComponent implements AfterViewInit, OnDestroy {
   );
   protected readonly cardSlides = signal<Record<string, AccountChartSlide>>({});
 
-  protected readonly slideTabs: readonly { id: AccountChartSlide; label: string }[] = [
-    { id: 'summary', label: 'Ringkasan' },
-    { id: 'income', label: 'Pemasukan' },
-    { id: 'expense', label: 'Pengeluaran' }
-  ];
+  private readonly slideOrder: readonly AccountChartSlide[] = ['summary', 'income', 'expense'];
 
   // Mock breakdown kategori per rekening (total sinkron: Income 6.2jt, Expense 3.5jt)
   private readonly monthlyAccountCategorySummary: Record<string, PresetAccountCategoryFlow> = {
@@ -135,7 +130,7 @@ export class AnalitikDetailComponent implements AfterViewInit, OnDestroy {
 
   @ViewChildren('accountChart') private accountCanvases!: QueryList<ElementRef<HTMLCanvasElement>>;
 
-  private accountCharts = new Map<string, Chart<'doughnut'> | Chart<'bar'>>();
+  private accountCharts = new Map<string, Chart<'doughnut'>>();
   private pointerStartX = new Map<string, number>();
   private isViewReady = false;
   private hasAnimatedCharts = false;
@@ -202,9 +197,9 @@ export class AnalitikDetailComponent implements AfterViewInit, OnDestroy {
 
   protected stepSlide(accountId: string, delta: -1 | 1): void {
     const current = this.getCardSlide(accountId);
-    const idx = this.slideTabs.findIndex(tab => tab.id === current);
-    const nextIdx = (idx + delta + this.slideTabs.length) % this.slideTabs.length;
-    this.setCardSlide(accountId, this.slideTabs[nextIdx].id);
+    const idx = this.slideOrder.indexOf(current);
+    const nextIdx = (idx + delta + this.slideOrder.length) % this.slideOrder.length;
+    this.setCardSlide(accountId, this.slideOrder[nextIdx]);
   }
 
   protected onPointerDown(accountId: string, event: PointerEvent): void {
@@ -267,22 +262,14 @@ export class AnalitikDetailComponent implements AfterViewInit, OnDestroy {
           const slide = this.getCardSlide(item.account.id);
           const targetData = this.getTargetDataForSlide(item, slide);
 
-          if (slide === 'summary') {
-            const doughnut = chart as Chart<'doughnut'>;
-            doughnut.options.animation = {
-              animateRotate: true,
-              animateScale: false,
-              duration: 750,
-              easing: 'easeInOutCubic'
-            };
-            doughnut.data.datasets[0].data = targetData;
-            doughnut.update();
-          } else {
-            const bar = chart as Chart<'bar'>;
-            bar.options.animation = { duration: 600, easing: 'easeOutCubic' };
-            bar.data.datasets[0].data = targetData;
-            bar.update();
-          }
+          chart.options.animation = {
+            animateRotate: true,
+            animateScale: false,
+            duration: 750,
+            easing: 'easeInOutCubic'
+          };
+          chart.data.datasets[0].data = targetData;
+          chart.update();
         });
         this.hasAnimatedCharts = true;
       }, 180);
@@ -322,49 +309,33 @@ export class AnalitikDetailComponent implements AfterViewInit, OnDestroy {
     const targetData = this.getTargetDataForSlide(item, slide);
     const data = showFinalImmediately ? targetData : targetData.map(() => 0);
 
+    let labels: string[];
+    let colors: string[];
+
     if (slide === 'summary') {
-      const options = buildDoughnutChartOptions(isDark, labelColor, dpr);
-      const chart = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels: ['Pemasukan', 'Pengeluaran'],
-          datasets: [{
-            data,
-            backgroundColor: [
-              getCashflowBarColor('income', isDark),
-              getCashflowBarColor('expense', isDark)
-            ],
-            borderWidth: 2,
-            borderColor: isDark ? '#0f172a' : '#ffffff',
-            hoverOffset: 0
-          }]
-        },
-        options: animateTransition
-          ? { ...options, animation: { animateRotate: true, animateScale: false, duration: 450, easing: 'easeInOutCubic' as const } }
-          : options
-      });
-      this.accountCharts.set(item.account.id, chart);
-      return;
+      labels = ['Pemasukan', 'Pengeluaran'];
+      colors = [getCashflowBarColor('income', isDark), getCashflowBarColor('expense', isDark)];
+    } else {
+      const categories = slide === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+      labels = categories.map(c => c.label);
+      colors = categories.map(c => c.color);
     }
 
-    const isIncome = slide === 'income';
-    const labels = (isIncome ? INCOME_CATEGORIES : EXPENSE_CATEGORIES).map(c => c.label);
-    const options = buildHorizontalBarOptions(isDark, labelColor, dpr, targetData);
-
+    const options = buildDoughnutChartOptions(isDark, labelColor, dpr, slide !== 'summary');
     const chart = new Chart(ctx, {
-      type: 'bar',
+      type: 'doughnut',
       data: {
         labels,
         datasets: [{
-          label: isIncome ? 'Pemasukan (Rp)' : 'Pengeluaran (Rp)',
           data,
-          backgroundColor: getCashflowBarColor(isIncome ? 'income' : 'expense', isDark),
-          borderRadius: 6,
-          barPercentage: 0.65
+          backgroundColor: colors,
+          borderWidth: 2,
+          borderColor: isDark ? '#0f172a' : '#ffffff',
+          hoverOffset: 0
         }]
       },
       options: animateTransition
-        ? { ...options, animation: { duration: 450, easing: 'easeOutCubic' as const } }
+        ? { ...options, animation: { animateRotate: true, animateScale: false, duration: 450, easing: 'easeInOutCubic' as const } }
         : options
     });
     this.accountCharts.set(item.account.id, chart);

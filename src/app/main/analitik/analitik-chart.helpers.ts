@@ -1,23 +1,24 @@
 export interface CategoryDefinition {
   key: string;
   label: string;
+  color: string;
 }
 
 export const INCOME_CATEGORIES: readonly CategoryDefinition[] = [
-  { key: 'PERSONAL', label: 'Personal' },
-  { key: 'FREELANCE', label: 'Freelance' },
-  { key: 'BUSINESS', label: 'Business' },
-  { key: 'RESALE', label: 'Resale' },
-  { key: 'REWARD', label: 'Reward' }
+  { key: 'PERSONAL', label: 'Personal', color: '#10b981' },
+  { key: 'FREELANCE', label: 'Freelance', color: '#3b82f6' },
+  { key: 'BUSINESS', label: 'Business', color: '#06b6d4' },
+  { key: 'RESALE', label: 'Resale', color: '#f59e0b' },
+  { key: 'REWARD', label: 'Reward', color: '#8b5cf6' }
 ];
 
 export const EXPENSE_CATEGORIES: readonly CategoryDefinition[] = [
-  { key: 'DAILY_EXPENSE', label: 'Daily Expense' },
-  { key: 'SUBSCRIPTION', label: 'Subscription' },
-  { key: 'OPERATIONAL', label: 'Operational' },
-  { key: 'SHOPPING', label: 'Shopping' },
-  { key: 'ENTERTAINMENT', label: 'Entertainment' },
-  { key: 'MAINTENANCE', label: 'Maintenance' }
+  { key: 'DAILY_EXPENSE', label: 'Daily Expense', color: '#f43f5e' },
+  { key: 'SUBSCRIPTION', label: 'Subscription', color: '#8b5cf6' },
+  { key: 'OPERATIONAL', label: 'Operational', color: '#3b82f6' },
+  { key: 'SHOPPING', label: 'Shopping', color: '#f59e0b' },
+  { key: 'ENTERTAINMENT', label: 'Entertainment', color: '#ec4899' },
+  { key: 'MAINTENANCE', label: 'Maintenance', color: '#14b8a6' }
 ];
 
 /** Build the 4 most recent month options for the Analitik filter dropdown. */
@@ -63,7 +64,12 @@ export function buildChartTooltipOptions(isDark: boolean) {
 }
 
 /** Shared Chart.js doughnut options across asset distribution and account detail cards. */
-export function buildDoughnutChartOptions(isDark: boolean, labelColor: string, dpr: number) {
+export function buildDoughnutChartOptions(
+  isDark: boolean,
+  labelColor: string,
+  dpr: number,
+  compactLegend = false
+) {
   return {
     responsive: true,
     maintainAspectRatio: false,
@@ -85,9 +91,14 @@ export function buildDoughnutChartOptions(isDark: boolean, labelColor: string, d
         position: 'bottom' as const,
         labels: {
           color: labelColor,
-          font: { family: 'Plus Jakarta Sans', size: 11, weight: 'bold' as const },
+          font: {
+            family: 'Plus Jakarta Sans',
+            size: compactLegend ? 10 : 11,
+            weight: 'bold' as const
+          },
+          boxWidth: compactLegend ? 8 : 10,
           usePointStyle: true,
-          padding: 16
+          padding: compactLegend ? 10 : 16
         }
       },
       tooltip: buildChartTooltipOptions(isDark)
