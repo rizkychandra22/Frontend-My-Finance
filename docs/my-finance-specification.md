@@ -36,18 +36,17 @@ Determinan arah arus kas pada sistem backend:
 ## 3. Skema Kategori Transaksi (Pemasukan vs Pengeluaran)
 
 ### A. Transaksi Pemasukan (`INCOME`)
-Menggunakan 2 atribut klasifikasi untuk pencatatan yang presisi:
+Mencatat seluruh arus uang masuk yang **menambah langsung saldo pada Rekening Tujuan** (Bank atau E-Wallet) yang dipilih, diklasifikasikan menggunakan **1 kategori tunggal** agar pencatatan tetap cepat dan konsisten dengan `EXPENSE`:
 
-1. **Kategori Sumber (`KategoriSumberIncome`)**:
-   * **`WORK_SALARY`**: Pemasukan dari hasil kerja, layanan, proyek, atau gaji rutin.
-   * **`PASSIVE_INCOME`**: Hasil pendapatan pasif/investasi.
-   * **`REWARDS`**: Bonus kinerja, THR, insentif, cashback e-wallet & promo.
-   * **`ASSET_SALE`**: Hasil penjualan barang bekas/pribadi.
+1. **Rekening Tujuan (`destAccount`) [WAJIB]**:
+   * Rekening bank atau dompet digital penerima dana yang saldonya langsung bertambah secara atomik (misal: *BCA, Mandiri, Seabank, Gopay*).
 
-2. **Kategori Jenis (`KategoriJenisIncome`)**:
-   * **`PERSONAL`**: Pemasukan murni urusan pribadi (gaji utama kampus, bonus pribadi).
-   * **`FREELANCE`**: Pemasukan dari pekerjaan sampingan (proyek web dev, jasa pasang wifi).
-   * **`BUSINESS`**: Pemasukan dari unit bisnis/usaha mandiri (langganan cloud deployment klien, sewa server pribadi, dll.).
+2. **Kategori Pemasukan (`KategoriIncome`)**:
+   * **`PERSONAL`**: Pemasukan rutin pribadi dari pekerjaan utama (gaji pokok, tunjangan kerja rutin seperti makan/transport, dan penghasilan pribadi tetap).
+   * **`FREELANCE`**: Pemasukan dari pekerjaan sampingan atau proyek lepas (proyek web dev, jasa instalasi jaringan/wifi).
+   * **`BUSINESS`**: Pemasukan dari unit bisnis atau usaha mandiri (langganan cloud deployment klien, sewa server pribadi, penjualan produk/jasa usaha).
+   * **`RESALE`**: Hasil penjualan kembali (*resale*) atau penjualan barang pribadi/bekas.
+   * **`REWARD`**: Pemasukan bonus/insidentil di luar gaji rutin (THR, insentif kinerja, hadiah, serta *cashback* atau promo e-wallet).
 
 ### B. Transaksi Pengeluaran (`EXPENSE`)
 Mencatat seluruh arus uang keluar yang **memotong langsung saldo total pada Rekening Asal** (Bank atau E-Wallet) yang dipilih, diklasifikasikan ke dalam pos alokasi pengeluaran spesifik:
@@ -193,8 +192,7 @@ Menyimpan riwayat mutasi pergerakan uang.
   "_id": ObjectId("65f1a2b3c4d5e6f7a8b9c002"),
   "userId": "65f1a2b3c4d5e6f7a8b9c000",
   "tipeTransaksi": "INCOME",
-  "kategoriSumberIncome": "WORK_SALARY",
-  "kategoriJenisIncome": "FREELANCE",
+  "kategori": "FREELANCE",
   "tipeRekeningTujuan": "BANK",
   "rekeningTujuanId": ObjectId("65f1a2b3c4d5e6f7a8b9c001"),
   "nominal": 1500000.0,
@@ -229,7 +227,7 @@ Menyimpan master target menabung (bisa lebih dari 1 target, dengan hanya 1 targe
      * Pada `EXPENSE`: Memilih Rekening Asal yang saldonya dipotong (`tipeRekeningAsal` & `rekeningAsalId`).
      * Pada `MUTASI`: Memilih pasangan Rekening Asal (sumber) dan Rekening Tujuan (penerima).
    * **Klasifikasi & Nominal:**
-     * Pada `INCOME`: Menentukan Kategori Sumber, Kategori Jenis (`PERSONAL`, `FREELANCE`, `BUSINESS`), Nominal, dan Deskripsi.
+     * Pada `INCOME`: Menentukan Kategori Pemasukan (`KategoriIncome`: `PERSONAL`, `FREELANCE`, `BUSINESS`, `RESALE`, `REWARD`), Nominal, dan Deskripsi.
      * Pada `EXPENSE`: Menentukan Kategori Pengeluaran (`KategoriExpense`), Nominal, dan Deskripsi.
 
 2. **HTTP POST Request ke Java EE 6 REST API:**
@@ -239,4 +237,4 @@ Menyimpan master target menabung (bisa lebih dari 1 target, dengan hanya 1 targe
 
 3. **Dashboard Analytics Update:**
    * Tabel histori mutasi pada rekening spesifik langsung ter-update secara *real-time*.
-   * Laporan Grafik Cashflow Global dapat difilter berdasarkan Tipe Rekening (`BANK` vs `E_WALLET`) maupun Kategori Jenis (`PERSONAL`, `FREELANCE`, `BUSINESS`).
+   * Laporan Grafik Cashflow Global dapat difilter berdasarkan Tipe Rekening (`BANK` vs `E_WALLET`) maupun Kategori Pemasukan (`PERSONAL`, `FREELANCE`, `BUSINESS`, `RESALE`, `REWARD`).
