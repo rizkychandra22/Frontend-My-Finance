@@ -1,3 +1,25 @@
+export interface CategoryDefinition {
+  key: string;
+  label: string;
+}
+
+export const INCOME_CATEGORIES: readonly CategoryDefinition[] = [
+  { key: 'PERSONAL', label: 'Personal' },
+  { key: 'FREELANCE', label: 'Freelance' },
+  { key: 'BUSINESS', label: 'Business' },
+  { key: 'RESALE', label: 'Resale' },
+  { key: 'REWARD', label: 'Reward' }
+];
+
+export const EXPENSE_CATEGORIES: readonly CategoryDefinition[] = [
+  { key: 'DAILY_EXPENSE', label: 'Daily Expense' },
+  { key: 'SUBSCRIPTION', label: 'Subscription' },
+  { key: 'OPERATIONAL', label: 'Operational' },
+  { key: 'SHOPPING', label: 'Shopping' },
+  { key: 'ENTERTAINMENT', label: 'Entertainment' },
+  { key: 'MAINTENANCE', label: 'Maintenance' }
+];
+
 /** Build the 4 most recent month options for the Analitik filter dropdown. */
 export function buildRecentMonthOptions(): { value: string; label: string }[] {
   const monthNames = [
@@ -14,6 +36,14 @@ export function buildRecentMonthOptions(): { value: string; label: string }[] {
     options.push({ value, label: `${monthNames[monthIndex]} ${year}` });
   }
   return options;
+}
+
+/** Shared Chart.js bar color matching Dashboard income/expense palette. */
+export function getCashflowBarColor(flow: 'income' | 'expense', isDark: boolean): string {
+  if (flow === 'income') {
+    return isDark ? 'rgba(16, 185, 129, 0.85)' : 'rgba(5, 150, 105, 0.9)';
+  }
+  return isDark ? 'rgba(244, 63, 94, 0.85)' : 'rgba(225, 29, 72, 0.9)';
 }
 
 /** Shared Chart.js tooltip theme options for light/dark mode. */
@@ -61,6 +91,48 @@ export function buildDoughnutChartOptions(isDark: boolean, labelColor: string, d
         }
       },
       tooltip: buildChartTooltipOptions(isDark)
+    }
+  };
+}
+
+/** Shared horizontal bar options for Income/Expense category breakdown charts. */
+export function buildHorizontalBarOptions(isDark: boolean, labelColor: string, dpr: number, values: number[]) {
+  return {
+    indexAxis: 'y' as const,
+    responsive: true,
+    maintainAspectRatio: false,
+    devicePixelRatio: dpr,
+    animation: false as const,
+    animations: {
+      colors: false as const
+    },
+    plugins: {
+      legend: { display: false },
+      tooltip: buildChartTooltipOptions(isDark)
+    },
+    scales: {
+      x: {
+        suggestedMax: Math.max(...values, 100000),
+        grid: { color: isDark ? 'rgba(51, 65, 85, 0.3)' : 'rgba(226, 232, 240, 0.8)' },
+        ticks: {
+          color: labelColor,
+          font: { family: 'Plus Jakarta Sans', size: 10 },
+          callback: (val: string | number) => {
+            const num = Number(val);
+            if (num >= 1000000) {
+              return `${Number((num / 1000000).toFixed(1))} jt`;
+            }
+            return `${(num / 1000).toFixed(0)} rb`;
+          }
+        }
+      },
+      y: {
+        grid: { display: false },
+        ticks: {
+          color: labelColor,
+          font: { family: 'Plus Jakarta Sans', size: 11, weight: 'bold' as const }
+        }
+      }
     }
   };
 }

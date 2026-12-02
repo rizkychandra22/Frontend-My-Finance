@@ -4,8 +4,10 @@ import { RouterLink } from '@angular/router';
 import { Chart } from 'chart.js/auto';
 import { FinanceService } from '../../core/services/finance.service';
 import {
-  buildChartTooltipOptions,
+  EXPENSE_CATEGORIES,
+  INCOME_CATEGORIES,
   buildDoughnutChartOptions,
+  buildHorizontalBarOptions,
   buildRecentMonthOptions
 } from './analitik-chart.helpers';
 
@@ -52,9 +54,9 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
   @ViewChild('categoryChart') private catCanvas?: ElementRef<HTMLCanvasElement>;
 
   private readonly distLabels = ['Rekening Bank', 'Dompet E-Wallet'];
-  private readonly expenseLabels = ['Daily Expense', 'Subscription', 'Operational', 'Shopping', 'Entertainment', 'Maintenance'];
+  private readonly expenseLabels = EXPENSE_CATEGORIES.map(c => c.label);
   private readonly expenseValues = [1500000, 300000, 500000, 850000, 600000, 250000];
-  private readonly incomeLabels = ['Personal', 'Freelance', 'Business', 'Resale', 'Reward'];
+  private readonly incomeLabels = INCOME_CATEGORIES.map(c => c.label);
   private readonly incomeValues = [4500000, 1500000, 850000, 400000, 250000];
 
   private distChart?: Chart<'doughnut'>;
@@ -209,44 +211,7 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
               barPercentage: 0.65
             }]
           },
-          options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            devicePixelRatio: dpr,
-            animation: false,
-            animations: {
-              colors: false
-            },
-            plugins: {
-              legend: { display: false },
-              tooltip: buildChartTooltipOptions(isDark)
-            },
-            scales: {
-              x: {
-                suggestedMax: Math.max(...activeValues),
-                grid: { color: isDark ? 'rgba(51, 65, 85, 0.3)' : 'rgba(226, 232, 240, 0.8)' },
-                ticks: {
-                  color: labelColor,
-                  font: { family: 'Plus Jakarta Sans', size: 10 },
-                  callback: (val) => {
-                    const num = Number(val);
-                    if (num >= 1000000) {
-                      return `${Number((num / 1000000).toFixed(1))} jt`;
-                    }
-                    return `${(num / 1000).toFixed(0)} rb`;
-                  }
-                }
-              },
-              y: {
-                grid: { display: false },
-                ticks: {
-                  color: labelColor,
-                  font: { family: 'Plus Jakarta Sans', size: 11, weight: 'bold' }
-                }
-              }
-            }
-          }
+          options: buildHorizontalBarOptions(isDark, labelColor, dpr, activeValues)
         });
       }
     }
