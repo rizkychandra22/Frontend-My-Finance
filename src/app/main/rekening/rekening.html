@@ -58,14 +58,14 @@
   <!-- VIEW 1: Modern Visual Account Cards (Grid) -->
   <div *ngIf="viewMode() === 'grid'" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 animate-tab-in">
     <div 
-      *ngFor="let acc of accounts(); let i = index"
+      *ngFor="let acc of accounts()"
       [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20 hover:border-slate-700' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40 hover:border-slate-300'"
       class="border rounded-2xl p-4 sm:p-6 transition-shadow duration-300 hover:-translate-y-0.5 group relative overflow-hidden flex flex-col justify-between"
     >
       <!-- Top Subtle Gradient Glow Accent according to role -->
       <div 
         class="absolute -top-12 -right-12 w-32 h-32 rounded-full blur-3xl pointer-events-none opacity-40 group-hover:opacity-75 transition-opacity"
-        [ngClass]="getAccountGlowClass(i)"
+        [ngClass]="getAccountGlowClass(acc.role)"
       ></div>
 
       <!-- Top Row: Bank Name, Chip & Role Badge -->
@@ -74,7 +74,7 @@
           <div class="flex items-center gap-3">
             <div 
               class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm"
-              [ngClass]="getAccountAvatarClass(i)"
+              [ngClass]="getAccountAvatarClass(acc.role)"
             >
               {{ acc.name.substring(0, 2).toUpperCase() }}
             </div>
@@ -88,7 +88,7 @@
           <div>
             <span 
               class="text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider border"
-              [ngClass]="getAccountBadgeClass(i)"
+              [ngClass]="getAccountBadgeClass(acc.role)"
             >
               {{ getRoleBadgeLabel(acc.role) }}
             </span>
@@ -138,10 +138,10 @@
           </tr>
         </thead>
         <tbody [ngClass]="isDarkMode() ? 'divide-slate-800/60' : 'divide-slate-200/60'" class="divide-y">
-          <tr *ngFor="let acc of accounts(); let i = index" [ngClass]="isDarkMode() ? 'hover:bg-slate-800/30' : 'hover:bg-slate-50'" class="transition-colors">
+          <tr *ngFor="let acc of accounts()" [ngClass]="isDarkMode() ? 'hover:bg-slate-800/30' : 'hover:bg-slate-50'" class="transition-colors">
             <td [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="py-3.5 pr-6 font-bold flex items-center gap-2.5">
               <span class="w-7 h-7 rounded-lg text-white font-bold flex items-center justify-center text-[10px] shadow-sm"
-                    [ngClass]="getAccountAvatarClass(i)">
+                    [ngClass]="getAccountAvatarClass(acc.role)">
                 {{ acc.name.substring(0, 2).toUpperCase() }}
               </span>
               {{ acc.name }}
@@ -163,7 +163,7 @@
             <td class="py-3.5 pr-6">
               <span 
                 class="px-2 py-0.5 rounded-full text-[10px] font-bold border"
-                [ngClass]="getAccountBadgeClass(i)"
+                [ngClass]="getAccountBadgeClass(acc.role)"
               >
                 {{ getRoleBadgeLabel(acc.role) }}
               </span>

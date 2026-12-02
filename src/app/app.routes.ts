@@ -35,6 +35,10 @@ export const routes: Routes = [
         loadComponent: () => import('./main/analitik/analitik').then(m => m.AnalitikComponent)
       },
       {
+        path: 'analitik/:group',
+        loadComponent: () => import('./main/analitik/analitik-detail').then(m => m.AnalitikDetailComponent)
+      },
+      {
         path: 'profile',
         loadComponent: () => import('./main/profile/profile').then(m => m.ProfileComponent)
       }

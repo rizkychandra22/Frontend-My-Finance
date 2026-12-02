@@ -75,22 +75,16 @@ Mencatat pemindahan dana internal antar-rekening pengguna tanpa mengubah total k
 
 ### 1. Modul Strategi Rekening (*3-Bucket Account Strategy*)
 Sistem mengelompokkan rekening ke dalam fungsi spesifik untuk mengontrol alur dana:
-* **Vault Account (Seabank / Superbank):** Dedicated Rekening Khusus Tabungan & Uang Dingin yang terkunci dari aktivitas harian.
 * **Daily Pocket (BCA / Mandiri):** Rekening operasional harian, tarik tunai, transaksi QRIS, dan kebutuhan konsumtif.
 * **Subscription Pocket (Bank Jago):** Rekening khusus pembayaran otomatis tagihan rutin (*Auto-Debit* Gemini AI Pro, internet, lisensi software).
+* **Vault Account (Seabank / Superbank):** Dedicated Rekening Khusus Tabungan & Uang Dingin yang terkunci dari aktivitas harian.
 
-* **Standar Desain & Konsistensi Warna Kartu Rekening (Trio Palette):**
-  * **Pembatasan 3 Warna Aksen Harmonis:** Tampilan kartu rekening dibatasi secara ketat hanya menggunakan 3 varian warna aksen bertaraf premium untuk mencegah efek visual "pelangi" (*visual clutter*) dan menjaga kesan *fintech* yang bersih serta profesional:
-    1. **Warna 1 (Cyan / Teal Accent):** Nuansa segar dan modern.
-    2. **Warna 2 (Royal Blue / Indigo Accent):** Nuansa stabilitas perbankan utama.
-    3. **Warna 3 (Purple / Violet Accent):** Nuansa digital dinamis dan eksklusif.
-  * **Sistem Rotasi Siklis (1-2-3-1-2-3):** Warna diaplikasikan secara bergantian dan berulang (*rhythmic looping*) pada daftar rekening:
-    * *Rekening 1 (misal BCA):* Warna 1 (Cyan)
-    * *Rekening 2 (misal Mandiri):* Warna 2 (Blue)
-    * *Rekening 3 (misal Seabank):* Warna 3 (Purple)
-    * *Rekening 4 (misal Superbank):* Kembali ke Warna 1 (Cyan)
-    * *Rekening 5 (misal Bank Jago):* Kembali ke Warna 2 (Blue)
-    * *Rekening 6 (misal Gopay):* Kembali ke Warna 3 (Purple)
+* **Standar Desain & Penetapan Warna Kartu Rekening per Bucket (`AccountRole`):**
+  * **Pembatasan 3 Warna Aksen Harmonis:** Tampilan kartu rekening dibatasi secara ketat hanya menggunakan 3 varian warna aksen bertaraf premium untuk mencegah efek visual "pelangi" (*visual clutter*) dan konsisten di halaman **Data Rekening** maupun **Detail Analitik**:
+    1. **Daily Pocket (`DAILY_OPERATIONAL`):** **Royal Blue / Blue Accent** — Rekening operasional harian (*BCA, Mandiri, Gopay, DANA*).
+    2. **Subscription Pocket (`BILL_SUBSCRIPTION`):** **Purple / Violet Accent** — Rekening pembayaran rutin (*Bank Jago*).
+    3. **Savings Vault (`SAVINGS_VAULT`):** **Cyan / Teal Accent** — Rekening tabungan & uang dingin (*Seabank, Superbank*).
+  * **Konsistensi Visual Lintas Halaman:** Penetapan warna dikunci berdasarkan peran (*role-based*), sehingga meskipun urutan kartu disortir (`Daily Pocket` $\rightarrow$ `Subscription` $\rightarrow$ `Savings Vault`), warna *ambient glow*, *avatar*, dan *role badge* setiap rekening tetap seragam.
   * **Roadmap Identitas Bank (Avatar Inisial $\rightarrow$ Logo Resmi):**
     * *Fase Sekarang:* Kotak avatar menampilkan 2 huruf inisial bank (`BC`, `SE`, `BA`) dengan latar belakang gradien halus.
     * *Fase Lanjutan:* Kotak avatar akan disematkan logo resmi perbankan/e-wallet, sementara aksen *ambient glow* dan border kartu tetap konsisten menggunakan rotasi 3 warna di atas.

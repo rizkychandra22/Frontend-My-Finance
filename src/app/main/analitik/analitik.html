@@ -5,31 +5,12 @@
     <div>
       <div class="flex items-center gap-2 mb-1">
         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-700'" class="text-[11px] font-bold uppercase tracking-wider">
-          {{ selectedAssetGroup() === 'BANK' ? 'Drill-Down Detail • Bank' : (selectedAssetGroup() === 'E-WALLET' ? 'Drill-Down Detail • E-Wallet' : 'Drill-Down Group') }}
-        </span>
+        <span [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-700'" class="text-[11px] font-bold uppercase tracking-wider">Drill-Down Group</span>
       </div>
-      <div class="flex items-center gap-2.5">
-        <button
-          *ngIf="selectedAssetGroup()"
-          type="button"
-          (click)="closeAssetDetail()"
-          title="Kembali ke Ringkasan Analitik"
-          aria-label="Kembali ke Ringkasan Analitik"
-          [ngClass]="isDarkMode() ? 'bg-slate-900 border-slate-800 text-slate-200 hover:text-white hover:border-slate-700' : 'bg-white border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300'"
-          class="w-8 h-8 rounded-xl border flex items-center justify-center flex-shrink-0 transition-all cursor-pointer active:scale-95 shadow-sm"
-        >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-        <h2 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-bold tracking-tight">
-          {{ selectedAssetGroup() === 'BANK' ? 'Distribusi Rekening Bank' : (selectedAssetGroup() === 'E-WALLET' ? 'Distribusi Dompet E-Wallet' : 'Grafik Analisa Keuangan') }}
-        </h2>
-      </div>
-      <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-700'" class="text-xs mt-0.5">
-        {{ selectedAssetGroup() ? 'Proporsi saldo per rekening berdasarkan data daftar rekening.' : 'Rata-rata pemasukan & pengeluaran serta tabungan Anda.' }}
-      </p>
+      <h2 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-xl sm:text-2xl font-bold tracking-tight">
+        Grafik Analisa Keuangan
+      </h2>
+      <p [ngClass]="isDarkMode() ? 'text-slate-200' : 'text-slate-700'" class="text-xs mt-0.5">Rata-rata pemasukan & pengeluaran serta tabungan Anda.</p>
     </div>
 
     <!-- Health Badge & Month Filter -->
@@ -62,7 +43,7 @@
   </div>
 
   <!-- Top 3 Macro Metrics (2 cols on mobile, 3 cols on sm+) -->
-  <div *ngIf="!selectedAssetGroup()" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
     
     <!-- Metric 1: Average Income -->
     <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20 hover:border-slate-700' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40 hover:border-slate-300'"
@@ -129,8 +110,8 @@
 
   </div>
 
-  <!-- Charts 2-Column Grid (Overview) -->
-  <div *ngIf="!selectedAssetGroup()" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+  <!-- Charts 2-Column Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
     
     <!-- Chart 1: Distribution Bank vs E-Wallet -->
     <div [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40'"
@@ -154,9 +135,9 @@
             <span [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] uppercase block truncate">Bank ({{ bankRatio() }}%)</span>
             <span class="text-blue-500 font-bold text-xs sm:text-sm block truncate">{{ bankTotal() | currency:'IDR':'Rp ':'1.0-0' }}</span>
           </div>
-          <button
-            type="button"
-            (click)="openAssetDetail('BANK')"
+          <a
+            [routerLink]="['/analitik', 'bank']"
+            [skipLocationChange]="true"
             title="Lihat Detail Grafik Bank"
             aria-label="Lihat Detail Grafik Bank"
             [ngClass]="isDarkMode() ? 'text-slate-400 hover:text-blue-400' : 'text-slate-500 hover:text-blue-500'"
@@ -166,16 +147,16 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
             </svg>
-          </button>
+          </a>
         </div>
 
         <div [ngClass]="isDarkMode() ? 'bg-slate-800' : 'bg-slate-200'" class="w-px h-6"></div>
 
         <!-- Icon Detail (Kanan Garis Pemisah) + E-Wallet -->
         <div class="flex items-center justify-between gap-1.5 sm:gap-2 min-w-0">
-          <button
-            type="button"
-            (click)="openAssetDetail('E-WALLET')"
+          <a
+            [routerLink]="['/analitik', 'e-wallet']"
+            [skipLocationChange]="true"
             title="Lihat Detail Grafik E-Wallet"
             aria-label="Lihat Detail Grafik E-Wallet"
             [ngClass]="isDarkMode() ? 'text-slate-400 hover:text-emerald-400' : 'text-slate-500 hover:text-emerald-500'"
@@ -185,7 +166,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
             </svg>
-          </button>
+          </a>
           <div class="text-center flex-1 min-w-0">
             <span [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] uppercase block truncate">E-Wallet ({{ ewalletRatio() }}%)</span>
             <span class="text-emerald-500 font-bold text-xs sm:text-sm block truncate">{{ ewalletTotal() | currency:'IDR':'Rp ':'1.0-0' }}</span>
@@ -237,50 +218,6 @@
       </div>
     </div>
 
-  </div>
-
-  <!-- Drill-Down View: Per-Account Distribution Doughnut Cards -->
-  <div *ngIf="selectedAssetGroup()" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 animate-tab-in">
-    <div
-      *ngFor="let item of selectedAccountDetails(); let i = index"
-      [ngClass]="isDarkMode() ? 'bg-slate-900/60 border-slate-800/90 shadow-xl shadow-black/20' : 'bg-white border-slate-200/90 shadow-lg shadow-slate-200/40'"
-      class="border rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[320px] sm:min-h-[360px]"
-    >
-      <div>
-        <div class="flex items-center justify-between gap-2 mb-1">
-          <h3 [ngClass]="isDarkMode() ? 'text-white' : 'text-slate-900'" class="text-sm font-bold tracking-tight truncate">{{ item.account.name }}</h3>
-          <span
-            class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border flex-shrink-0"
-            [ngClass]="getRoleBadgeClass(i)"
-          >
-            {{ getRoleBadgeLabel(item.account.role) }}
-          </span>
-        </div>
-        <p [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-xs line-clamp-1">{{ item.account.description }}</p>
-      </div>
-
-      <div class="relative w-full h-[190px] sm:h-[220px] mt-4 flex items-center justify-center">
-        <canvas #accountChart class="transform-gpu"></canvas>
-      </div>
-
-      <div [ngClass]="isDarkMode() ? 'border-slate-800/60' : 'border-slate-200/60'" class="mt-4 pt-3 border-t grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3 text-xs font-semibold">
-        <div class="text-center min-w-0">
-          <span [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] uppercase block truncate">{{ item.account.name }} ({{ item.sharePercent }}%)</span>
-          <span [ngClass]="getAccountNominalClass(i)" class="font-bold text-xs sm:text-sm block truncate">
-            {{ item.account.balance | currency:'IDR':'Rp ':'1.0-0' }}
-          </span>
-        </div>
-
-        <div [ngClass]="isDarkMode() ? 'bg-slate-800' : 'bg-slate-200'" class="w-px h-6"></div>
-
-        <div class="text-center min-w-0">
-          <span [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="text-[10px] uppercase block truncate">{{ item.otherLabel }} ({{ item.otherPercent }}%)</span>
-          <span [ngClass]="isDarkMode() ? 'text-slate-300' : 'text-slate-600'" class="font-bold text-xs sm:text-sm block truncate">
-            {{ item.otherBalance | currency:'IDR':'Rp ':'1.0-0' }}
-          </span>
-        </div>
-      </div>
-    </div>
   </div>
 
 </div>

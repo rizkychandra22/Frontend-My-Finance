@@ -1,21 +1,18 @@
-import { Component, inject, signal, computed, NgZone, ViewChild, ViewChildren, QueryList, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
+import { Component, inject, signal, computed, NgZone, ViewChild, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { Chart } from 'chart.js/auto';
-import { Account, AccountRole, AccountType } from '../../core/models/finance.models';
 import { FinanceService } from '../../core/services/finance.service';
-
-export interface AccountChartDetail {
-  account: Account;
-  sharePercent: number;
-  otherPercent: number;
-  otherBalance: number;
-  otherLabel: string;
-}
+import {
+  buildChartTooltipOptions,
+  buildDoughnutChartOptions,
+  buildRecentMonthOptions
+} from './analitik-chart.helpers';
 
 @Component({
   selector: 'app-analitik',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './analitik.html'
 })
 export class AnalitikComponent implements AfterViewInit, OnDestroy {
@@ -24,9 +21,8 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
 
   protected readonly isDarkMode = this.finance.isDarkMode;
   protected readonly accounts = this.finance.accounts;
-  protected readonly monthOptions = this.buildRecentMonthOptions();
+  protected readonly monthOptions = buildRecentMonthOptions();
   protected readonly isIncomeCategoryMode = signal(false);
-  protected readonly selectedAssetGroup = signal<AccountType | null>(null);
 
   protected readonly bankTotal = computed(() =>
     this.accounts()
@@ -52,33 +48,8 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
     return (100 - Number(this.bankRatio())).toFixed(1);
   });
 
-  protected readonly selectedAccountDetails = computed<AccountChartDetail[]>(() => {
-    const group = this.selectedAssetGroup();
-    if (!group) return [];
-
-    const groupAccounts = this.accounts().filter(acc => acc.type === group);
-    const groupTotal = groupAccounts.reduce((sum, acc) => sum + acc.balance, 0);
-    const otherLabel = group === 'BANK' ? 'Bank Lainnya' : 'E-Wallet Lainnya';
-
-    return groupAccounts.map(account => {
-      const rawShare = groupTotal > 0 ? (account.balance / groupTotal) * 100 : 0;
-      const sharePercent = Number(rawShare.toFixed(1));
-      const otherPercent = Number(Math.max(0, 100 - sharePercent).toFixed(1));
-      const otherBalance = Math.max(0, groupTotal - account.balance);
-
-      return {
-        account,
-        sharePercent,
-        otherPercent,
-        otherBalance,
-        otherLabel
-      };
-    });
-  });
-
   @ViewChild('distributionChart') private distCanvas?: ElementRef<HTMLCanvasElement>;
   @ViewChild('categoryChart') private catCanvas?: ElementRef<HTMLCanvasElement>;
-  @ViewChildren('accountChart') private accountCanvases!: QueryList<ElementRef<HTMLCanvasElement>>;
 
   private readonly distLabels = ['Rekening Bank', 'Dompet E-Wallet'];
   private readonly expenseLabels = ['Daily Expense', 'Subscription', 'Operational', 'Shopping', 'Entertainment', 'Maintenance'];
@@ -88,24 +59,17 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
 
   private distChart?: Chart<'doughnut'>;
   private catChart?: Chart<'bar'>;
-  private accountCharts: Chart<'doughnut'>[] = [];
   private isViewReady = false;
   private hasAnimatedCharts = false;
   private lastRenderedDark?: boolean;
   private fillTimerId?: ReturnType<typeof setTimeout>;
-  private detailTimerId?: ReturnType<typeof setTimeout>;
-  private detailFillTimerId?: ReturnType<typeof setTimeout>;
 
   constructor() {
     effect(() => {
       const isDark = this.isDarkMode();
       if (this.isViewReady && this.lastRenderedDark !== isDark) {
         this.ngZone.runOutsideAngular(() => {
-          if (this.selectedAssetGroup()) {
-            this.renderAccountDetailCharts(true);
-          } else {
-            this.renderCharts(this.hasAnimatedCharts);
-          }
+          this.renderCharts(this.hasAnimatedCharts);
         });
       }
     });
@@ -113,118 +77,6 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.isViewReady = true;
-    this.mountOverviewCharts();
-  }
-
-  protected openAssetDetail(group: AccountType): void {
-    this.clearTimers();
-    this.destroyOverviewCharts();
-    this.destroyAccountDetailCharts();
-    this.selectedAssetGroup.set(group);
-
-    this.ngZone.runOutsideAngular(() => {
-      this.detailTimerId = setTimeout(() => {
-        this.detailTimerId = undefined;
-        this.renderAccountDetailCharts(false);
-        this.detailFillTimerId = setTimeout(() => {
-          this.detailFillTimerId = undefined;
-          const details = this.selectedAccountDetails();
-          this.accountCharts.forEach((chart, idx) => {
-            const item = details[idx];
-            if (!item) return;
-            chart.options.animation = {
-              animateRotate: true,
-              animateScale: false,
-              duration: 750,
-              easing: 'easeInOutCubic'
-            };
-            chart.data.datasets[0].data = [item.account.balance, item.otherBalance];
-            chart.update();
-          });
-        }, 100);
-      }, 0);
-    });
-  }
-
-  protected closeAssetDetail(): void {
-    this.clearTimers();
-    this.destroyAccountDetailCharts();
-    this.selectedAssetGroup.set(null);
-
-    this.ngZone.runOutsideAngular(() => {
-      this.detailTimerId = setTimeout(() => {
-        this.detailTimerId = undefined;
-        this.mountOverviewCharts();
-      }, 0);
-    });
-  }
-
-  protected getRoleBadgeLabel(role: AccountRole): string {
-    if (role === 'SAVINGS_VAULT') return 'Savings Vault';
-    if (role === 'DAILY_OPERATIONAL') return 'Daily Pocket';
-    return 'Subscription';
-  }
-
-  protected getRoleBadgeClass(index: number): string {
-    const variant = index % 3;
-    const isDark = this.isDarkMode();
-    if (variant === 0) {
-      return isDark
-        ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20'
-        : 'bg-cyan-500/10 text-cyan-500 border-cyan-500/20';
-    }
-    if (variant === 1) {
-      return isDark
-        ? 'bg-blue-500/10 text-blue-400 border-blue-500/20'
-        : 'bg-blue-500/10 text-blue-500 border-blue-500/20';
-    }
-    return isDark
-      ? 'bg-purple-500/10 text-purple-400 border-purple-500/20'
-      : 'bg-purple-500/10 text-purple-500 border-purple-500/20';
-  }
-
-  protected getAccountNominalClass(index: number): string {
-    const variant = index % 3;
-    if (variant === 0) return 'text-cyan-500';
-    if (variant === 1) return 'text-blue-500';
-    return 'text-purple-500';
-  }
-
-  private getAccountSliceColor(index: number): string {
-    const variant = index % 3;
-    if (variant === 0) return '#06b6d4'; // Cyan
-    if (variant === 1) return '#3b82f6'; // Cobalt Blue
-    return '#8b5cf6'; // Purple
-  }
-
-  private clearTimers(): void {
-    if (this.fillTimerId !== undefined) {
-      clearTimeout(this.fillTimerId);
-      this.fillTimerId = undefined;
-    }
-    if (this.detailTimerId !== undefined) {
-      clearTimeout(this.detailTimerId);
-      this.detailTimerId = undefined;
-    }
-    if (this.detailFillTimerId !== undefined) {
-      clearTimeout(this.detailFillTimerId);
-      this.detailFillTimerId = undefined;
-    }
-  }
-
-  private destroyOverviewCharts(): void {
-    this.distChart?.destroy();
-    this.distChart = undefined;
-    this.catChart?.destroy();
-    this.catChart = undefined;
-  }
-
-  private destroyAccountDetailCharts(): void {
-    this.accountCharts.forEach(chart => chart.destroy());
-    this.accountCharts = [];
-  }
-
-  private mountOverviewCharts(): void {
     const distValues = [this.bankTotal(), this.ewalletTotal()];
     this.ngZone.runOutsideAngular(() => {
       // Mount empty baselines first so ResizeObserver and tab transition finish before animating.
@@ -253,6 +105,15 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
         this.hasAnimatedCharts = true;
       }, 180);
     });
+  }
+
+  ngOnDestroy(): void {
+    if (this.fillTimerId !== undefined) {
+      clearTimeout(this.fillTimerId);
+      this.fillTimerId = undefined;
+    }
+    this.distChart?.destroy();
+    this.catChart?.destroy();
   }
 
   protected toggleCategoryChartMode(): void {
@@ -290,121 +151,10 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
     return isDark ? 'rgba(99, 102, 241, 0.85)' : 'rgba(79, 70, 229, 0.85)';
   }
 
-  ngOnDestroy(): void {
-    this.clearTimers();
-    this.destroyOverviewCharts();
-    this.destroyAccountDetailCharts();
-  }
-
-  private buildRecentMonthOptions(): { value: string; label: string }[] {
-    const monthNames = [
-      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-    ];
-    const now = new Date();
-    const options: { value: string; label: string }[] = [];
-    for (let offset = 0; offset < 4; offset++) {
-      const d = new Date(now.getFullYear(), now.getMonth() - offset, 1);
-      const year = d.getFullYear();
-      const monthIndex = d.getMonth();
-      const value = `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
-      options.push({ value, label: `${monthNames[monthIndex]} ${year}` });
-    }
-    return options;
-  }
-
-  private buildTooltipOptions(isDark: boolean) {
-    return {
-      backgroundColor: isDark ? '#0f172a' : '#ffffff',
-      titleColor: isDark ? '#f8fafc' : '#0f172a',
-      bodyColor: isDark ? '#cbd5e1' : '#334155',
-      borderColor: isDark ? '#334155' : '#e2e8f0',
-      borderWidth: 1,
-      padding: 10,
-      cornerRadius: 10,
-      callbacks: {
-        label: (item: { raw: unknown }) => ` Rp ${(item.raw as number).toLocaleString('id-ID')}`
-      }
-    };
-  }
-
-  private buildDoughnutOptions(isDark: boolean, labelColor: string, dpr: number) {
-    return {
-      responsive: true,
-      maintainAspectRatio: false,
-      devicePixelRatio: dpr,
-      cutout: '72%',
-      animation: false as const,
-      animations: {
-        colors: false as const
-      },
-      transitions: {
-        active: {
-          animation: {
-            duration: 0
-          }
-        }
-      },
-      plugins: {
-        legend: {
-          position: 'bottom' as const,
-          labels: {
-            color: labelColor,
-            font: { family: 'Plus Jakarta Sans', size: 11, weight: 'bold' as const },
-            usePointStyle: true,
-            padding: 16
-          }
-        },
-        tooltip: this.buildTooltipOptions(isDark)
-      }
-    };
-  }
-
-  private renderAccountDetailCharts(showFinalImmediately: boolean): void {
-    const isDark = this.isDarkMode();
-    this.lastRenderedDark = isDark;
-    const labelColor = isDark ? '#94a3b8' : '#64748b';
-    const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
-    const details = this.selectedAccountDetails();
-    const canvases = this.accountCanvases?.toArray() ?? [];
-
-    this.destroyAccountDetailCharts();
-
-    canvases.forEach((canvasRef, index) => {
-      const item = details[index];
-      const ctx = canvasRef.nativeElement.getContext('2d');
-      if (!item || !ctx) return;
-
-      const data = showFinalImmediately ? [item.account.balance, item.otherBalance] : [0, 0];
-      const mutedSliceColor = isDark ? '#1e293b' : '#cbd5e1';
-
-      const chart = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels: [item.account.name, item.otherLabel],
-          datasets: [{
-            data,
-            backgroundColor: [
-              this.getAccountSliceColor(index),
-              mutedSliceColor
-            ],
-            borderWidth: 2,
-            borderColor: isDark ? '#0f172a' : '#ffffff',
-            hoverOffset: 0
-          }]
-        },
-        options: this.buildDoughnutOptions(isDark, labelColor, dpr)
-      });
-
-      this.accountCharts.push(chart);
-    });
-  }
-
   private renderCharts(showFinalChartsImmediately: boolean): void {
     const isDark = this.isDarkMode();
     this.lastRenderedDark = isDark;
     const labelColor = isDark ? '#94a3b8' : '#64748b';
-    const tooltipOptions = this.buildTooltipOptions(isDark);
     const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2);
 
     // 1. Distribution Chart (Bank vs E-Wallet) - stays in place, fills smoothly via circular rotate
@@ -413,9 +163,7 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
       if (ctx) {
         if (this.distChart) this.distChart.destroy();
         const distValues = [this.bankTotal(), this.ewalletTotal()];
-        const initialDistData = showFinalChartsImmediately
-          ? distValues
-          : [0, 0];
+        const initialDistData = showFinalChartsImmediately ? distValues : [0, 0];
 
         this.distChart = new Chart(ctx, {
           type: 'doughnut',
@@ -432,7 +180,7 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
               hoverOffset: 0
             }]
           },
-          options: this.buildDoughnutOptions(isDark, labelColor, dpr)
+          options: buildDoughnutChartOptions(isDark, labelColor, dpr)
         });
       }
     }
@@ -472,7 +220,7 @@ export class AnalitikComponent implements AfterViewInit, OnDestroy {
             },
             plugins: {
               legend: { display: false },
-              tooltip: tooltipOptions
+              tooltip: buildChartTooltipOptions(isDark)
             },
             scales: {
               x: {

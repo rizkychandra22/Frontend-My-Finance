@@ -55,4 +55,25 @@ describe('App', () => {
     expect(finance.currentRoute()).toBe('analitik');
     expect(location.path()).toBe('');
   });
+
+  it('should restore saved analitik detail sub-route on reload while keeping address bar at root', async () => {
+    localStorage.setItem('isLoggedIn', 'true');
+    localStorage.setItem('currentRoute', 'analitik/bank');
+
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter(routes)],
+    }).compileComponents();
+
+    const router = TestBed.inject(Router);
+    const location = TestBed.inject(Location);
+    const finance = TestBed.inject(FinanceService);
+
+    await router.navigateByUrl('/');
+
+    expect(router.url).toBe('/analitik/bank');
+    expect(finance.currentRoute()).toBe('analitik');
+    expect(finance.savedUrl()).toBe('analitik/bank');
+    expect(location.path()).toBe('');
+  });
 });

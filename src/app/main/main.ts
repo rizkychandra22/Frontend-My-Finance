@@ -5,7 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 import { AuthService } from '../core/services/auth.service';
 import { FinanceService } from '../core/services/finance.service';
-import { APP_ROUTES, AppRoute, ROUTE_LABELS } from '../core/models/finance.models';
+import { APP_ROUTES, ROUTE_LABELS } from '../core/models/finance.models';
 
 @Component({
   selector: 'app-main',
@@ -39,9 +39,10 @@ export class MainComponent implements AfterViewInit {
         takeUntilDestroyed()
       )
       .subscribe((event) => {
-        const segment = event.urlAfterRedirects.replace(/^\//, '').split('/')[0];
-        if ((APP_ROUTES as readonly string[]).includes(segment)) {
-          this.finance.setCurrentRoute(segment as AppRoute);
+        const cleanPath = event.urlAfterRedirects.replace(/^\//, '');
+        const topSegment = cleanPath.split('/')[0];
+        if ((APP_ROUTES as readonly string[]).includes(topSegment)) {
+          this.finance.setCurrentUrl(cleanPath);
         }
       });
   }
